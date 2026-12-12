@@ -95,11 +95,16 @@ if (revealItems.length) {
     const platforms = manifest.platforms || {};
     const ready = ['windows', 'macos', 'linux'].filter((k) => platforms[k]?.url);
 
-    // Surface per-platform checksums when the manifest carries them.
+    // Surface per-platform checksums when the manifest carries them, and arm
+    // the copy button that goes with each one.
     ready.forEach((key) => {
       const sha = platforms[key]?.sha256;
       const slot = document.querySelector(`[data-checksum="${key}"]`);
-      if (slot && sha) slot.textContent = `SHA-256 ${sha}`;
+      if (slot && sha) {
+        slot.textContent = `SHA-256 ${sha}`;
+        slot.dataset.sha256 = sha;
+        document.querySelector(`[data-copy-sha="${key}"]`)?.removeAttribute('disabled');
+      }
     });
 
     if (!version) {
@@ -126,3 +131,74 @@ if (revealItems.length) {
     text.textContent = 'Release information unavailable — check back shortly.';
   }
 })();
+
+// ---------------------------------------------------------- copy SHA-256
+// Verifying a 64-character hash by hand is where people give up, so every
+// checksum on the page comes with a one-click copy.
+const PLATFORM_NAMES = { windows: 'Windows', macos: 'macOS', linux: 'Linux' };
+const COPY_LABEL = 'Copy SHA-256';
+
+/**
+ * Put text on the clipboard.
+ *
+ * The async Clipboard API is the right path, but it is refused outside a
+ * secure context and on some older browsers, so the legacy execCommand path
+ * stays as the fallback. Either way the caller gets a truthful answer.
+ */
+async function copyToClipboard(value) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(value);
+      return true;
+    } catch {
+      // Permission refused or no user gesture — fall through.
+    }
+  }
+
+  const area = document.createElement('textarea');
+  area.value = value;
+  area.setAttribute('readonly', '');
+  area.style.position = 'fixed';
+  area.style.top = '-1000px';
+  area.style.opacity = '0';
+  document.body.appendChild(area);
+  area.select();
+
+  let copied = false;
+  try {
+    copied = document.execCommand('copy');
+  } catch {
+    copied = false;
+  }
+
+  document.body.removeChild(area);
+  return copied;
+}
+
+document.querySelectorAll('[data-copy-sha]').forEach((button) => {
+  const resetTimer = { id: 0 };
+
+  button.addEventListener('click', async () => {
+    const key = button.dataset.copySha;
+    const slot = document.querySelector(`[data-checksum="${key}"]`);
+    const hash = slot?.dataset.sha256;
+    if (!hash) return;
+
+    const copied = await copyToClipboard(hash);
+    const name = PLATFORM_NAMES[key] || key;
+
+    button.textContent = copied ? 'Copied' : 'Select & copy';
+    button.classList.toggle('is-copied', copied);
+    button.setAttribute(
+      'aria-label',
+      copied ? `${name} SHA-256 checksum copied to the clipboard` : `Copy the ${name} SHA-256 checksum to the clipboard`
+    );
+
+    clearTimeout(resetTimer.id);
+    resetTimer.id = setTimeout(() => {
+      button.textContent = COPY_LABEL;
+      button.classList.remove('is-copied');
+      button.setAttribute('aria-label', `Copy the ${name} SHA-256 checksum to the clipboard`);
+    }, 2200);
+  });
+});
