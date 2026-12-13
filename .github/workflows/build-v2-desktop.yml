@@ -1,4 +1,4 @@
-name: Build OPEN-VERSE v2.0.0 Desktop (Windows, macOS, Linux)
+name: Build OPEN-VERSE v2.0.1 Desktop (Windows, macOS, Linux)
 
 on:
   # Manual runs only. The desktop installers are built on demand so a push to
@@ -209,7 +209,7 @@ jobs:
           retention-days: 5
 
   # Publishing happens in one place so the release always carries the complete
-  # v2.0.0 asset set (Windows, macOS and Linux) plus a matching checksum file.
+  # v2.0.1 asset set (Windows, macOS and Linux) plus a matching checksum file.
   publish-release:
     needs: build-desktop
     runs-on: ubuntu-latest
@@ -246,18 +246,18 @@ jobs:
       - name: Generate the updater feeds
         run: node .github/scripts/generate-update-feeds.mjs dist
 
-      - name: Publish the v2.0.0 release
+      - name: Publish the v2.0.1 release
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           REPO="cn2-dev/open-verse-releases"
-          TAG="v2.0.0"
+          TAG="v2.0.1"
           # The release is created here so a fresh tag never blocks the upload.
           if ! gh release view "$TAG" --repo "$REPO" > /dev/null 2>&1; then
             gh release create "$TAG" --repo "$REPO" --target main \
-              --title "OPEN-VERSE v2.0.0" \
-              --notes "OPEN-VERSE v2.0.0 - the desktop app rebuilt on the OPEN-VERSE host, rebranded end to end with the Neon Cosmic identity. Windows, macOS and Linux installers ship with a self-contained runtime, so no separate Python install is required." \
+              --title "OPEN-VERSE v2.0.1" \
+              --notes "OPEN-VERSE v2.0.1 - maintenance release: fixes the Windows installer deleting its own application payload after extraction (which crashed the app on first launch with ENOENT on app.asar.unpacked/dist/electron-main.mjs) and guarantees a complete install with shortcuts. Windows, macOS and Linux installers ship with a self-contained runtime, so no separate Python install is required." \
               || echo "::warning::Release $TAG already exists (created by a parallel run)"
           fi
           shopt -s nullglob

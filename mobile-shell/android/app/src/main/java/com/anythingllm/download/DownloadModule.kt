@@ -1,6 +1,9 @@
 package com.anythingllm.download
 
+import android.app.ActivityNotFoundException
+import android.content.Intent
 import android.util.Log
+import androidx.core.content.FileProvider
 import androidx.lifecycle.Observer
 import androidx.work.*
 import com.facebook.react.bridge.*
@@ -328,6 +331,48 @@ class DownloadModule(reactContext: ReactApplicationContext) : ReactContextBaseJa
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to cancel download: $downloadId", e)
                 promise.reject("CANCEL_ERROR", e.message)
+            }
+        }
+    }
+
+    /**
+     * Hands a downloaded APK to the system package installer for an in-place upgrade. The file must
+     * live in a directory declared in res/xml/file_provider_paths.xml: the installer only gets read
+     * access through the FileProvider content URI (FLAG_GRANT_READ_URI_PERMISSION), never the raw
+     * path. Used by the OPEN-VERSE updater (src/services/openVerseUpdater.ts).
+     */
+    @ReactMethod
+    fun installApk(filePath: String, promise: Promise) {
+        Log.d(TAG, "Installing APK from: $filePath")
+        scope.launch {
+            try {
+                val file = File(filePath)
+                if (!file.exists()) {
+                    Log.e(TAG, "APK file does not exist: $filePath")
+                    promise.reject("ENOENT", "APK file does not exist: $filePath")
+                    return@launch
+                }
+
+                val apkUri = FileProvider.getUriForFile(
+                    reactApplicationContext,
+                    reactApplicationContext.packageName + ".fileprovider",
+                    file
+                )
+                val intent = Intent(Intent.ACTION_VIEW).apply {
+                    setDataAndType(apkUri, "application/vnd.android.package-archive")
+                    addFlags(
+                        Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    )
+                }
+                reactApplicationContext.startActivity(intent)
+                Log.d(TAG, "Launched package installer for: $filePath")
+                promise.resolve(true)
+            } catch (e: ActivityNotFoundException) {
+                Log.e(TAG, "No activity found to install APK", e)
+                promise.reject("ENOAPP", "No app available to install APKs", e)
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to launch APK installer", e)
+                promise.reject("INSTALL_ERROR", e.message, e)
             }
         }
     }

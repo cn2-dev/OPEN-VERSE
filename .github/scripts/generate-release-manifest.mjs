@@ -9,12 +9,14 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const VERSION = '2.0.0'
-const BASE_URL = 'https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.0'
+const VERSION = '2.0.1'
+const BASE_URL = 'https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.1'
 const RELEASE_NOTES =
-  'OPEN-VERSE v2.0.0 - the desktop app rebuilt on the OPEN-VERSE host, rebranded end to end ' +
-  'with the Neon Cosmic identity. Windows, macOS and Linux installers ship with a self-contained ' +
-  'runtime (Python 3.14 and the full agent stack), so no separate Python install is required.'
+  'OPEN-VERSE v2.0.1 - maintenance release: fixes the Windows installer deleting its own ' +
+  'application payload after extraction (which crashed the app on first launch with ENOENT on ' +
+  'app.asar.unpacked/dist/electron-main.mjs) and guarantees a complete install with shortcuts. ' +
+  'Windows, macOS and Linux installers ship with a self-contained runtime (Python 3.14 and the ' +
+  'full agent stack), so no separate Python install is required.'
 
 const dir = process.argv[2] || process.cwd()
 const checksums = {}
@@ -31,6 +33,15 @@ const assets = {
   windows: `OPEN-VERSE-${VERSION}-win64-setup.exe`,
   macos: `OPEN-VERSE-${VERSION}-arm64.dmg`,
   linux: `OPEN-VERSE-${VERSION}.AppImage`
+}
+
+// The Android updater only prompts when platforms.android carries a URL, so
+// the key is emitted ONLY when this release actually ships an APK — a key
+// pointing at a missing asset would make every installed app prompt for a
+// download that 404s.
+const apk = `OPEN-VERSE-${VERSION}.apk`
+if (fs.existsSync(path.join(dir, apk))) {
+  assets.android = apk
 }
 
 const platforms = {}

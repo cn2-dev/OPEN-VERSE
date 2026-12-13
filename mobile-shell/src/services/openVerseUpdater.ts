@@ -1,7 +1,9 @@
-import { Alert, Linking, Platform } from 'react-native';
+import * as RNFS from '@dr.pogodin/react-native-fs';
+import { Alert, Linking, NativeModules, Platform } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 
 const LATEST_JSON_URL = 'https://open-verse.go-live.me/latest.json';
+const { DownloadModule } = NativeModules;
 
 interface LatestManifest {
   version: string;
@@ -11,7 +13,7 @@ interface LatestManifest {
   };
 }
 
-function isNewerVersion(remote: string, local: string): boolean {
+export function isNewerVersion(remote: string, local: string): boolean {
   const r = String(remote || '').replace(/^v/, '').split('.').map(Number);
   const l = String(local || '').replace(/^v/, '').split('.').map(Number);
   for (let i = 0; i < Math.max(r.length, l.length); i++) {
@@ -23,20 +25,37 @@ function isNewerVersion(remote: string, local: string): boolean {
   return false;
 }
 
+async function openApkUrlInBrowser(apkUrl: string): Promise<void> {
+  try {
+    await Linking.openURL(apkUrl);
+  } catch {
+    // Nothing else we can do here; the next startup check will offer the update again.
+  }
+}
+
+/**
+ * Downloads the APK next to the app's own files, then asks the native DownloadModule to hand it
+ * to the system installer through a FileProvider content URI (the only way to grant the installer
+ * read access - Linking.openURL cannot set FLAG_GRANT_READ_URI_PERMISSION). Falls back to opening
+ * the URL in the browser whenever the native path is unavailable so the update still reaches the
+ * user.
+ */
 async function installAndroidApkInPlace(apkUrl: string): Promise<void> {
   try {
-    // Use react-native-blob-util if bundled to download to cache and trigger Intent.ACTION_VIEW
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const ReactNativeBlobUtil = require('react-native-blob-util').default;
-    const dest = `${ReactNativeBlobUtil.fs.dirs.CacheDir}/open-verse-update.apk`;
-    const res = await ReactNativeBlobUtil.config({ path: dest, fileCache: true }).fetch('GET', apkUrl);
-    await ReactNativeBlobUtil.android.actionViewIntent(
-      res.path(),
-      'application/vnd.android.package-archive'
-    );
+    const toFile = `${RNFS.ExternalDirectoryPath}/open-verse-update.apk`;
+    const res = await RNFS.downloadFile({ fromUrl: apkUrl, toFile }).promise;
+    if (res.statusCode < 200 || res.statusCode >= 300) {
+      throw new Error(`Update download failed with status ${res.statusCode}`);
+    }
+
+    if (DownloadModule?.installApk) {
+      await DownloadModule.installApk(toFile);
+      return;
+    }
   } catch {
-    await Linking.openURL(apkUrl);
+    // Download or in-place install failed - fall through to the browser below.
   }
+  await openApkUrlInBrowser(apkUrl);
 }
 
 export async function checkForOpenVerseUpdate(): Promise<void> {

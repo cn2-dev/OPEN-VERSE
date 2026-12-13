@@ -3,12 +3,16 @@
  * Writes the electron-updater feed files for the OPEN-VERSE release:
  * stable.yml (Windows), stable-mac.yml (macOS) and stable-linux.yml (Linux).
  *
- * The desktop app's updater resolves these files against the flat release
- * directory (https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.0),
- * where the installers sit next to them. electron-builder writes the same
- * files when it publishes; the release pipeline builds them with --publish
- * never and uploads the result, so the feed and the installers are always
- * generated from the very bytes that shipped.
+ * The desktop app's updater CHECKS for these files against the
+ * version-independent base (https://github.com/cn2-dev/open-verse-releases/
+ * releases/latest/download — the URL baked into app-update.yml), while the
+ * asset URLs INSIDE each feed are absolute and point at the versioned release
+ * directory that owns the bytes (https://github.com/cn2-dev/open-verse-releases/
+ * releases/download/vX.Y.Z). That split is what lets an already-installed
+ * build always find the newest feed without ever pinning its downloads to a
+ * directory that may later hold different files. electron-builder also
+ * writes these files during a --publish build, but with relative URLs; this
+ * script always overwrites them so the shipped feeds are the absolute ones.
  *
  * The channel name is the one the app asks for at runtime: the install stamp
  * resolves to 'stable', and electron-updater's generic provider requests
@@ -20,8 +24,9 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const VERSION = '2.0.0'
+const VERSION = '2.0.1'
 const CHANNEL = 'stable'
+const ASSET_BASE = `https://github.com/cn2-dev/open-verse-releases/releases/download/v${VERSION}`
 
 const feeds = [
   { feed: `${CHANNEL}.yml`, candidates: [`OPEN-VERSE-${VERSION}-win64-setup.exe`] },
@@ -47,10 +52,6 @@ function digest(file) {
 let written = 0
 for (const { feed, candidates } of feeds) {
   const target = path.join(dir, feed)
-  if (fs.existsSync(target)) {
-    console.log(`[update-feed] ${feed} already exists (electron-builder wrote it) - kept`)
-    continue
-  }
   const name = candidates.find(candidate => fs.existsSync(path.join(dir, candidate)))
   if (!name) {
     console.log(`[update-feed] no installer for ${feed} (looked for ${candidates.join(', ')}) - skipped`)
@@ -60,7 +61,7 @@ for (const { feed, candidates } of feeds) {
   const yaml = [
     `version: ${VERSION}`,
     'files:',
-    `  - url: ${name}`,
+    `  - url: ${ASSET_BASE}/${name}`,
     `    sha512: ${sha512}`,
     `    size: ${size}`,
     `path: ${name}`,
@@ -70,6 +71,6 @@ for (const { feed, candidates } of feeds) {
   ].join('\n')
   fs.writeFileSync(target, yaml)
   written += 1
-  console.log(`[update-feed] wrote ${target} (${name}, ${size} bytes)`)
+  console.log(`[update-feed] wrote ${target} (${name} @ ${ASSET_BASE}/${name}, ${size} bytes)`)
 }
 console.log(`[update-feed] ${written} feed file(s) written`)

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--
+      Where the OPEN-VERSE updater downloads the update APK: RNFS.ExternalDirectoryPath =
+      Context.getExternalFilesDir(null). Declared so FileProvider can hand the file to the
+      package installer as a content URI (see DownloadModule.installApk).
+    -->
+    <external-files-path name="openverse_updates" path="." />
+    <!-- Safety net in case a future update download lands in the internal cache directory. -->
+    <cache-path name="openverse_update_cache" path="." />
+</paths>
