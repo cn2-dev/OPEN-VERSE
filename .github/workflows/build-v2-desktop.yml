@@ -1,4 +1,4 @@
-name: Build OPEN-VERSE v2.0.1 Desktop (Windows, macOS, Linux)
+name: Build OPEN-VERSE v2.0.2 Desktop (Windows, macOS, Linux)
 
 on:
   # Manual runs only. The desktop installers are built on demand so a push to
@@ -246,18 +246,29 @@ jobs:
       - name: Generate the updater feeds
         run: node .github/scripts/generate-update-feeds.mjs dist
 
-      - name: Publish the v2.0.1 release
+      - name: Publish the v2.0.2 release
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           REPO="cn2-dev/open-verse-releases"
-          TAG="v2.0.1"
+          TAG="v2.0.2"
           # The release is created here so a fresh tag never blocks the upload.
           if ! gh release view "$TAG" --repo "$REPO" > /dev/null 2>&1; then
             gh release create "$TAG" --repo "$REPO" --target main \
-              --title "OPEN-VERSE v2.0.1" \
-              --notes "OPEN-VERSE v2.0.1 - maintenance release: fixes the Windows installer deleting its own application payload after extraction (which crashed the app on first launch with ENOENT on app.asar.unpacked/dist/electron-main.mjs) and guarantees a complete install with shortcuts. Windows, macOS and Linux installers ship with a self-contained runtime, so no separate Python install is required." \
+              --title "OPEN-VERSE v2.0.2" \
+              --notes "CN2 Infinity Visual Overhaul
+
+- Live animated CN2 Infinity splash screen with particle system
+- One-time welcome screen with provider configuration (API key/Ollama/custom)
+- TASKS terminology across all 9 locales (Chats → TASKS)
+- Feather/wing icons replaced with infinity emblem in sidebar, splash, and workspace
+- Landing dashboard: animated infinity hero, capability cards, telemetry strip, ACTIVE TASKS section
+- Window default size: 1440×900 (wide layout)
+- Version bump to 2.0.2
+
+This is a Windows-only release. macOS and Linux binaries remain at v2.0.0.
+SHA256: see SHA256SUMS.txt" \
               || echo "::warning::Release $TAG already exists (created by a parallel run)"
           fi
           shopt -s nullglob
