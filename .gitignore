@@ -1,0 +1,8 @@
+# Release artifacts staged locally for publishing to cn2-dev/open-verse-releases.
+# The deployed manifest lives in website/latest.json and stays tracked.
+/latest.json
+/SHA256SUMS.txt
+/stable.yml
+/stable-mac.yml
+/stable-linux.yml
+/release-staging/

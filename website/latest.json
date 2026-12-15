@@ -1,11 +1,11 @@
-﻿{
+{
   "version": "2.0.2",
   "status": "released",
   "releaseNotes": "CN2 Infinity Visual Overhaul\n\n- Live animated CN2 Infinity splash screen with particle system\n- One-time welcome screen with provider configuration (API key/Ollama/custom)\n- TASKS terminology across all 9 locales (Chats → TASKS)\n- Feather/wing icons replaced with infinity emblem in sidebar, splash, and workspace\n- Landing dashboard: animated infinity hero, capability cards, telemetry strip, ACTIVE TASKS section\n- Window default size: 1440×900 (wide layout)\n- Version bump to 2.0.2\n\nThis is a Windows-only release. macOS and Linux binaries remain at v2.0.0.\nSHA256: see SHA256SUMS.txt",
   "platforms": {
     "windows": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.2/OPEN-VERSE-2.0.2-win64-setup.exe",
-      "sha256": "0569d12bd3595f780da0d83d1c9395e37b2a6f89728d3700472b94e729b363e4"
+      "sha256": "fca947a681710276899f2cca007aa12f37cb6b61f806aa59c505a11016553d76"
     },
     "macos": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.0/OPEN-VERSE-2.0.0-arm64.dmg",

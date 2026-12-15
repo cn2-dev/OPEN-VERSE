@@ -24,14 +24,25 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const VERSION = '2.0.1'
+const VERSION = '2.0.2'
 const CHANNEL = 'stable'
-const ASSET_BASE = `https://github.com/cn2-dev/open-verse-releases/releases/download/v${VERSION}`
 
 const feeds = [
-  { feed: `${CHANNEL}.yml`, candidates: [`OPEN-VERSE-${VERSION}-win64-setup.exe`] },
-  { feed: `${CHANNEL}-mac.yml`, candidates: [`OPEN-VERSE-${VERSION}-arm64.zip`, `OPEN-VERSE-${VERSION}-arm64.dmg`] },
-  { feed: `${CHANNEL}-linux.yml`, candidates: [`OPEN-VERSE-${VERSION}.AppImage`] }
+  { 
+    feed: `${CHANNEL}.yml`, 
+    candidates: [`OPEN-VERSE-${VERSION}-win64-setup.exe`],
+    assetBase: `https://github.com/cn2-dev/open-verse-releases/releases/download/v${VERSION}`
+  },
+  { 
+    feed: `${CHANNEL}-mac.yml`, 
+    candidates: [`OPEN-VERSE-2.0.0-arm64.zip`, `OPEN-VERSE-2.0.0-arm64.dmg`],
+    assetBase: `https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.0`
+  },
+  { 
+    feed: `${CHANNEL}-linux.yml`, 
+    candidates: [`OPEN-VERSE-2.0.0.AppImage`],
+    assetBase: `https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.0`
+  }
 ]
 
 const dir = process.argv[2] || process.cwd()
@@ -50,7 +61,7 @@ function digest(file) {
 }
 
 let written = 0
-for (const { feed, candidates } of feeds) {
+for (const { feed, candidates, assetBase } of feeds) {
   const target = path.join(dir, feed)
   const name = candidates.find(candidate => fs.existsSync(path.join(dir, candidate)))
   if (!name) {
@@ -61,7 +72,7 @@ for (const { feed, candidates } of feeds) {
   const yaml = [
     `version: ${VERSION}`,
     'files:',
-    `  - url: ${ASSET_BASE}/${name}`,
+    `  - url: ${assetBase}/${name}`,
     `    sha512: ${sha512}`,
     `    size: ${size}`,
     `path: ${name}`,
@@ -71,6 +82,6 @@ for (const { feed, candidates } of feeds) {
   ].join('\n')
   fs.writeFileSync(target, yaml)
   written += 1
-  console.log(`[update-feed] wrote ${target} (${name} @ ${ASSET_BASE}/${name}, ${size} bytes)`)
+  console.log(`[update-feed] wrote ${target} (${name} @ ${assetBase}/${name}, ${size} bytes)`)
 }
 console.log(`[update-feed] ${written} feed file(s) written`)

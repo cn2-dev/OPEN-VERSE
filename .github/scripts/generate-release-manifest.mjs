@@ -9,14 +9,19 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const VERSION = '2.0.1'
-const BASE_URL = 'https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.1'
+const VERSION = '2.0.2'
+const BASE_URL = 'https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.2'
 const RELEASE_NOTES =
-  'OPEN-VERSE v2.0.1 - maintenance release: fixes the Windows installer deleting its own ' +
-  'application payload after extraction (which crashed the app on first launch with ENOENT on ' +
-  'app.asar.unpacked/dist/electron-main.mjs) and guarantees a complete install with shortcuts. ' +
-  'Windows, macOS and Linux installers ship with a self-contained runtime (Python 3.14 and the ' +
-  'full agent stack), so no separate Python install is required.'
+  'CN2 Infinity Visual Overhaul\n\n' +
+  '- Live animated CN2 Infinity splash screen with particle system\n' +
+  '- One-time welcome screen with provider configuration (API key/Ollama/custom)\n' +
+  '- TASKS terminology across all 9 locales (Chats → TASKS)\n' +
+  '- Feather/wing icons replaced with infinity emblem in sidebar, splash, and workspace\n' +
+  '- Landing dashboard: animated infinity hero, capability cards, telemetry strip, ACTIVE TASKS section\n' +
+  '- Window default size: 1440×900 (wide layout)\n' +
+  '- Version bump to 2.0.2\n\n' +
+  'This is a Windows-only release. macOS and Linux binaries remain at v2.0.0.\n' +
+  'SHA256: see SHA256SUMS.txt'
 
 const dir = process.argv[2] || process.cwd()
 const checksums = {}
@@ -25,14 +30,21 @@ const sumsFile = path.join(dir, 'SHA256SUMS.txt')
 if (fs.existsSync(sumsFile)) {
   for (const line of fs.readFileSync(sumsFile, 'utf8').split('\n')) {
     const match = line.trim().match(/^([0-9a-f]{64})\s+\*?(.+)$/i)
-    if (match) checksums[match[2].trim()] = match[1]
+    if (match) checksums[match[2].trim()] = match[1].toLowerCase()
   }
 }
 
+// v2.0.2 is Windows-only; macOS/Linux point to v2.0.0
 const assets = {
   windows: `OPEN-VERSE-${VERSION}-win64-setup.exe`,
-  macos: `OPEN-VERSE-${VERSION}-arm64.dmg`,
-  linux: `OPEN-VERSE-${VERSION}.AppImage`
+  macos: 'OPEN-VERSE-2.0.0-arm64.dmg',
+  linux: 'OPEN-VERSE-2.0.0.AppImage'
+}
+
+const baseUrls = {
+  windows: `https://github.com/cn2-dev/open-verse-releases/releases/download/v${VERSION}`,
+  macos: 'https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.0',
+  linux: 'https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.0'
 }
 
 // The Android updater only prompts when platforms.android carries a URL, so
@@ -47,7 +59,7 @@ if (fs.existsSync(path.join(dir, apk))) {
 const platforms = {}
 for (const [platform, file] of Object.entries(assets)) {
   platforms[platform] = {
-    url: `${BASE_URL}/${file}`,
+    url: `${baseUrls[platform]}/${file}`,
     sha256: checksums[file] || null
   }
 }
@@ -58,7 +70,7 @@ const manifest = {
   releaseNotes: RELEASE_NOTES,
   platforms,
   checksums: {
-    url: `${BASE_URL}/SHA256SUMS.txt`
+    url: `${baseUrls.windows}/SHA256SUMS.txt`
   }
 }
 
