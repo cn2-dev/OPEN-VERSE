@@ -207,6 +207,7 @@ jobs:
             hermes-agent/apps/desktop/release/*.zip
             hermes-agent/apps/desktop/release/*.AppImage
             hermes-agent/apps/desktop/release/stable*.yml
+            hermes-agent/apps/desktop/release/latest*.yml
           if-no-files-found: error
           retention-days: 5
 
@@ -251,23 +252,18 @@ jobs:
       - name: Publish the v2.0.2 release
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          REPO="cn2-dev/open-verse-releases"
-          TAG="v2.0.2"
-          # The release is created here so a fresh tag never blocks the upload.
-          if ! gh release view "$TAG" --repo "$REPO" > /dev/null 2>&1; then
-            gh release create "$TAG" --repo "$REPO" --target main \
-              --title "OPEN-VERSE v2.0.2" \
-              --notes $'CN2 Infinity Visual Overhaul\n\n- Live animated CN2 Infinity splash screen with particle system\n- One-time welcome screen with provider configuration (API key/Ollama/custom)\n- TASKS terminology across all 9 locales (Chats → TASKS)\n- Feather/wing icons replaced with infinity emblem in sidebar, splash, and workspace\n- Landing dashboard: animated infinity hero, capability cards, telemetry strip, ACTIVE TASKS section\n- Window default size: 1440×900 (wide layout)\n- Version bump to 2.0.2\n\nThis is a Windows-only release. macOS and Linux binaries remain at v2.0.0.\nSHA256: see SHA256SUMS.txt' \
-              || echo "::warning::Release $TAG already exists (created by a parallel run)"
-          fi
-          shopt -s nullglob
-          cd dist
-          for f in *.exe *.dmg *.zip *.AppImage SHA256SUMS.txt latest.json stable.yml stable-mac.yml stable-linux.yml; do
-            [ -f "$f" ] || continue
-            echo "Uploading $f"
-            gh release upload "$TAG" "$f" --clobber --repo "$REPO"
-          done
-          echo "Published $TAG:"
-          gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[].name'
+          REPO: cn2-dev/open-verse-releases
+          TAG: v2.0.2
+          DIST: dist
+          NOTES: 'CN2 Infinity Visual Overhaul
+
+            - Live animated CN2 Infinity splash screen with particle system
+            - One-time welcome screen with provider configuration (API key/Ollama/custom)
+            - TASKS terminology across all 9 locales (Chats -> TASKS)
+            - Feather/wing icons replaced with infinity emblem in sidebar, splash, and workspace
+            - Landing dashboard: animated infinity hero, capability cards, telemetry strip, ACTIVE TASKS section
+            - Window default size: 1440x900 (wide layout)
+            - Version bump to 2.0.2
+
+            SHA256: see SHA256SUMS.txt'
+        run: .github/scripts/publish-release.sh

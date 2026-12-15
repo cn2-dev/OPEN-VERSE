@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Writes the electron-updater feed files for the OPEN-VERSE release:
- * stable.yml (Windows), stable-mac.yml (macOS) and stable-linux.yml (Linux).
+ * stable.yml (Windows), stable-mac.yml (macOS) and stable-linux.yml (Linux),
+ * plus the same three under the `latest` channel name.
  *
  * The desktop app's updater CHECKS for these files against the
  * version-independent base (https://github.com/cn2-dev/open-verse-releases/
@@ -17,6 +18,18 @@
  * The channel name is the one the app asks for at runtime: the install stamp
  * resolves to 'stable', and electron-updater's generic provider requests
  * <channel>.yml (Windows), <channel>-mac.yml and <channel>-linux.yml.
+ * The `latest` spellings are written too: a build that predates the channel
+ * contract (or any client that asks for electron-builder's default channel)
+ * requests `latest.yml`, and a 404 there reads as "no update" rather than
+ * "an update is available".
+ *
+ * Each feed carries the version OF THE ARTIFACT it points at, not the version
+ * of the release that happens to host the feed file. A macOS feed that says
+ * `version: 2.0.2` while its file URL still serves the 2.0.0 .dmg would make
+ * a 2.0.0 client download itself forever: it sees 2.0.2, installs the 2.0.0
+ * binary, and the next check offers 2.0.2 again. The artifact version is
+ * read off the filename, and the release directory in the asset URL follows
+ * it, so a feed can never point at bytes that disagree with its own version.
  *
  * Usage: node .github/scripts/generate-update-feeds.mjs <directory with the binaries>
  */
@@ -26,27 +39,32 @@ import path from 'node:path'
 
 const VERSION = '2.0.2'
 const CHANNEL = 'stable'
+// electron-updater's default channel name. A client that does not pin one
+// asks for `latest.yml`; publishing it costs one file per platform.
+const CHANNELS = [CHANNEL, 'latest']
+const RELEASE_DOWNLOAD_BASE = 'https://github.com/cn2-dev/open-verse-releases/releases/download'
 
+// The suffix electron-updater appends to the channel name per platform:
+// none on Windows, `-mac` on macOS and `-linux` on Linux.
 const feeds = [
-  { 
-    feed: `${CHANNEL}.yml`, 
-    candidates: [`OPEN-VERSE-${VERSION}-win64-setup.exe`],
-    assetBase: `https://github.com/cn2-dev/open-verse-releases/releases/download/v${VERSION}`
-  },
-  { 
-    feed: `${CHANNEL}-mac.yml`, 
-    candidates: [`OPEN-VERSE-2.0.0-arm64.zip`, `OPEN-VERSE-2.0.0-arm64.dmg`],
-    assetBase: `https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.0`
-  },
-  { 
-    feed: `${CHANNEL}-linux.yml`, 
-    candidates: [`OPEN-VERSE-2.0.0.AppImage`],
-    assetBase: `https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.0`
-  }
+  { suffix: '', candidates: [`OPEN-VERSE-${VERSION}-win64-setup.exe`] },
+  { suffix: '-mac', candidates: [`OPEN-VERSE-${VERSION}-arm64.zip`, `OPEN-VERSE-${VERSION}-arm64.dmg`, 'OPEN-VERSE-2.0.0-arm64.zip', 'OPEN-VERSE-2.0.0-arm64.dmg'] },
+  { suffix: '-linux', candidates: [`OPEN-VERSE-${VERSION}.AppImage`, 'OPEN-VERSE-2.0.0.AppImage'] }
 ]
 
 const dir = process.argv[2] || process.cwd()
 const releaseDate = new Date().toISOString()
+
+/**
+ * The version an artifact filename carries: OPEN-VERSE-2.0.2-win64-setup.exe
+ * and OPEN-VERSE-2.0.2.AppImage both yield 2.0.2.
+ * @param {string} file
+ * @returns {string | null}
+ */
+function artifactVersion(file) {
+  const match = file.match(/OPEN-VERSE-(\d+\.\d+\.\d+)/)
+  return match ? match[1] : null
+}
 
 /**
  * @param {string} file
@@ -61,27 +79,36 @@ function digest(file) {
 }
 
 let written = 0
-for (const { feed, candidates, assetBase } of feeds) {
-  const target = path.join(dir, feed)
+for (const { suffix, candidates } of feeds) {
   const name = candidates.find(candidate => fs.existsSync(path.join(dir, candidate)))
   if (!name) {
-    console.log(`[update-feed] no installer for ${feed} (looked for ${candidates.join(', ')}) - skipped`)
+    console.log(`[update-feed] no installer for ${CHANNEL}${suffix} (looked for ${candidates.join(', ')}) - skipped`)
     continue
   }
+  const version = artifactVersion(name)
+  if (!version) {
+    throw new Error(`[update-feed] cannot read a version out of ${name}`)
+  }
   const { sha512, size } = digest(path.join(dir, name))
-  const yaml = [
-    `version: ${VERSION}`,
-    'files:',
-    `  - url: ${assetBase}/${name}`,
-    `    sha512: ${sha512}`,
-    `    size: ${size}`,
-    `path: ${name}`,
-    `sha512: ${sha512}`,
-    `releaseDate: '${releaseDate}'`,
-    ''
-  ].join('\n')
-  fs.writeFileSync(target, yaml)
-  written += 1
-  console.log(`[update-feed] wrote ${target} (${name} @ ${assetBase}/${name}, ${size} bytes)`)
+  // The bytes live in the release that OWNS them, not in the release that
+  // happens to serve this feed file.
+  const assetUrl = `${RELEASE_DOWNLOAD_BASE}/v${version}/${name}`
+  for (const channel of CHANNELS) {
+    const target = path.join(dir, `${channel}${suffix}.yml`)
+    const yaml = [
+      `version: ${version}`,
+      'files:',
+      `  - url: ${assetUrl}`,
+      `    sha512: ${sha512}`,
+      `    size: ${size}`,
+      `path: ${name}`,
+      `sha512: ${sha512}`,
+      `releaseDate: '${releaseDate}'`,
+      ''
+    ].join('\n')
+    fs.writeFileSync(target, yaml)
+    written += 1
+    console.log(`[update-feed] wrote ${target} (${name} @ ${assetUrl}, ${size} bytes, version ${version})`)
+  }
 }
 console.log(`[update-feed] ${written} feed file(s) written`)
