@@ -121,6 +121,8 @@ jobs:
       # so the rebrand travels with the release bits.
       - name: Stage the agent payload
         working-directory: hermes-agent/apps/desktop
+        env:
+          HERMES_PYTHON: ${{ env.HERMES_PYTHON }}
         run: pnpm run payload
 
       - name: Build the desktop app
