@@ -40,7 +40,10 @@ jobs:
             unpacked: release/win-unpacked
             payload: release/win-unpacked/resources/agent-payload
             smoke: true
-          - os: macos-latest
+          # macos-latest is capacity-blocked for this account ("The job was
+          # not acquired by Runner of type hosted even after multiple
+          # attempts"), while macos-15 acquires an arm64 runner reliably.
+          - os: macos-15
             name: macOS (arm64)
             builder-args: --mac dmg zip
             unpacked: release/mac-arm64
@@ -191,7 +194,7 @@ jobs:
         run: rm -rf build/agent-payload
 
       - name: Free the unpacked macOS tree
-        if: matrix.os == 'macos-latest'
+        if: matrix.os == 'macos-15'
         working-directory: hermes-agent/apps/desktop
         run: rm -rf release/mac-arm64
 
