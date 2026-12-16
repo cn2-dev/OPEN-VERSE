@@ -49,12 +49,23 @@ if ! gh release view "$TAG" --repo "$REPO" > /dev/null 2>&1; then
 fi
 
 shopt -s nullglob
-# The feed files are uploaded LAST and with --clobber: electron-builder's own
-# --publish step writes latest.yml with RELATIVE asset URLs, and the absolute
-# URLs in the generated feeds are what let an installed client download from
-# the release that owns the bytes.
-for f in *.exe *.dmg *.zip *.AppImage *.apk SHA256SUMS.txt latest.json; do
+# The binaries of THIS release only. The staging directory also holds the
+# previous releases' binaries (they are the fallback artifacts for a platform
+# this release does not rebuild), and uploading those would put a 2.0.0
+# installer inside the 2.0.2 release — a release whose assets no longer
+# match its name. A binary joins this release only when its filename carries
+# this release's version.
+VERSION="${TAG#v}"
+for f in *.exe *.dmg *.zip *.AppImage *.apk *.blockmap SHA256SUMS.txt latest.json; do
   [ -f "$f" ] || continue
+  case "$f" in
+    OPEN-VERSE-*)
+      case "$f" in
+        *"$VERSION"*) ;;
+        *) echo "Skipping $f (not a $VERSION artifact)"; continue ;;
+      esac
+      ;;
+  esac
   echo "Uploading $f"
   gh release upload "$TAG" "$f" --clobber --repo "$REPO"
 done

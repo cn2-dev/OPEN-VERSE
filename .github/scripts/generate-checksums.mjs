@@ -17,24 +17,41 @@ import path from 'node:path'
 
 const dir = process.argv[2] || process.cwd()
 
-// The published artifacts, newest first. The macOS entry falls back to the
-// 2.0.0 build when this release does not ship a new macOS installer, so the
-// checksum file always describes the bytes the download card links to.
-const candidates = [
-  'OPEN-VERSE-2.0.2-win64-setup.exe',
-  'OPEN-VERSE-2.0.2-arm64.zip',
-  'OPEN-VERSE-2.0.2-arm64.dmg',
-  'OPEN-VERSE-2.0.2.AppImage',
-  'OPEN-VERSE-2.0.2.apk',
-  'OPEN-VERSE-2.0.0-arm64.zip',
-  'OPEN-VERSE-2.0.0-arm64.dmg',
-  'OPEN-VERSE-2.0.0.AppImage'
+/**
+ * The version an artifact filename carries.
+ * @param {string} file
+ * @returns {string | null}
+ */
+function artifactVersion(file) {
+  const match = file.match(/(\d+\.\d+\.\d+)/)
+  return match ? match[1] : null
+}
+
+// The artifacts of each platform, newest first. The macOS and Linux entries
+// fall back to the 2.0.0 build when this release does not ship a new binary
+// for that platform, so the checksum file always describes the bytes the
+// download card links to.
+const platforms = [
+  ['OPEN-VERSE-2.0.2-win64-setup.exe'],
+  ['OPEN-VERSE-2.0.2-arm64.zip', 'OPEN-VERSE-2.0.2-arm64.dmg', 'OPEN-VERSE-2.0.0-arm64.zip', 'OPEN-VERSE-2.0.0-arm64.dmg'],
+  ['OPEN-VERSE-2.0.2.AppImage', 'OPEN-VERSE-2.0.0.AppImage'],
+  ['OPEN-VERSE-2.0.2.apk']
 ]
 
+const selected = []
+for (const candidates of platforms) {
+  const present = candidates.filter(candidate => fs.existsSync(path.join(dir, candidate)))
+  if (!present.length) continue
+  // The newest present artifact decides the version, and only the artifacts
+  // of that one version are listed: a checksum file must not mix a 2.0.0
+  // artifact into a 2.0.2 release.
+  const version = artifactVersion(present[0])
+  selected.push(...present.filter(candidate => artifactVersion(candidate) === version))
+}
+
 const lines = []
-for (const name of candidates) {
+for (const name of selected) {
   const file = path.join(dir, name)
-  if (!fs.existsSync(file)) continue
   const hash = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').toUpperCase()
   lines.push(`${hash}  ${name}`)
   console.log(`[checksums] ${name} ${hash}`)

@@ -82,23 +82,28 @@ function digest(file) {
 
 let written = 0
 for (const { suffix, candidates } of feeds) {
-  // EVERY candidate that is actually present ships in the feed: macOS has
-  // two artifacts for one build (the .zip the updater installs and the .dmg
-  // a person downloads), and the published v2.0.0 mac feed listed both.
-  const names = candidates.filter(candidate => fs.existsSync(path.join(dir, candidate)))
-  if (!names.length) {
+  // The newest candidate that is actually present decides the version, and
+  // ONLY the artifacts of that same version join the feed. Mixing versions
+  // would put a 2.0.0 artifact under a feed that says `version: 2.0.2` —
+  // the exact disagreement that makes a client download itself forever.
+  const present = candidates.filter(candidate => fs.existsSync(path.join(dir, candidate)))
+  if (!present.length) {
     console.log(`[update-feed] no installer for ${CHANNEL}${suffix} (looked for ${candidates.join(', ')}) - skipped`)
     continue
   }
-  const version = artifactVersion(names[0])
+  const version = artifactVersion(present[0])
   if (!version) {
-    throw new Error(`[update-feed] cannot read a version out of ${names[0]}`)
+    throw new Error(`[update-feed] cannot read a version out of ${present[0]}`)
   }
+  // EVERY artifact of that one version ships in the feed: macOS has two for
+  // one build (the .zip the updater installs and the .dmg a person
+  // downloads), and the published v2.0.0 mac feed listed both.
+  const names = present.filter(candidate => artifactVersion(candidate) === version)
   const entries = names.map(name => {
     const { sha512, size } = digest(path.join(dir, name))
     // The bytes live in the release that OWNS them, not in the release that
     // happens to serve this feed file.
-    return { name, sha512, size, url: `${RELEASE_DOWNLOAD_BASE}/v${version}/${name}` }
+    return { name, sha512, size, url: `${RELEASE_DOWNLOAD_BASE}/v${artifactVersion(name)}/${name}` }
   })
   for (const channel of CHANNELS) {
     const target = path.join(dir, `${channel}${suffix}.yml`)
