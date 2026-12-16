@@ -1,0 +1,8 @@
+# Shell scripts run by the release pipeline. A CRLF checkout makes bash fail
+# with `$'\r': command not found`, and Windows checkouts default to CRLF.
+*.sh text eol=lf
+
+# The updater feeds are compared byte-for-byte against what the pipeline
+# generated; keep them LF everywhere.
+stable*.yml text eol=lf
+latest*.yml text eol=lf

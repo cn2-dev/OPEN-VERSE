@@ -1,7 +1,7 @@
 {
   "version": "2.0.2",
   "status": "released",
-  "releaseNotes": "CN2 Infinity Visual Overhaul\n\n- Live animated CN2 Infinity splash screen with particle system\n- One-time welcome screen with provider configuration (API key/Ollama/custom)\n- TASKS terminology across all 9 locales (Chats → TASKS)\n- Feather/wing icons replaced with infinity emblem in sidebar, splash, and workspace\n- Landing dashboard: animated infinity hero, capability cards, telemetry strip, ACTIVE TASKS section\n- Window default size: 1440×900 (wide layout)\n- Version bump to 2.0.2\n\nThis is a Windows-only release. macOS and Linux binaries remain at v2.0.0.\nSHA256: see SHA256SUMS.txt",
+  "releaseNotes": "CN2 Infinity Visual Overhaul\n\n- Live animated CN2 Infinity splash screen with particle system\n- One-time welcome screen with provider configuration (API key/Ollama/custom)\n- TASKS terminology across all 9 locales (Chats → TASKS)\n- Feather/wing icons replaced by infinity emblem in sidebar, splash, and workspace\n- Landing dashboard: animated infinity hero, capability cards, telemetry strip, ACTIVE TASKS section\n- Window default size: 1440×900 (wide layout)\n- Version bump to 2.0.2\n\nWindows and Linux ship v2.0.2. The macOS build remains at v2.0.0 — no macOS build runner was available for this release.\nSHA256: see SHA256SUMS.txt",
   "platforms": {
     "windows": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.2/OPEN-VERSE-2.0.2-win64-setup.exe",
@@ -12,8 +12,8 @@
       "sha256": "f552b816cce5225dd8a1a3f45bc99c138c3f2bbff492e268379ba149d510fbcb"
     },
     "linux": {
-      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.0/OPEN-VERSE-2.0.0.AppImage",
-      "sha256": "dc2086e0826d9790dd75b370729c11fd5a94cd9657d1e9aacc93ce0046bc28de"
+      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.2/OPEN-VERSE-2.0.2.AppImage",
+      "sha256": "992107632c3fd284812552ef371e5d02b31bd9663a60bda68e60d3ed12751e73"
     }
   },
   "checksums": {
