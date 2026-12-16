@@ -45,7 +45,9 @@ const CHANNELS = [CHANNEL, 'latest']
 const RELEASE_DOWNLOAD_BASE = 'https://github.com/cn2-dev/open-verse-releases/releases/download'
 
 // The suffix electron-updater appends to the channel name per platform:
-// none on Windows, `-mac` on macOS and `-linux` on Linux.
+// none on Windows, `-mac` on macOS and `-linux` on Linux. The candidates are
+// ordered by preference: the first one is the artifact electron-updater
+// installs, and every one that is present ships in the feed.
 const feeds = [
   { suffix: '', candidates: [`OPEN-VERSE-${VERSION}-win64-setup.exe`] },
   { suffix: '-mac', candidates: [`OPEN-VERSE-${VERSION}-arm64.zip`, `OPEN-VERSE-${VERSION}-arm64.dmg`, 'OPEN-VERSE-2.0.0-arm64.zip', 'OPEN-VERSE-2.0.0-arm64.dmg'] },
@@ -80,35 +82,46 @@ function digest(file) {
 
 let written = 0
 for (const { suffix, candidates } of feeds) {
-  const name = candidates.find(candidate => fs.existsSync(path.join(dir, candidate)))
-  if (!name) {
+  // EVERY candidate that is actually present ships in the feed: macOS has
+  // two artifacts for one build (the .zip the updater installs and the .dmg
+  // a person downloads), and the published v2.0.0 mac feed listed both.
+  const names = candidates.filter(candidate => fs.existsSync(path.join(dir, candidate)))
+  if (!names.length) {
     console.log(`[update-feed] no installer for ${CHANNEL}${suffix} (looked for ${candidates.join(', ')}) - skipped`)
     continue
   }
-  const version = artifactVersion(name)
+  const version = artifactVersion(names[0])
   if (!version) {
-    throw new Error(`[update-feed] cannot read a version out of ${name}`)
+    throw new Error(`[update-feed] cannot read a version out of ${names[0]}`)
   }
-  const { sha512, size } = digest(path.join(dir, name))
-  // The bytes live in the release that OWNS them, not in the release that
-  // happens to serve this feed file.
-  const assetUrl = `${RELEASE_DOWNLOAD_BASE}/v${version}/${name}`
+  const entries = names.map(name => {
+    const { sha512, size } = digest(path.join(dir, name))
+    // The bytes live in the release that OWNS them, not in the release that
+    // happens to serve this feed file.
+    return { name, sha512, size, url: `${RELEASE_DOWNLOAD_BASE}/v${version}/${name}` }
+  })
   for (const channel of CHANNELS) {
     const target = path.join(dir, `${channel}${suffix}.yml`)
     const yaml = [
       `version: ${version}`,
       'files:',
-      `  - url: ${assetUrl}`,
-      `    sha512: ${sha512}`,
-      `    size: ${size}`,
-      `path: ${name}`,
-      `sha512: ${sha512}`,
+      ...entries.flatMap(entry => [
+        `  - url: ${entry.url}`,
+        `    sha512: ${entry.sha512}`,
+        `    size: ${entry.size}`
+      ]),
+      // The single-file fields describe the artifact electron-updater picks.
+      // With more than one file they would be ambiguous, so they are left out
+      // exactly as the published v2.0.0 mac feed left them out.
+      ...(entries.length === 1
+        ? [`path: ${entries[0].name}`, `sha512: ${entries[0].sha512}`]
+        : []),
       `releaseDate: '${releaseDate}'`,
       ''
     ].join('\n')
     fs.writeFileSync(target, yaml)
     written += 1
-    console.log(`[update-feed] wrote ${target} (${name} @ ${assetUrl}, ${size} bytes, version ${version})`)
+    console.log(`[update-feed] wrote ${target} (${entries.map(entry => `${entry.name} @ ${entry.url}, ${entry.size} bytes`).join('; ')}, version ${version})`)
   }
 }
 console.log(`[update-feed] ${written} feed file(s) written`)
