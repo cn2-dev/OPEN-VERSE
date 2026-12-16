@@ -1,15 +1,15 @@
 {
   "version": "2.0.2",
   "status": "released",
-  "releaseNotes": "CN2 Infinity Visual Overhaul\n\n- Live animated CN2 Infinity splash screen with particle system\n- One-time welcome screen with provider configuration (API key/Ollama/custom)\n- TASKS terminology across all 9 locales (Chats → TASKS)\n- Feather/wing icons replaced by infinity emblem in sidebar, splash, and workspace\n- Landing dashboard: animated infinity hero, capability cards, telemetry strip, ACTIVE TASKS section\n- Window default size: 1440×900 (wide layout)\n- Version bump to 2.0.2\n\nWindows and Linux ship v2.0.2. The macOS build remains at v2.0.0 — no macOS build runner was available for this release.\nSHA256: see SHA256SUMS.txt",
+  "releaseNotes": "CN2 Infinity Visual Overhaul\n\n- Live animated CN2 Infinity splash screen with particle system\n- One-time welcome screen with provider configuration (API key/Ollama/custom)\n- TASKS terminology across all 9 locales (Chats → TASKS)\n- Feather/wing icons replaced by infinity emblem in sidebar, splash, and workspace\n- Landing dashboard: animated infinity hero, capability cards, telemetry strip, ACTIVE TASKS section\n- Window default size: 1440×900 (wide layout)\n- Version bump to 2.0.2\n\nWindows, macOS and Linux all ship v2.0.2.\nSHA256: see SHA256SUMS.txt",
   "platforms": {
     "windows": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.2/OPEN-VERSE-2.0.2-win64-setup.exe",
       "sha256": "fca947a681710276899f2cca007aa12f37cb6b61f806aa59c505a11016553d76"
     },
     "macos": {
-      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.0/OPEN-VERSE-2.0.0-arm64.dmg",
-      "sha256": "f552b816cce5225dd8a1a3f45bc99c138c3f2bbff492e268379ba149d510fbcb"
+      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.2/OPEN-VERSE-2.0.2-arm64.dmg",
+      "sha256": "90fcae2c9b32d265c18dbc5c7db4e73fa26ab5fbce69bb4e44778f574c23b2c4"
     },
     "linux": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.2/OPEN-VERSE-2.0.2.AppImage",
