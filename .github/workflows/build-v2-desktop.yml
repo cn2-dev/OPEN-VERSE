@@ -221,6 +221,15 @@ jobs:
       # sources even though it does not build anything itself.
       - uses: actions/checkout@v4
 
+      # The release tooling lives in the PUBLIC release repository, so there
+      # is exactly one copy of it: the CI that publishes and the maintainer
+      # who publishes from a shell run through the same code.
+      - uses: actions/checkout@v4
+        with:
+          repository: cn2-dev/open-verse-releases
+          ref: main
+          path: release-tooling
+
       - uses: actions/download-artifact@v4
         with:
           pattern: desktop-binaries-*
@@ -244,10 +253,10 @@ jobs:
           cat SHA256SUMS.txt
 
       - name: Generate latest.json
-        run: node .github/scripts/generate-release-manifest.mjs dist
+        run: node release-tooling/.github/scripts/generate-release-manifest.mjs dist
 
       - name: Generate the updater feeds
-        run: node .github/scripts/generate-update-feeds.mjs dist
+        run: node release-tooling/.github/scripts/generate-update-feeds.mjs dist
 
       - name: Publish the v2.0.2 release
         env:
@@ -266,4 +275,4 @@ jobs:
             - Version bump to 2.0.2
 
             SHA256: see SHA256SUMS.txt'
-        run: .github/scripts/publish-release.sh
+        run: bash release-tooling/.github/scripts/publish-release.sh
