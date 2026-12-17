@@ -112,11 +112,70 @@ jobs:
           fi
           gh release upload "$TAG" OPEN-VERSE-2.0.3.apk --clobber --repo "$REPO"
 
+      - name: Publish the APK's checksum to the release and the site
+        env:
+          RELEASE_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
+          SITE_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REPO="cn2-dev/open-verse-releases"
+          TAG="v2.0.3"
+          APK="OPEN-VERSE-2.0.3.apk"
+          # The download page prints the APK's checksum, so the checksum has to
+          # name the APK this run published. The Android build is not byte
+          # reproducible (the archive carries timestamps), so every run has a
+          # fresh digest: publishing the APK without this step leaves the site
+          # advertising a digest the download does not match.
+          DIGEST="$(sha256sum "$APK" | cut -d' ' -f1)"
+          echo "APK digest: $DIGEST"
+          curl -fsSL -o SHA256SUMS.txt "https://github.com/$REPO/releases/download/$TAG/SHA256SUMS.txt"
+          curl -fsSL -o latest.json "https://github.com/$REPO/releases/download/$TAG/latest.json"
+          python3 - "$DIGEST" "$APK" <<'PY'
+          import json
+          import sys
+
+          digest, name = sys.argv[1].lower(), sys.argv[2]
+
+          lines = []
+          replaced = False
+          for line in open("SHA256SUMS.txt", encoding="utf-8").read().splitlines():
+              if line.strip().endswith(name):
+                  line = f"{digest.upper()}  {name}"
+                  replaced = True
+              lines.append(line)
+          if not replaced:
+              lines.append(f"{digest.upper()}  {name}")
+          with open("SHA256SUMS.txt", "w", encoding="utf-8") as handle:
+              handle.write("\n".join(lines) + "\n")
+
+          with open("latest.json", encoding="utf-8-sig") as handle:
+              manifest = json.load(handle)
+          android = manifest.get("platforms", {}).get("android")
+          if android is None:
+              raise SystemExit("the release manifest has no android entry")
+          android["sha256"] = digest
+          with open("latest.json", "w", encoding="utf-8") as handle:
+              json.dump(manifest, handle, indent=2)
+              handle.write("\n")
+          PY
+          GH_TOKEN="$RELEASE_TOKEN" gh release upload "$TAG" SHA256SUMS.txt latest.json --clobber --repo "$REPO"
+          # The website serves its own copy of the manifest, so it has to
+          # carry the same digest. The contents API commits it without a
+          # merge: a push from CI would race every human commit to main.
+          CURRENT="$(GH_TOKEN="$SITE_TOKEN" gh api "repos/$GITHUB_REPOSITORY/contents/website/latest.json" --jq .sha)"
+          GH_TOKEN="$SITE_TOKEN" gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/website/latest.json" \
+            -f message="website: publish the checksum of the APK this run published" \
+            -f content="$(base64 -w0 latest.json)" \
+            -f sha="$CURRENT" \
+            -f branch="$GITHUB_REF_NAME" > /dev/null
+          echo "Published the APK checksum to the release and the site."
+
   build-ios:
     # Unsigned IPA for sideloading / TestFlight import. Runs independently of Android.
-    # Use macos-14 (Xcode 15.x) for compatibility with React Native 0.81.6.
-    # macos-latest now points to macOS 26 with Xcode 26 which has Swift library path issues.
-    runs-on: macos-14
+    # Use macos-13 (Xcode 15.x) for compatibility with React Native 0.81.6.
+    # macos-latest points to macOS 26 with Xcode 26 which has Swift library path issues.
+    # macos-14 is deprecated/unavailable.
+    runs-on: macos-13
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
