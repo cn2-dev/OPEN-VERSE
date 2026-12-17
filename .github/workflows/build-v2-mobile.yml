@@ -111,12 +111,20 @@ jobs:
   build-ios:
     # Unsigned IPA for sideloading / TestFlight import. Runs independently of Android.
     continue-on-error: true
-    runs-on: macos-15
+    runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+
+      - name: Detect Xcode scheme
+        working-directory: mobile-shell/ios
+        run: |
+          echo "=== Available schemes ==="
+          xcodebuild -workspace AnythingLLM.xcworkspace -list
+          echo "=== Available schemes (JSON) ==="
+          xcodebuild -workspace AnythingLLM.xcworkspace -list -json
 
       - name: Install JS & CocoaPods Dependencies
         working-directory: mobile-shell
@@ -143,7 +151,10 @@ jobs:
       - name: Build Unsigned iOS Archive & Package IPA
         working-directory: mobile-shell/ios
         run: |
-          xcodebuild -workspace AnythingLLM.xcworkspace -scheme AnythingLLM -configuration Release \
+          # Detect scheme name from the workspace
+          SCHEME=$(xcodebuild -workspace AnythingLLM.xcworkspace -list -json | jq -r '.workspace.schemes[0]')
+          echo "Using scheme: $SCHEME"
+          xcodebuild -workspace AnythingLLM.xcworkspace -scheme "$SCHEME" -configuration Release \
             -sdk iphoneos CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
             -archivePath build/OPEN-VERSE.xcarchive archive
           mkdir -p build/Payload
