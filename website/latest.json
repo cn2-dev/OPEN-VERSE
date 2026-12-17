@@ -1,22 +1,22 @@
 {
-  "version": "2.0.2",
+  "version": "2.0.3",
   "status": "released",
-  "releaseNotes": "CN2 Infinity Visual Overhaul\n\n- Live animated CN2 Infinity splash screen with particle system\n- One-time welcome screen with provider configuration (API key/Ollama/custom)\n- TASKS terminology across all 9 locales (Chats → TASKS)\n- Feather/wing icons replaced by infinity emblem in sidebar, splash, and workspace\n- Landing dashboard: animated infinity hero, capability cards, telemetry strip, ACTIVE TASKS section\n- Window default size: 1440×900 (wide layout)\n- Version bump to 2.0.2\n\nWindows, macOS and Linux all ship v2.0.2.\nSHA256: see SHA256SUMS.txt",
+  "releaseNotes": "OPEN-VERSE Brand Splash, Google Sign-In & Windows Boot Fix\n\n- The real OPEN-VERSE brand artwork now opens the app: the welcome splash is the shipped\n  WELCOME TO OPEN-VERSE / THINK - SEARCH - EXECUTE emblem, centered on a deep midnight-navy\n  field with a quiet gateway status line (the drawn cyan-purple infinity emblem is gone)\n- A first run opens through the artwork and asks you to sign in with your own Google account\n  (OAuth 2.0 desktop client, PKCE, your real browser). The TASKS workspace stays out of reach\n  until the sign-in completes; a returning launch skips the gate and goes straight to TASKS\n- The boot splash can no longer lock the app: after 12 seconds the workspace opens and a\n  status banner says the gateway is still coming, with a retry\n- Windows boot fix: the local gateway is asked for a cold-start budget that fits the app's\n  own boot wait, so a slow start (plugin install, warmup, MCP reconcile) is no longer\n  reported as a failed gateway and the splash no longer freezes on it\n- Windows auto-update now installs silently\n- Version bump to 2.0.3\n\nWindows, macOS and Linux all ship v2.0.3.\nSHA256: see SHA256SUMS.txt",
   "platforms": {
     "windows": {
-      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.2/OPEN-VERSE-2.0.2-win64-setup.exe",
-      "sha256": "fca947a681710276899f2cca007aa12f37cb6b61f806aa59c505a11016553d76"
+      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.3/OPEN-VERSE-2.0.3-win64-setup.exe",
+      "sha256": "190656ed4ef61f402251bd0790ba4ddadaa599cff33d2db5cfa8f75e30ee76a4"
     },
     "macos": {
-      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.2/OPEN-VERSE-2.0.2-arm64.dmg",
-      "sha256": "90fcae2c9b32d265c18dbc5c7db4e73fa26ab5fbce69bb4e44778f574c23b2c4"
+      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.3/OPEN-VERSE-2.0.3-arm64.dmg",
+      "sha256": "bc2ad8716de89647480df58ecda3df2119c866d89c85fb771dd8a37ac4d7c329"
     },
     "linux": {
-      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.2/OPEN-VERSE-2.0.2.AppImage",
-      "sha256": "992107632c3fd284812552ef371e5d02b31bd9663a60bda68e60d3ed12751e73"
+      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.3/OPEN-VERSE-2.0.3.AppImage",
+      "sha256": "6dac4b8e79d4025538faf1f9404fbef2227886698c6cb50e6b52058d67a7bc58"
     }
   },
   "checksums": {
-    "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.2/SHA256SUMS.txt"
+    "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.3/SHA256SUMS.txt"
   }
 }

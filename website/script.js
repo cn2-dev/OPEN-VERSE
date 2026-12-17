@@ -1,5 +1,5 @@
 /* ============================================================================
-   OPEN-VERSE v2.0.2 — site behaviour
+   OPEN-VERSE v2.0.3 — site behaviour
    Mobile nav, scroll reveals, and the release-status line that reads the
    same latest.json the in-app auto-updater uses, so the site and the desktop
    app always agree on what is published.
