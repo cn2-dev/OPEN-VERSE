@@ -6,3 +6,11 @@
 /stable-mac.yml
 /stable-linux.yml
 /release-staging/
+
+# Local secrets. .env carries the Google OAuth Desktop credentials for the
+# first-launch sign-in; it must NEVER reach GitHub. Only .env.example (the
+# documented, value-free template) is tracked.
+/.env
+/.env.local
+/.env.*.local
+!.env.example
