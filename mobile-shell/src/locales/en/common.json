@@ -1184,6 +1184,18 @@
     "title": "Connect to OPEN-VERSE",
     "scan_description": "Scan the QR code for your OPEN-VERSE instance or client to sync its data to this mobile device for AI on the go!",
     "previous_connections": "Previous Connections",
+    "manual_entry": {
+      "title": "Manual Entry",
+      "fill_fields": "Please enter both server URL and password",
+      "button": "Enter Server Manually",
+      "server_url_label": "Server URL (e.g., http://192.168.1.100:8643)",
+      "password_label": "Server Password",
+      "password_placeholder": "OPENCODE_SERVER_PASSWORD",
+      "generate": "Generate Pairing Code",
+      "qr_generated": "Pairing Code Generated!",
+      "scan_instructions": "Scan this code with the OPEN-VERSE mobile app to pair",
+      "dismiss": "Dismiss"
+    },
     "verify": {
       "title": "Verify Connection",
       "go_back": "Go Back",
@@ -1195,6 +1207,21 @@
       "register_failed": "Failed to register device. Please try again.",
       "register_failed_reason": "Failed to register device: {{reason}}",
       "approval_failed": "Failed to register or approve device. Please try again."
+    },
+    "verify_opencode": {
+      "title": "Connect to OpenCode Server",
+      "checking": "Checking server...",
+      "checking_server": "Verifying OpenCode server...",
+      "creating_session": "Creating session...",
+      "connected": "Connected!",
+      "please_wait": "Please wait...",
+      "redirecting": "Opening session...",
+      "go_back": "Go Back",
+      "failed": "Connection failed",
+      "invalid_params": "Invalid connection parameters",
+      "token_expired": "Pairing token has expired. Please scan a new QR code.",
+      "server_unreachable": "Cannot reach server. Check the URL and network.",
+      "auth_failed": "Authentication failed. Check the server password."
     },
     "import": {
       "connection_expired": "Your existing connection to OPEN-VERSE Desktop expired.",

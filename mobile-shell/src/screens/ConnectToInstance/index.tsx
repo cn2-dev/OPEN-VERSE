@@ -3,14 +3,17 @@ import { useEffect, useState } from "react";
 import { useRoute } from "@react-navigation/native";
 import uiStore from "@/store/UIStore";
 import AnythingLLMExternal from "@/utils/AnythingLLMExternal";
+import OpenCodeExternal from "@/utils/OpenCodeExternal";
 
 import { MainView } from "./Main";
 import { VerifyView } from "./Verify";
+import { VerifyOpenCodeView } from "./VerifyOpenCode";
 import { ImportView } from "./Import";
 
 const PAGES = {
   start: (props: any) => <MainView {...props} />,
   verify: (props: any) => <VerifyView {...props} />,
+  verify_opencode: (props: any) => <VerifyOpenCodeView {...props} />,
   import: (props: any) => <ImportView {...props} />,
 };
 export type IWorkspacePageKey = keyof typeof PAGES;
@@ -19,6 +22,12 @@ export interface IExternalConnection {
   token: string;
   connectionUrl: string;
   platform: 'server' | 'desktop';
+}
+
+export interface IOpenCodeConnection {
+  serverUrl: string;
+  pairingToken: string;
+  sessionId?: string;
 }
 
 export default function ConnectToInstance() {

@@ -1,31 +1,37 @@
+// Build configuration for OPEN-VERSE Android app
+// Plugin management is handled in settings.gradle via @react-native/gradle-plugin
+// The com.facebook.react.rootproject plugin (applied below) sets up all necessary classpaths
+
+// Configure buildscript classpath for ALL projects (including :app)
+// This must be at the root level so it's available when :app is evaluated
 buildscript {
-    ext {
-        buildToolsVersion = "36.0.0"
-        minSdkVersion = 24
-        compileSdkVersion = 36
-        targetSdkVersion = 36
-        ndkVersion = "27.1.12297006"
-        kotlinVersion = "2.1.20"
-        objectboxVersion = "4.3.0"
-    }
     repositories {
-        // Google's Maven Central mirror, tried first: the canonical host
-        // answers HTTP 429 to the shared IPs of hosted CI runners.
         maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }
         google()
         mavenCentral()
     }
     dependencies {
-        classpath("com.android.tools.build:gradle")
-        classpath("com.facebook.react:react-native-gradle-plugin")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
-        classpath("io.objectbox:objectbox-gradle-plugin:$objectboxVersion")
-        // Add the Google Services plugin dependency
-        // This is used exclusively for Firebase functionality
-        classpath 'com.google.gms:google-services:4.4.3'
-        // Crashlytics: uploads the mapping/native symbol info crash reports are decoded with
-        classpath 'com.google.firebase:firebase-crashlytics-gradle:3.0.8'
+        classpath("io.objectbox:objectbox-gradle-plugin:4.3.0")
+        // Google services and Firebase Crashlytics removed for OPEN-VERSE build (no Firebase project configured)
+        // classpath 'com.google.gms:google-services:4.4.3'
+        // classpath 'com.google.firebase:firebase-crashlytics-gradle:3.0.8'
     }
 }
 
-apply plugin: "com.facebook.react.rootproject"
+plugins {
+    id("com.facebook.react.rootproject")
+}
+
+// Google services, Firebase, and ObjectBox removed for OPEN-VERSE build (no Firebase project configured)
+// ObjectBox is applied at app level only (requires Android/Kotlin/Java plugin)
+
+// Project-wide constants (hardcoded for now - gradle.properties not loaded early enough)
+ext {
+    buildToolsVersion = "36.0.0"
+    minSdkVersion = 24
+    compileSdkVersion = 36
+    targetSdkVersion = 36
+    ndkVersion = "27.1.12297006"
+    kotlinVersion = "2.1.20"
+    objectboxVersion = "4.3.0"
+}

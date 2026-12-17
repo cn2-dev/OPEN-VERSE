@@ -115,14 +115,14 @@
         </intent-filter>
 
         <!--
-          anythingllm:// deep links (eg. Hugging Face "Use this model" -> anythingllm://pull-hf?repo=...&file=...).
-          Same scheme as AnythingLLM Desktop. Handled in JS by src/utils/DeepLinks.
+          openverse:// deep links (eg. Hugging Face "Use this model" -> openverse://pull-hf?repo=...&file=...).
+          Handled in JS by src/utils/DeepLinks.
         -->
         <intent-filter>
             <action android:name="android.intent.action.VIEW" />
             <category android:name="android.intent.category.DEFAULT" />
             <category android:name="android.intent.category.BROWSABLE" />
-            <data android:scheme="anythingllm" />
+            <data android:scheme="openverse" />
         </intent-filter>
 
         <!--
@@ -215,7 +215,7 @@
         android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
         android:windowSoftInputMode="adjustNothing"
         android:excludeFromRecents="true"
-        android:taskAffinity="com.anythingllm.assistant"
+        android:taskAffinity="dev.cn2.openverse.assistant"
         android:exported="false" />
 
       <!--

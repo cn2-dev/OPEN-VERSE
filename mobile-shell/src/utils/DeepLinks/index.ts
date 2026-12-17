@@ -9,20 +9,20 @@ import Telemetry from '@/utils/Telemetry';
 import { parseHfRepoId } from '@/utils/api/hfGguf';
 
 /**
- * `anythingllm://` deep links. The scheme is registered in AndroidManifest.xml (VIEW intent filter on
+ * `openverse://` deep links. The scheme is registered in AndroidManifest.xml (VIEW intent filter on
  * MainActivity) and Info.plist (CFBundleURLTypes); iOS forwards non-file URLs to RCTLinkingManager in
  * AppDelegate. Desktop registers the same scheme, so one link works wherever the user is browsing from.
  *
  * Supported links:
  *
- *   anythingllm://pull-hf?repo=<org/name>&file=<quant.gguf>
+ *   openverse://pull-hf?repo=<org/name>&file=<quant.gguf>
  *     Hugging Face "Use this model" -> switch to the on-device provider, open the Hugging Face picker on
  *     that repo and highlight the requested GGUF file. The user still confirms the download themselves.
  *     `repo` may also be a full huggingface.co url. `model` is accepted as an alias of `repo` (what the
  *     Hugging Face local-apps deeplink hands us) and `file` is optional.
  */
 
-export const DEEP_LINK_SCHEME = 'anythingllm';
+export const DEEP_LINK_SCHEME = 'openverse';
 export const DEEP_LINK_ACTIONS = { PULL_HF: 'pull-hf' } as const;
 
 /** A `pull-hf` link waiting for the on-device model settings to open and consume it. */

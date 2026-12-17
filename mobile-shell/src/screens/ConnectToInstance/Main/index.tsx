@@ -1,7 +1,7 @@
-import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Alert, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import SafeView from "@/components/SafeView";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { ArrowLeft, Cloud, Laptop } from "phosphor-react-native";
+import { ArrowLeft, Cloud, Laptop, QrCode } from "phosphor-react-native";
 import { PATHS } from "@/utils/paths";
 import useHighjackBackButtonPress from "@/hooks/useHighjackBackButtonPress";
 import { useEffect, useState } from "react";
@@ -10,12 +10,19 @@ import { Camera, CameraDevice, useCameraPermission, getCameraDevice, useCodeScan
 import uiStore from "@/store/UIStore";
 import { IExternalConnection, unregisterConnection } from "../index";
 import { useTranslation } from "react-i18next";
+import OpenCodeExternal from "@/utils/OpenCodeExternal";
 
 export function MainView() {
     const { t } = useTranslation();
     const [existingConnections, setExistingConnections] = useState<IExternalConnection[]>([]);
+    const [pairingToken, setPairingToken] = useState<string | null>(null);
+    const [qrCodeData, setQrCodeData] = useState<string | null>(null);
+    const [serverUrl, setServerUrl] = useState<string>('');
+    const [password, setPassword] = useState<string>('');
+    const [showManualEntry, setShowManualEntry] = useState(false);
     const navigation = useNavigation();
     const insets = useSafeAreaInsets();
+
     function goHome() {
         navigation.reset({
             index: 0,
@@ -25,24 +32,79 @@ export function MainView() {
         return true;
     }
 
-    function onQRCodeScanned(connectionUrlFromQRCode: string) {
+    async function fetchPairingToken() {
+        if (!serverUrl || !password) {
+            Alert.alert(t('connect.manual_entry.title'), t('connect.manual_entry.fill_fields'));
+            return;
+        }
         try {
-            if (!connectionUrlFromQRCode) throw new Error('Invalid connection URL');
-            const connectionUrl = new URL(connectionUrlFromQRCode);
-            if (connectionUrl.protocol !== 'http:' && connectionUrl.protocol !== 'https:') throw new Error('Invalid connection URL');
-            if (connectionUrl.pathname !== '/api/mobile') throw new Error('Invalid connection URL');
-            const regToken = connectionUrl.searchParams.get('t');
-            if (!regToken) throw new Error('No valid registration token found');
-            connectionUrl.searchParams.delete('t'); // strip the temporary registration token
-
-            navigation.reset({
-                index: 0,
-                // @ts-ignore
-                routes: [{ name: PATHS.connect_to_instance, params: { page: 'verify', connectionUrl: connectionUrl.toString(), registrationToken: regToken } }],
-            });
-            return true
-        } catch { return false }
+            const client = new OpenCodeExternal(serverUrl, password);
+            const pairing = await client.getPairingToken();
+            setPairingToken(pairing.token);
+            setQrCodeData(pairing.qr_code);
+            Alert.alert(
+                t('connect.manual_entry.pairing_generated'),
+                t('connect.manual_entry.scan_with_app'),
+                [{ text: t('common.ok') }]
+            );
+        } catch (error) {
+            Alert.alert(t('common.error'), (error as Error).message);
+        }
     }
+
+    function onQRCodeScanned(qrCodeData: string) {
+        try {
+            // Try to parse as OpenCode pairing QR code (base64 encoded JSON)
+            let parsed: any;
+            try {
+                const decoded = atob(qrCodeData.replace(/^data:.*?base64,/, ''));
+                parsed = JSON.parse(decoded);
+            } catch {
+                // Not base64 JSON, try as URL
+                const connectionUrl = new URL(qrCodeData);
+                if (connectionUrl.protocol !== 'http:' && connectionUrl.protocol !== 'https:') throw new Error('Invalid connection URL');
+                if (connectionUrl.pathname === '/api/mobile') {
+                    // Legacy AnythingLLM format
+                    const regToken = connectionUrl.searchParams.get('t');
+                    if (!regToken) throw new Error('No valid registration token found');
+                    connectionUrl.searchParams.delete('t');
+                    navigation.reset({
+                        index: 0,
+                        routes: [{ name: PATHS.connect_to_instance, params: { page: 'verify', connectionUrl: connectionUrl.toString(), registrationToken: regToken } }],
+                    });
+                    return true;
+                }
+                // Assume it's a bare server URL - navigate to manual entry with pre-filled URL
+                setServerUrl(qrCodeData);
+                setShowManualEntry(true);
+                return true;
+            }
+
+            // OpenCode pairing format
+            if (parsed.version && parsed.server_url && parsed.token) {
+                // Navigate to verify with OpenCode pairing token
+                navigation.reset({
+                    index: 0,
+                    routes: [{
+                        name: PATHS.connect_to_instance,
+                        params: {
+                            page: 'verify_opencode',
+                            serverUrl: parsed.server_url,
+                            pairingToken: parsed.token,
+                            expiresAt: parsed.expires_at
+                        }
+                    }],
+                });
+                return true;
+            }
+
+            throw new Error('Unrecognized QR code format');
+        } catch (error) {
+            Alert.alert(t('common.error'), (error as Error).message);
+            return false;
+        }
+    }
+
     useEffect(() => {
         uiStore
             .getFromStorage('anythingllm_external_connections', [])
@@ -71,6 +133,67 @@ export function MainView() {
                     {t('connect.scan_description')}
                 </Text>
             </View>
+
+            {/* Manual entry for OpenCode server */}
+            <TouchableOpacity
+                onPress={() => setShowManualEntry(true)}
+                style={{ paddingVertical: 12, paddingHorizontal: 24, borderWidth: 1, borderColor: '#38BDF8', borderRadius: 8 }}
+                className="w-full flex flex-row items-center justify-center gap-2"
+            >
+                <QrCode size={20} color="#38BDF8" weight="bold" />
+                <Text className="text-white text-sm">{t('connect.manual_entry.button')}</Text>
+            </TouchableOpacity>
+
+            {showManualEntry && (
+                <View style={{ width: '90%', padding: 16, backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 12, borderWidth: 1, borderColor: '#333' }} className="w-full flex flex-col items-center gap-4">
+                    <View className="w-full flex flex-col gap-2">
+                        <Text className="text-white/70 text-xs">{t('connect.manual_entry.server_url_label')}</Text>
+                        <input
+                            type="text"
+                            value={serverUrl}
+                            onChangeText={setServerUrl}
+                            placeholder="http://192.168.1.100:8643"
+                            style={{ width: '100%', padding: 12, backgroundColor: '#0A0E17', borderRadius: 8, borderWidth: 1, borderColor: '#333', color: '#FFF', fontSize: 14 }}
+                        />
+                    </View>
+                    <View className="w-full flex flex-col gap-2">
+                        <Text className="text-white/70 text-xs">{t('connect.manual_entry.password_label')}</Text>
+                        <input
+                            type="password"
+                            value={password}
+                            onChangeText={setPassword}
+                            placeholder={t('connect.manual_entry.password_placeholder')}
+                            style={{ width: '100%', padding: 12, backgroundColor: '#0A0E17', borderRadius: 8, borderWidth: 1, borderColor: '#333', color: '#FFF', fontSize: 14 }}
+                        />
+                    </View>
+                    <View className="w-full flex flex-row gap-4">
+                        <TouchableOpacity onPress={() => { setShowManualEntry(false); setServerUrl(''); setPassword(''); }} style={{ flex: 1, padding: 12, backgroundColor: '#333', borderRadius: 8 }} className="flex flex-row items-center justify-center">
+                            <Text className="text-white">{t('common.cancel')}</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity onPress={fetchPairingToken} style={{ flex: 1, padding: 12, backgroundColor: '#2563EB', borderRadius: 8 }} className="flex flex-row items-center justify-center">
+                            <Text className="text-white">{t('connect.manual_entry.generate')}</Text>
+                        </TouchableOpacity>
+                    </View>
+                </View>
+            )}
+
+            {qrCodeData && (
+                <View style={{ width: '90%', padding: 16, backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 12, borderWidth: 1, borderColor: '#22C55E' }} className="w-full flex flex-col items-center gap-4">
+                    <Text className="text-green-400 text-sm font-medium">{t('connect.manual_entry.qr_generated')}</Text>
+                    <Text style={{ textAlign: 'center', fontSize: 12 }} className="text-white/60">{t('connect.manual_entry.scan_instructions')}</Text>
+                    <View style={{ width: 200, height: 200, backgroundColor: '#FFF', borderRadius: 8 }}>
+                        <input
+                            type="text"
+                            value={qrCodeData}
+                            readOnly={true}
+                            style={{ width: '100%', height: '100%', padding: 8, fontSize: 10, fontFamily: 'monospace' }}
+                        />
+                    </View>
+                    <TouchableOpacity onPress={() => { setQrCodeData(null); setPairingToken(null); }} style={{ padding: 12, backgroundColor: '#EF4444', borderRadius: 8 }} className="flex flex-row items-center justify-center">
+                        <Text className="text-white">{t('common.dismiss')}</Text>
+                    </TouchableOpacity>
+                </View>
+            )}
 
             {existingConnections.length > 0 && (
                 <View className="w-full flex flex-col items-center justify-center" style={{ paddingTop: 33 }}>

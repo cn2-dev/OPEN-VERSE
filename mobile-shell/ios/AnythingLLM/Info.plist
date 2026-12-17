@@ -82,10 +82,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.anythingllm</string>
+			<string>dev.cn2.openverse</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>anythingllm</string>
+				<string>openverse</string>
 			</array>
 		</dict>
 	</array>

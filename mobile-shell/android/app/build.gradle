@@ -3,8 +3,9 @@ apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
 apply plugin: "kotlin-kapt"
 apply plugin: "io.objectbox"
-apply plugin: 'com.google.gms.google-services'
-apply plugin: 'com.google.firebase.crashlytics'
+// Google services and Firebase Crashlytics removed for OPEN-VERSE build (no Firebase project configured)
+// apply plugin: 'com.google.gms.google-services'
+// apply plugin: 'com.google.firebase.crashlytics'
 
 apply from: "../../node_modules/react-native-config/android/dotenv.gradle"
 
@@ -35,17 +36,17 @@ def enableProguardInReleaseBuilds = true
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
 android {
-    ndkVersion rootProject.ext.ndkVersion
-    buildToolsVersion rootProject.ext.buildToolsVersion
-    compileSdk rootProject.ext.compileSdkVersion
+    ndkVersion project.property("ndkVersion") ?: "27.1.12297006"
+    buildToolsVersion project.property("buildToolsVersion") ?: "36.0.0"
+    compileSdk project.property("compileSdkVersion")?.toInteger() ?: 36
 
-    namespace "com.anythingllm"
+    namespace "dev.cn2.openverse"
     defaultConfig {
-        applicationId "com.anythingllm"
-        minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 200
-        versionName "2.0.0"
+        applicationId "dev.cn2.openverse"
+        minSdkVersion project.property("minSdkVersion")?.toInteger() ?: 24
+        targetSdkVersion project.property("targetSdkVersion")?.toInteger() ?: 36
+        versionCode 2003
+        versionName "2.0.3"
         ndk {
             abiFilters "arm64-v8a"
         }
@@ -58,10 +59,10 @@ android {
             keyPassword 'android'
         }
         release {
-            storeFile file("anythingllm-upload-key.keystore")
-            storePassword project.env.get("APP_RELEASE_STORE_PASSWORD")
-            keyAlias "anythingllm-keystore"
-            keyPassword project.env.get("APP_RELEASE_KEY_PASSWORD")
+            storeFile file("openverse-upload-key.keystore")
+            storePassword project.env.get("OPENVERSE_RELEASE_STORE_PASSWORD")
+            keyAlias "openverse-keystore"
+            keyPassword project.env.get("OPENVERSE_RELEASE_KEY_PASSWORD")
         }
     }
     buildTypes {
@@ -69,9 +70,10 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.release
+            // Use debug signing config for OPEN-VERSE release build (no paid Apple/Google dev accounts yet)
+            // This creates a debug-signed APK that installs on any device but is not suitable for Play Store.
+            // For Play Store release, generate a proper keystore and use signingConfigs.release
+            signingConfig signingConfigs.debug
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
             // Ship native debug symbols in the AAB so Play Console can symbolicate native (llama.rn) crashes
