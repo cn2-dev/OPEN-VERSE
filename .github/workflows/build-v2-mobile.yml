@@ -5,6 +5,10 @@ on:
   # repository never burns CI minutes on a release that is not wanted yet.
   workflow_dispatch:
 
+concurrency:
+  group: build-mobile-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -110,8 +114,7 @@ jobs:
 
   build-ios:
     # Unsigned IPA for sideloading / TestFlight import. Runs independently of Android.
-    continue-on-error: true
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
