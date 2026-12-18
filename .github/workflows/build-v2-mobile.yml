@@ -259,10 +259,16 @@ jobs:
           xcodebuild -workspace AnythingLLM.xcworkspace -scheme "$SCHEME" -configuration Release \
             -sdk iphoneos CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
             -derivedDataPath build/DerivedData \
-            -quiet build 2>&1 | tail -20
+            build 2>&1 | tail -30
+          echo "Pre-build completed, looking for UninstalledProducts..."
           # Find the UninstalledProducts directory that was just created
           UNINSTALLED_PATH=$(find build/DerivedData -name "UninstalledProducts" -type d -path "*iphoneos" 2>/dev/null | head -1)
           echo "Found UninstalledProducts at: $UNINSTALLED_PATH"
+          if [ -z "$UNINSTALLED_PATH" ]; then
+            echo "ERROR: UninstalledProducts not found!"
+            find build/DerivedData -name "UninstalledProducts" -type d 2>/dev/null
+            exit 1
+          fi
           # Now do the archive with the correct LIBRARY_SEARCH_PATHS
           xcodebuild -workspace AnythingLLM.xcworkspace -scheme "$SCHEME" -configuration Release \
             -sdk iphoneos CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
