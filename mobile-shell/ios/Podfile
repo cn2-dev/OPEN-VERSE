@@ -109,5 +109,17 @@ target 'AnythingLLM' do
       next if patched == contents
       File.write(header, patched)
     end
+
+    # Xcode 16 fix: add UninstalledProducts to LIBRARY_SEARCH_PATHS for all targets
+    # Xcode 16 places static libraries in UninstalledProducts/ instead of BuildProductsPath/
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |build_config|
+        lib_search_paths = build_config.build_settings['LIBRARY_SEARCH_PATHS'] || ['$(inherited)']
+        lib_search_paths = [lib_search_paths] if lib_search_paths.is_a?(String)
+        uninstalled_path = '$(PODS_CONFIGURATION_BUILD_DIR)/../UninstalledProducts/$(PLATFORM_NAME)'
+        lib_search_paths << uninstalled_path unless lib_search_paths.include?(uninstalled_path)
+        build_config.build_settings['LIBRARY_SEARCH_PATHS'] = lib_search_paths
+      end
+    end
   end
 end
