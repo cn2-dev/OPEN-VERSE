@@ -254,8 +254,8 @@ jobs:
           # Detect scheme name from the workspace
           SCHEME=$(xcodebuild -workspace AnythingLLM.xcworkspace -list -json | jq -r '.workspace.schemes[0]')
           echo "Using scheme: $SCHEME"
-          # Get OBJROOT from xcodebuild build settings
-          OBJROOT=$(xcodebuild -workspace AnythingLLM.xcworkspace -scheme "$SCHEME" -configuration Release -showBuildSettings | grep "OBJROOT =" | head -1 | sed 's/.*OBJROOT = //')
+          # Get OBJROOT from xcodebuild build settings - use the AnythingLLM target
+          OBJROOT=$(xcodebuild -workspace AnythingLLM.xcworkspace -scheme "$SCHEME" -configuration Release -showBuildSettings -target AnythingLLM | grep "OBJROOT =" | head -1 | sed 's/.*OBJROOT = //')
           UNINSTALLED_PATH="$OBJROOT/UninstalledProducts/iphoneos"
           echo "OBJROOT: $OBJROOT"
           echo "UninstalledProducts path: $UNINSTALLED_PATH"
