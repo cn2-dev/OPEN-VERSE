@@ -8,8 +8,8 @@ const { DownloadModule } = NativeModules;
 interface LatestManifest {
   version: string;
   platforms?: {
-    android?: { url: string; sha256?: string };
-    ios?: { url: string; sha256?: string };
+    android?: { url: string; sha256?: string; version?: string };
+    ios?: { url: string; sha256?: string; version?: string };
   };
 }
 
@@ -63,20 +63,23 @@ export async function checkForOpenVerseUpdate(): Promise<void> {
     const res = await fetch(LATEST_JSON_URL, { cache: 'no-store' });
     if (!res.ok) return;
     const manifest: LatestManifest = await res.json();
-    if (
-      !manifest.version ||
-      !isNewerVersion(manifest.version, DeviceInfo.getVersion())
-    ) {
+    const platformKey = Platform.OS === 'ios' ? 'ios' : 'android';
+    const target = manifest.platforms?.[platformKey];
+    const targetUrl = target?.url;
+    if (!targetUrl) return;
+
+    // The manifest's top-level version is the DESKTOP release. A platform
+    // whose build this release did not rebuild keeps its own version in its
+    // entry, and comparing against the desktop's would offer this app an
+    // "update" that is the build it already runs - every launch, forever.
+    const version = target?.version || manifest.version;
+    if (!version || !isNewerVersion(version, DeviceInfo.getVersion())) {
       return;
     }
 
-    const platformKey = Platform.OS === 'ios' ? 'ios' : 'android';
-    const targetUrl = manifest.platforms?.[platformKey]?.url;
-    if (!targetUrl) return;
-
     Alert.alert(
       'OPEN-VERSE Update Available',
-      `Version ${manifest.version} is available. Install now to upgrade in-place without losing your local data.`,
+      `Version ${version} is available. Install now to upgrade in-place without losing your local data.`,
       [
         { text: 'Later', style: 'cancel' },
         {
