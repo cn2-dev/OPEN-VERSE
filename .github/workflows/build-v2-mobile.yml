@@ -172,10 +172,8 @@ jobs:
 
   build-ios:
     # Unsigned IPA for sideloading / TestFlight import. Runs independently of Android.
-    # Use macos-13 (Xcode 15.x) for compatibility with React Native 0.81.6.
-    # macos-latest points to macOS 26 with Xcode 26 which has Swift library path issues.
-    # macos-14 is deprecated/unavailable.
-    runs-on: macos-13
+    # Use macos-15 (Xcode 16) - macos-13 runners unavailable for long periods, macOS 26/Xcode 26 has Swift path issues.
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
