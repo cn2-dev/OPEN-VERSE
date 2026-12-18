@@ -119,7 +119,6 @@ jobs:
         run: |
           set -euo pipefail
           REPO="cn2-dev/open-verse-releases"
-          TAG="v2.0.3"
           APK="OPEN-VERSE-2.0.3.apk"
           # The download page prints the APK's checksum, so the checksum has to
           # name the APK this run published. The Android build is not byte
@@ -128,47 +127,86 @@ jobs:
           # advertising a digest the download does not match.
           DIGEST="$(sha256sum "$APK" | cut -d' ' -f1)"
           echo "APK digest: $DIGEST"
-          curl -fsSL -o SHA256SUMS.txt "https://github.com/$REPO/releases/download/$TAG/SHA256SUMS.txt"
-          curl -fsSL -o latest.json "https://github.com/$REPO/releases/download/$TAG/latest.json"
-          python3 - "$DIGEST" "$APK" <<'PY'
+          # The patcher works on a directory: it rewrites the APK's line in
+          # SHA256SUMS.txt and the android entry of latest.json, and it touches
+          # a file only when the file actually names this APK.
+          cat > patch_checksum.py <<'PY'
           import json
           import sys
+          from pathlib import Path
 
-          digest, name = sys.argv[1].lower(), sys.argv[2]
+          digest, name, directory = sys.argv[1].lower(), sys.argv[2], Path(sys.argv[3])
 
-          lines = []
-          replaced = False
-          for line in open("SHA256SUMS.txt", encoding="utf-8").read().splitlines():
-              if line.strip().endswith(name):
-                  line = f"{digest.upper()}  {name}"
-                  replaced = True
-              lines.append(line)
-          if not replaced:
-              lines.append(f"{digest.upper()}  {name}")
-          with open("SHA256SUMS.txt", "w", encoding="utf-8") as handle:
-              handle.write("\n".join(lines) + "\n")
+          sums = directory / "SHA256SUMS.txt"
+          if sums.exists():
+              lines = sums.read_text(encoding="utf-8").splitlines()
+              patched = []
+              replaced = False
+              for line in lines:
+                  if line.strip().endswith(name):
+                      line = f"{digest.upper()}  {name}"
+                      replaced = True
+                  patched.append(line)
+              if replaced:
+                  sums.write_text("\n".join(patched) + "\n", encoding="utf-8")
 
-          with open("latest.json", encoding="utf-8-sig") as handle:
-              manifest = json.load(handle)
-          android = manifest.get("platforms", {}).get("android")
-          if android is None:
-              raise SystemExit("the release manifest has no android entry")
-          android["sha256"] = digest
-          with open("latest.json", "w", encoding="utf-8") as handle:
-              json.dump(manifest, handle, indent=2)
-              handle.write("\n")
+          manifest_path = directory / "latest.json"
+          if manifest_path.exists():
+              with manifest_path.open(encoding="utf-8-sig") as handle:
+                  manifest = json.load(handle)
+              android = manifest.get("platforms", {}).get("android")
+              if android is not None and android.get("url", "").endswith(name):
+                  android["sha256"] = digest
+                  with manifest_path.open("w", encoding="utf-8") as handle:
+                      json.dump(manifest, handle, indent=2)
+                      handle.write("\n")
           PY
-          GH_TOKEN="$RELEASE_TOKEN" gh release upload "$TAG" SHA256SUMS.txt latest.json --clobber --repo "$REPO"
-          # The website serves its own copy of the manifest, so it has to
-          # carry the same digest. The contents API commits it without a
-          # merge: a push from CI would race every human commit to main.
+          # EVERY release whose metadata names this APK has to name THIS
+          # digest. The site links the newest release's SHA256SUMS.txt, and
+          # that file lists the APK the site downloads: a release that still
+          # names the previous digest would send a user to a checksum that
+          # does not match the download.
+          for release in $(GH_TOKEN="$RELEASE_TOKEN" gh release list --repo "$REPO" --limit 100 --json tagName --jq '.[].tagName'); do
+            work="$(mktemp -d)"
+            found=0
+            for file in SHA256SUMS.txt latest.json; do
+              if curl -fsSL -o "$work/$file" "https://github.com/$REPO/releases/download/$release/$file"; then
+                found=1
+              else
+                rm -f "$work/$file"
+              fi
+            done
+            if [ "$found" = "1" ]; then
+              cp "$work/SHA256SUMS.txt" "$work/SHA256SUMS.before" 2>/dev/null || true
+              cp "$work/latest.json" "$work/latest.before" 2>/dev/null || true
+              python3 patch_checksum.py "$DIGEST" "$APK" "$work"
+              for file in SHA256SUMS.txt latest.json; do
+                if [ -f "$work/$file" ] && ! cmp -s "$work/$file" "$work/$file.before"; then
+                  echo "Publishing the new digest to $release/$file"
+                  GH_TOKEN="$RELEASE_TOKEN" gh release upload "$release" "$work/$file" --clobber --repo "$REPO"
+                fi
+              done
+            fi
+            rm -rf "$work"
+          done
+          # The website serves its own copy of the manifest, and it describes a
+          # NEWER release than this one: only its android digest is replaced,
+          # so the site keeps serving the release it published instead of
+          # falling back to this run's older one.
+          site="$(mktemp -d)"
+          GH_TOKEN="$SITE_TOKEN" gh api "repos/$GITHUB_REPOSITORY/contents/website/latest.json" --jq .content \
+            | tr -d '\n' | base64 -d > "$site/latest.json"
+          python3 patch_checksum.py "$DIGEST" "$APK" "$site"
           CURRENT="$(GH_TOKEN="$SITE_TOKEN" gh api "repos/$GITHUB_REPOSITORY/contents/website/latest.json" --jq .sha)"
+          # The contents API commits it without a merge: a push from CI would
+          # race every human commit to main.
           GH_TOKEN="$SITE_TOKEN" gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/website/latest.json" \
             -f message="website: publish the checksum of the APK this run published" \
-            -f content="$(base64 -w0 latest.json)" \
+            -f content="$(base64 -w0 "$site/latest.json")" \
             -f sha="$CURRENT" \
             -f branch="$GITHUB_REF_NAME" > /dev/null
-          echo "Published the APK checksum to the release and the site."
+          rm -rf "$site"
+          echo "Published the APK checksum to every release that names it, and to the site."
 
   build-ios:
     # Unsigned IPA for sideloading / TestFlight import. Runs independently of Android.
