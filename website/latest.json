@@ -5,19 +5,23 @@
   "platforms": {
     "windows": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.4/OPEN-VERSE-2.0.4-win64-setup.exe",
-      "sha256": "e0ea651db11c1a735a618357ace9dd99b15a9167bff75c9fd01d5caba28e8bec"
+      "sha256": "e0ea651db11c1a735a618357ace9dd99b15a9167bff75c9fd01d5caba28e8bec",
+      "version": "2.0.4"
     },
     "macos": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.3/OPEN-VERSE-2.0.3-arm64.dmg",
-      "sha256": "e66f3bddced187ff5dd440b65d5d0ba2f06177103688a424d500d455f6fda2b1"
+      "sha256": "e66f3bddced187ff5dd440b65d5d0ba2f06177103688a424d500d455f6fda2b1",
+      "version": "2.0.3"
     },
     "linux": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.3/OPEN-VERSE-2.0.3.AppImage",
-      "sha256": "2e4bcd5aee426ad3130c6038e1e183c55060cb762d56f2034afd710da7b5f1f2"
+      "sha256": "2e4bcd5aee426ad3130c6038e1e183c55060cb762d56f2034afd710da7b5f1f2",
+      "version": "2.0.3"
     },
     "android": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.3/OPEN-VERSE-2.0.3.apk",
-      "sha256": "60c549a87572eb37a62fe9081a7da72d4fda479a14b3e411f4e68b883de58001"
+      "sha256": "60c549a87572eb37a62fe9081a7da72d4fda479a14b3e411f4e68b883de58001",
+      "version": "2.0.3"
     }
   },
   "checksums": {
