@@ -256,9 +256,10 @@ jobs:
           echo "Using scheme: $SCHEME"
           # Build with Xcode 16 - Add UninstalledProducts to LIBRARY_SEARCH_PATHS
           # Xcode 16 places static libraries in IntermediateBuildFilesPath/UninstalledProducts/
+          # Use relative path from PODS_CONFIGURATION_BUILD_DIR
           xcodebuild -workspace AnythingLLM.xcworkspace -scheme "$SCHEME" -configuration Release \
             -sdk iphoneos CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
-            LIBRARY_SEARCH_PATHS="$(OBJROOT)/UninstalledProducts/$(PLATFORM_NAME) $(inherited)" \
+            LIBRARY_SEARCH_PATHS="$(PODS_CONFIGURATION_BUILD_DIR)/../../IntermediateBuildFilesPath/UninstalledProducts/$(PLATFORM_NAME) $(inherited)" \
             LD_RUNPATH_SEARCH_PATHS="@executable_path/Frameworks @loader_path/Frameworks $(inherited)" \
             SWIFT_OPTIMIZATION_LEVEL="-O" \
             -archivePath build/OPEN-VERSE.xcarchive archive

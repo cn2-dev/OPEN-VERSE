@@ -123,13 +123,14 @@ target 'AnythingLLM' do
     end
 
     # Also fix the main app target (AnythingLLM) which is in the user's project, not Pods project
-    # The UninstalledProducts folder is in the intermediate build path (OBJROOT)
+    # The UninstalledProducts folder is in the intermediate build path
+    # From PODS_CONFIGURATION_BUILD_DIR (BuildProductsPath/Release-iphoneos), go up to ArchiveIntermediates/AnythingLLM then to IntermediateBuildFilesPath/UninstalledProducts
     installer.aggregate_targets.each do |aggregate_target|
       aggregate_target.user_project.targets.each do |target|
         target.build_configurations.each do |build_config|
           lib_search_paths = build_config.build_settings['LIBRARY_SEARCH_PATHS'] || ['$(inherited)']
           lib_search_paths = [lib_search_paths] if lib_search_paths.is_a?(String)
-          uninstalled_path = '$(OBJROOT)/UninstalledProducts/$(PLATFORM_NAME)'
+          uninstalled_path = '$(PODS_CONFIGURATION_BUILD_DIR)/../../IntermediateBuildFilesPath/UninstalledProducts/$(PLATFORM_NAME)'
           lib_search_paths << uninstalled_path unless lib_search_paths.include?(uninstalled_path)
           build_config.build_settings['LIBRARY_SEARCH_PATHS'] = lib_search_paths
         end
