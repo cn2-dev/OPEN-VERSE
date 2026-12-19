@@ -261,8 +261,16 @@ jobs:
             -derivedDataPath build/DerivedData \
             build
           echo "Pre-build completed, looking for UninstalledProducts..."
-          # Find the UninstalledProducts directory that was just created
+          # Find the UninstalledProducts directory - try multiple patterns since build vs archive have different paths
           UNINSTALLED_PATH=$(find build/DerivedData -name "UninstalledProducts" -type d -path "*iphoneos" 2>/dev/null | head -1)
+          if [ -z "$UNINSTALLED_PATH" ]; then
+            # Try broader search - ArchiveIntermediates path
+            UNINSTALLED_PATH=$(find build/DerivedData -name "UninstalledProducts" -type d 2>/dev/null | grep iphoneos | head -1)
+          fi
+          if [ -z "$UNINSTALLED_PATH" ]; then
+            # Last resort: any UninstalledProducts
+            UNINSTALLED_PATH=$(find build/DerivedData -name "UninstalledProducts" -type d 2>/dev/null | head -1)
+          fi
           echo "Found UninstalledProducts at: $UNINSTALLED_PATH"
           if [ -z "$UNINSTALLED_PATH" ]; then
             echo "ERROR: UninstalledProducts not found!"
