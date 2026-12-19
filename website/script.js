@@ -93,7 +93,7 @@ if (revealItems.length) {
     const manifest = await res.json();
     const version = (manifest.version || '').replace(/^v/, '');
     const platforms = manifest.platforms || {};
-    const ready = ['windows', 'macos', 'linux', 'android'].filter((k) => platforms[k]?.url);
+    const ready = ['windows', 'macos', 'linux', 'android', 'ios'].filter((k) => platforms[k]?.url);
 
     // Surface per-platform checksums when the manifest carries them, and arm
     // the copy button that goes with each one.
@@ -112,14 +112,14 @@ if (revealItems.length) {
       return;
     }
 
-    if (ready.length === 4) {
+    if (ready.length === 5) {
       dot.classList.add('is-live');
-      text.textContent = `v${version} is live — Windows, macOS, Linux and Android installers are published.`;
+      text.textContent = `v${version} is live — Windows, macOS, Linux, Android and iOS installers are published.`;
     } else {
       dot.classList.add('is-building');
-      text.textContent = `v${version} is building — ${ready.length} of 4 installers published so far.`;
+      text.textContent = `v${version} is building — ${ready.length} of 5 installers published so far.`;
       // A platform with no published asset must not look clickable.
-      ['windows', 'macos', 'linux', 'android'].forEach((key) => {
+      ['windows', 'macos', 'linux', 'android', 'ios'].forEach((key) => {
         if (!platforms[key]?.url) {
           const btn = document.querySelector(`[data-download="${key}"]`);
           btn?.classList.add('is-pending');
@@ -135,7 +135,7 @@ if (revealItems.length) {
 // ---------------------------------------------------------- copy SHA-256
 // Verifying a 64-character hash by hand is where people give up, so every
 // checksum on the page comes with a one-click copy.
-const PLATFORM_NAMES = { windows: 'Windows', macos: 'macOS', linux: 'Linux', android: 'Android' };
+const PLATFORM_NAMES = { windows: 'Windows', macos: 'macOS', linux: 'Linux', android: 'Android', ios: 'iOS' };
 const COPY_LABEL = 'Copy SHA-256';
 
 /**
