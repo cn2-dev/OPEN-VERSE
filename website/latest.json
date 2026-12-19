@@ -1,7 +1,7 @@
 {
   "version": "2.0.4",
   "status": "released",
-  "releaseNotes": "OPEN-VERSE v2.0.4 - the Windows package wears its own name\n\n- The Windows installer now installs as OPEN-VERSE: the executable is OPEN-VERSE.exe,\n  and the Start menu and desktop entries are named OPEN-VERSE and carry the real\n  OPEN-VERSE artwork instead of the stock Electron icon\n- The package identity is checked while the build runs: a package whose product name,\n  app id, executable, shortcut name or Windows icon is not the OPEN-VERSE one refuses\n  to be built, so a mis-branded installer cannot ship\n- The splash names CN2 in every locale: the boot line reads INITIALIZING CN2...\n- The OpenCode pairing server (opencode_server) ships with the desktop: GET /health\n  and GET /pair are the endpoints the QR companion talks to\n- Version bump to 2.0.4\n\nWindows ships v2.0.4; macOS, Linux and Android keep their v2.0.3 builds.\nSHA256: see SHA256SUMS.txt",
+  "releaseNotes": "OPEN-VERSE v2.0.4 - the Windows package wears its own name\n\n- The Windows installer now installs as OPEN-VERSE: the executable is OPEN-VERSE.exe,\n  and the Start menu and desktop entries are named OPEN-VERSE and carry the real\n  OPEN-VERSE artwork instead of the stock Electron icon\n- The package identity is checked while the build runs: a package whose product name,\n  app id, executable, shortcut name or Windows icon is not the OPEN-VERSE one refuses\n  to be built, so a mis-branded installer cannot ship\n- The splash names CN2 in every locale: the boot line reads INITIALIZING CN2...\n- The OpenCode pairing server (opencode_server) ships with the desktop: GET /health\n  and GET /pair are the endpoints the QR companion talks to\n- Version bump to 2.0.4\n\nWindows ships v2.0.4; macOS, Linux, Android and iOS keep their v2.0.3 builds.\nSHA256: see SHA256SUMS.txt",
   "platforms": {
     "windows": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.4/OPEN-VERSE-2.0.4-win64-setup.exe",
@@ -21,6 +21,11 @@
     "android": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.3/OPEN-VERSE-2.0.3.apk",
       "sha256": "6e6ac16b99f863856593ec17851c256ab3db49a5c79b9d72768a694e52974124",
+      "version": "2.0.3"
+    },
+    "ios": {
+      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.3/OPEN-VERSE-2.0.3-ios-unsigned.ipa",
+      "sha256": "10c96dacb8230380e763e4058818fd2834ce3f27b560a4ad96ea17c5d508fe4f",
       "version": "2.0.3"
     }
   },
