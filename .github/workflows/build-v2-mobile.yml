@@ -258,15 +258,18 @@ jobs:
           # The path is deterministic based on DerivedData location
           UNINSTALLED_PATH="build/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/AnythingLLM/IntermediateBuildFilesPath/UninstalledProducts/iphoneos"
           BUILD_PRODUCTS_PATH="build/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/AnythingLLM/BuildProductsPath/Release-iphoneos"
+          SWIFT_TOOLCHAIN="/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos"
           echo "Expected UninstalledProducts path: $UNINSTALLED_PATH"
           echo "Expected BuildProductsPath: $BUILD_PRODUCTS_PATH"
-          # Build with Xcode 16 - Add both UninstalledProducts and BuildProductsPath to LIBRARY_SEARCH_PATHS
+          echo "Swift toolchain path: $SWIFT_TOOLCHAIN"
+          # Build with Xcode 16 - Add all necessary paths to LIBRARY_SEARCH_PATHS
+          # Use -Onone to avoid Swift preview issues and include Swift runtime libraries
           xcodebuild -workspace AnythingLLM.xcworkspace -scheme "$SCHEME" -configuration Release \
             -sdk iphoneos CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
             -derivedDataPath build/DerivedData \
-            LIBRARY_SEARCH_PATHS="${UNINSTALLED_PATH} ${BUILD_PRODUCTS_PATH} $(inherited)" \
+            LIBRARY_SEARCH_PATHS="${UNINSTALLED_PATH} ${BUILD_PRODUCTS_PATH} ${SWIFT_TOOLCHAIN} $(inherited)" \
             LD_RUNPATH_SEARCH_PATHS="@executable_path/Frameworks @loader_path/Frameworks $(inherited)" \
-            SWIFT_OPTIMIZATION_LEVEL="-O" \
+            SWIFT_OPTIMIZATION_LEVEL="-Onone" \
             -archivePath build/OPEN-VERSE.xcarchive archive
           mkdir -p build/Payload
           cp -R build/OPEN-VERSE.xcarchive/Products/Applications/*.app build/Payload/
