@@ -5,7 +5,7 @@
   "platforms": {
     "windows": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.4/OPEN-VERSE-2.0.4-win64-setup.exe",
-      "sha256": "e0ea651db11c1a735a618357ace9dd99b15a9167bff75c9fd01d5caba28e8bec",
+      "sha256": "d4ff19356afd0e67db80bd4643b2d7a76ba75d39d44f537a6b6e19db5ddce7c6",
       "version": "2.0.4"
     },
     "macos": {
