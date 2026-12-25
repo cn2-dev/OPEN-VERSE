@@ -25,6 +25,7 @@ env:
   # cua-driver and the CPU llama.cpp build.
   HERMES_PAYLOAD_SKIP_TOOLS: llamacpp-cuda,llamacpp-hip,llamacpp-vulkan
   HERMES_PAYLOAD_SKIP_UV_CACHE: '1'
+  OPENVERSE_GOOGLE_CLIENT_ID: '646897782650-qq4g9ennbcj6849tcpuaqo5pmrh8oouj.apps.googleusercontent.com'
 
 jobs:
   build-desktop:
@@ -261,21 +262,18 @@ jobs:
       - name: Generate the updater feeds
         run: node release-tooling/.github/scripts/generate-update-feeds.mjs dist
 
-      - name: Publish the v2.0.2 release
+      - name: Publish the v2.0.4 release
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
           REPO: cn2-dev/open-verse-releases
-          TAG: v2.0.2
+          TAG: v2.0.4
           DIST: dist
-          NOTES: 'CN2 Infinity Visual Overhaul
+          NOTES: 'OPEN-VERSE v2.0.4 - all platforms on the same version
 
-            - Live animated CN2 Infinity splash screen with particle system
-            - One-time welcome screen with provider configuration (API key/Ollama/custom)
-            - TASKS terminology across all 9 locales (Chats -> TASKS)
-            - Feather/wing icons replaced with infinity emblem in sidebar, splash, and workspace
-            - Landing dashboard: animated infinity hero, capability cards, telemetry strip, ACTIVE TASKS section
-            - Window default size: 1440x900 (wide layout)
-            - Version bump to 2.0.2
+            - Windows, macOS and Linux desktop installers carry the bundled agent payload
+            - Google Sign-In enabled with the public Desktop OAuth Client ID
+            - Continue without signing in fallback and the coded 2-step welcome flow
+            - Android APK ships as the mobile companion
 
             SHA256: see SHA256SUMS.txt'
         run: bash release-tooling/.github/scripts/publish-release.sh

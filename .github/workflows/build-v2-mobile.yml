@@ -1,4 +1,4 @@
-name: Build OPEN-VERSE v2.0.3 Mobile (Android & iOS)
+name: Build OPEN-VERSE v2.0.4 Mobile (Android & iOS)
 
 on:
   # Manual runs only. The mobile companion is built on demand so a push to the
