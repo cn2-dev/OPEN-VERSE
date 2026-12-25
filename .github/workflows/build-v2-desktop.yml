@@ -41,20 +41,12 @@ jobs:
             unpacked: release/linux-unpacked
             payload: release/linux-unpacked/resources/agent-payload
             smoke: true
-          # Temporarily disabled: macOS runners capacity-blocked on this account
-          # - os: macos-15
-          #   name: macOS (arm64)
-          #   builder-args: --mac dmg zip
-          #   unpacked: release/mac-arm64
-          #   payload: release/mac-arm64/OPEN-VERSE.app/Contents/Resources/agent-payload
-          #   smoke: false
-          # Temporarily disabled: Windows already built locally and published
-          # - os: windows-latest
-          #   name: Windows (x64)
-          #   builder-args: --win nsis
-          #   unpacked: release/win-unpacked
-          #   payload: release/win-unpacked/resources/agent-payload
-          #   smoke: true
+          - os: macos-15
+            name: macOS (arm64)
+            builder-args: --mac dmg zip
+            unpacked: release/mac-arm64
+            payload: release/mac-arm64/OPEN-VERSE.app/Contents/Resources/agent-payload
+            smoke: false
     steps:
       - uses: actions/checkout@v4
         with:
