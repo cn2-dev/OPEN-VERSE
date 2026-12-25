@@ -42,7 +42,7 @@ jobs:
             unpacked: release/linux-unpacked
             payload: release/linux-unpacked/resources/agent-payload
             smoke: true
-          - os: macos-15
+          - os: macos-14
             name: macOS (arm64)
             builder-args: --mac dmg zip
             unpacked: release/mac-arm64
