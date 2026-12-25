@@ -26,6 +26,7 @@ env:
   HERMES_PAYLOAD_SKIP_TOOLS: llamacpp-cuda,llamacpp-hip,llamacpp-vulkan
   HERMES_PAYLOAD_SKIP_UV_CACHE: '1'
   OPENVERSE_GOOGLE_CLIENT_ID: '646897782650-qq4g9ennbcj6849tcpuaqo5pmrh8oouj.apps.googleusercontent.com'
+  GOOGLE_TOKEN_EXCHANGE_URL: 'https://openvers.vercel.app/api/auth/google/token'
 
 jobs:
   build-desktop:
@@ -47,6 +48,12 @@ jobs:
             unpacked: release/mac-arm64
             payload: release/mac-arm64/OPEN-VERSE.app/Contents/Resources/agent-payload
             smoke: false
+          - os: windows-latest
+            name: Windows (x64)
+            builder-args: --win nsis
+            unpacked: release/win-unpacked
+            payload: release/win-unpacked/resources/agent-payload
+            smoke: true
     steps:
       - uses: actions/checkout@v4
         with:
