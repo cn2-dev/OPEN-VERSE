@@ -77,7 +77,7 @@ jobs:
           # pm keeps its toolchain (the pinned interpreter, node, pnpm) under
           # HERMES_HOME; the activation helper looks there for it.
           if [ -n "${LOCALAPPDATA:-}" ]; then
-            export HERMES_HOME="$LOCALAPPDATA/hermes"
+            export OPENVERSE_HOME="$LOCALAPPDATA/OPEN-VERSE"
           else
             export HERMES_HOME="$HOME/.hermes"
           fi
