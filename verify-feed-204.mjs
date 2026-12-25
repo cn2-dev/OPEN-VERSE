@@ -121,8 +121,8 @@ for (const name of ['stable.yml', 'latest.yml']) {
 const fallbacks = [
   { name: 'stable-mac.yml', version: '2.0.3', files: 2, token: 'v2.0.3/OPEN-VERSE-2.0.3-arm64' },
   { name: 'latest-mac.yml', version: '2.0.3', files: 2, token: 'v2.0.3/OPEN-VERSE-2.0.3-arm64' },
-  { name: 'stable-linux.yml', version: '2.0.3', files: 1, token: 'v2.0.3/OPEN-VERSE-2.0.3.AppImage' },
-  { name: 'latest-linux.yml', version: '2.0.3', files: 1, token: 'v2.0.3/OPEN-VERSE-2.0.3.AppImage' },
+  { name: 'stable-linux.yml', version: '2.0.4', files: 1, token: 'v2.0.4/OPEN-VERSE-2.0.4.AppImage' },
+  { name: 'latest-linux.yml', version: '2.0.4', files: 1, token: 'v2.0.4/OPEN-VERSE-2.0.4.AppImage' },
 ]
 for (const spec of fallbacks) {
   const got = await fetchFeed(spec.name)
