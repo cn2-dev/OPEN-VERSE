@@ -78,6 +78,7 @@ jobs:
           # HERMES_HOME; the activation helper looks there for it.
           if [ -n "${LOCALAPPDATA:-}" ]; then
             export OPENVERSE_HOME="$LOCALAPPDATA/OPEN-VERSE"
+            export HERMES_HOME="$LOCALAPPDATA/hermes"
           else
             export HERMES_HOME="$HOME/.hermes"
           fi
