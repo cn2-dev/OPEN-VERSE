@@ -20,7 +20,7 @@
     },
     "android": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.5/OPEN-VERSE-2.0.5.apk",
-      "sha256": "",
+      "sha256": "1e84510b5f70d2b5ffe258758fee8692bb9cba0f85799dd66a4f9a944aa8a88c",
       "version": "2.0.5"
     },
     "ios": {
