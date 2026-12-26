@@ -5,17 +5,17 @@
   "platforms": {
     "windows": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.5/OPEN-VERSE-2.0.5-win64-setup.exe",
-      "sha256": "",
+      "sha256": "00da199ac46a97cfdcb6c314c39a9535b714e7d7ab3db1c605c1769740a1b67f",
       "version": "2.0.5"
     },
     "macos": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.5/OPEN-VERSE-2.0.5-arm64.dmg",
-      "sha256": "",
+      "sha256": "00ecb1929f9c282c87be72c2f7c0ed3c721761850e40008ce41d808c1e2990d7",
       "version": "2.0.5"
     },
     "linux": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.5/OPEN-VERSE-2.0.5.AppImage",
-      "sha256": "",
+      "sha256": "8d0d7e6bf008691d6189b518373542fc5e203f41006c0e8a731c295ff9dff0bd",
       "version": "2.0.5"
     },
     "android": {
@@ -25,7 +25,7 @@
     },
     "ios": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.5/OPEN-VERSE-2.0.5-ios-unsigned.ipa",
-      "sha256": "",
+      "sha256": "f492874ba768be1f95943e49933c676d254ad55b421565138d4a7035eeeb7bb1",
       "version": "2.0.5"
     }
   },
