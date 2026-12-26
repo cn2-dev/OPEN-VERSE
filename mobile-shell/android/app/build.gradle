@@ -45,8 +45,8 @@ android {
         applicationId "dev.cn2.openverse"
         minSdkVersion project.property("minSdkVersion")?.toInteger() ?: 24
         targetSdkVersion project.property("targetSdkVersion")?.toInteger() ?: 36
-        versionCode 2004
-        versionName "2.0.4"
+        versionCode 2005
+        versionName "2.0.5"
         ndk {
             abiFilters "arm64-v8a"
         }

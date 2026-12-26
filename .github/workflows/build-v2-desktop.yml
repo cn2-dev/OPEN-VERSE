@@ -1,4 +1,4 @@
-name: Build OPEN-VERSE v2.0.2 Desktop (Windows, macOS, Linux)
+name: Build OPEN-VERSE v2.0.5 Desktop (Windows, macOS, Linux)
 
 on:
   # Manual runs only. The desktop installers are built on demand so a push to
@@ -260,13 +260,13 @@ jobs:
       - name: Generate the updater feeds
         run: node release-tooling/.github/scripts/generate-update-feeds.mjs dist
 
-      - name: Publish the v2.0.4 release
+      - name: Publish the v2.0.5 release
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
           REPO: cn2-dev/open-verse-releases
-          TAG: v2.0.4
+          TAG: v2.0.5
           DIST: dist
-          NOTES: 'OPEN-VERSE v2.0.4 - all platforms on the same version
+          NOTES: 'OPEN-VERSE v2.0.5 - all platforms on the same version
 
             - Windows, macOS and Linux desktop installers carry the bundled agent payload
             - Google Sign-In enabled with the public Desktop OAuth Client ID
