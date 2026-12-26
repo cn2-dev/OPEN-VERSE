@@ -259,6 +259,8 @@ jobs:
         run: node release-tooling/.github/scripts/generate-release-manifest.mjs dist
 
       - name: Generate the updater feeds
+        env:
+          RELEASE_VERSION: '2.0.5'
         run: node release-tooling/.github/scripts/generate-update-feeds.mjs dist
 
       - name: Publish the v2.0.5 release
