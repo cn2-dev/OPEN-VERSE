@@ -34,13 +34,13 @@ AppRegistry.registerHeadlessTask(
 
 // Root components are required inside the provider, not imported at the top. If a module in their import
 // tree throws while loading, registration still happens and the error surfaces from runApplication with its
-// real message and stack, instead of a generic `"AnythingLLM" has not been registered` crash that hides it.
+// real message and stack, instead of a generic `"OPEN-VERSE" has not been registered` crash that hides it.
 AppRegistry.registerComponent(appName, () => require('./App').default);
 
-// Quick Actions card (Android): the "Ask with AnythingLLM" entry in the text-selection toolbar of other apps.
+// Quick Actions card (Android): the "Ask with OPEN-VERSE" entry in the text-selection toolbar of other apps.
 // Rendered by quickcontext/QuickContextActivity.kt in the same JS runtime as the main app.
-AppRegistry.registerComponent('AnythingLLMQuickContext', () => require('./src/quickContext/QuickContextApp').default);
+AppRegistry.registerComponent('OpenVerseQuickContext', () => require('./src/quickContext/QuickContextApp').default);
 
-// Digital assistant overlay (Android): opened by the assist gesture once AnythingLLM is the default assistant app.
+// Digital assistant overlay (Android): opened by the assist gesture once OPEN-VERSE is the default assistant app.
 // Rendered by assistant/AssistantActivity.kt in the same JS runtime as the main app.
-AppRegistry.registerComponent('AnythingLLMAssistant', () => require('./src/assistant/AssistantApp').default);
+AppRegistry.registerComponent('OpenVerseAssistant', () => require('./src/assistant/AssistantApp').default);

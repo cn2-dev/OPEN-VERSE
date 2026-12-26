@@ -1,7 +1,5 @@
 import OnboardingWelcome from "./Onboarding/Welcome";
-import OnboardingModelSelection from "./Onboarding/ModelSelection";
-import OnboardingSurvey from "./Onboarding/Survey";
-import OnboardingDataHandling from "./Onboarding/DataHandling";
+import GoogleSignInScreen from "./Onboarding/GoogleSignIn";
 
 import Home from "./Home";
 import UserSettings from "./UserSettings";
@@ -15,9 +13,7 @@ import DevToolsMenu from "./Dev";
 
 export default {
   OnboardingWelcome,
-  OnboardingModelSelection,
-  OnboardingSurvey,
-  OnboardingDataHandling,
+  GoogleSignInScreen,
   Home,
 
   WorkspaceChat,

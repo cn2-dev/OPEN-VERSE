@@ -1,10 +1,8 @@
 export const PATHS = {
   onboarding: {
     welcome: 'Welcome',
-    model_selection: 'ModelSelection',
-    survey: 'Survey',
-    data_handling: 'DataHandling',
   },
+  google_sign_in: 'GoogleSignIn',
   home: 'Home',
   workspace_chat: 'WorkspaceChat',
   workspace_settings: 'WorkspaceSettings',
@@ -17,5 +15,5 @@ export const PATHS = {
   connect_to_instance: 'ConnectToInstance',
 
   remote_version_url: 'https://open-verse.go-live.me/latest.json',
-  github_new_issue: 'https://github.com/Mintplex-Labs/anythingllm-mobile/issues/new',
+  github_new_issue: 'https://github.com/cn2-dev/OPEN-VERSE/issues/new',
 };

@@ -59,7 +59,7 @@ function safeDecode(value: string): string {
 }
 
 /**
- * Break an `anythingllm://<action>?<query>` url into something we can act on, or null when the url is
+ * Break an `openverse://<action>?<query>` url into something we can act on, or null when the url is
  * not ours or not something we know how to handle.
  */
 export function parseDeepLink(url: string | null | undefined): ParsedDeepLink {
@@ -69,7 +69,7 @@ export function parseDeepLink(url: string | null | undefined): ParsedDeepLink {
     const [, scheme, host, path, query = ''] = match;
     if (scheme.toLowerCase() !== DEEP_LINK_SCHEME) return null;
 
-    // Accept both `anythingllm://pull-hf?...` and `anythingllm:///pull-hf?...`.
+    // Accept both `openverse://pull-hf?...` and `openverse:///pull-hf?...`.
     const action = (host || path.replace(/^\/+/, '').split('/')[0] || '').toLowerCase();
     const params = parseQuery(query);
 
@@ -128,7 +128,7 @@ export async function handleDeepLink(url: string | null | undefined): Promise<vo
 }
 
 /**
- * Listens for `anythingllm://` links for the lifetime of the root component: the url the app was cold
+ * Listens for `openverse://` links for the lifetime of the root component: the url the app was cold
  * started with and any that arrive while it is running.
  */
 export function useDeepLinkNavigation() {

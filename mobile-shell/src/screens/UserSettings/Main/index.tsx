@@ -76,7 +76,7 @@ const ABOUT_LINKS: SupportLink[] = [
   },
   {
     title: tKey('settings.about.join_community'),
-    link: 'https://www.reddit.com/r/anythingllm/',
+    link: 'https://www.reddit.com/r/OPEN-VERSE/',
     icon: <RedditLogo size={18} color="#FFF" />,
   },
 ]

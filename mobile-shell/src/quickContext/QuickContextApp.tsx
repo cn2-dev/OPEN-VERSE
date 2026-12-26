@@ -235,7 +235,7 @@ function CardHeader({ workspace, onClose }: { workspace: WorkspaceType | null; o
     const { t } = useTranslation();
     return (
         <View className="flex flex-row items-center justify-between" style={{ paddingHorizontal: 16, paddingTop: 14, paddingBottom: 4 }}>
-            <Image source={require('@/assets/logo/anything-llm.png')} style={{ width: 110, height: 36 }} resizeMode="contain" />
+            <Image source={require('@/assets/openverse-infinity-icon.png')} style={{ width: 110, height: 36 }} resizeMode="contain" />
             <View style={{ flex: 1, alignItems: 'center', paddingTop: 5 }}>
                 {workspace && <ModelChip workspace={workspace} />}
             </View>

@@ -150,7 +150,7 @@
       </activity>
 
       <!--
-        Quick Actions: "Ask with AnythingLLM" in the text-selection toolbar of other apps - edit or
+        Quick Actions: "Ask with OPEN-VERSE" in the text-selection toolbar of other apps - edit or
         summarize the selected text; a result is copied for the user to paste over the selection.
         A translucent card over the calling app, in its own task so the main app is not brought forward.
         See quickcontext/QuickContextActivity.kt and src/quickContext.
@@ -173,7 +173,7 @@
       </activity>
 
       <!--
-        Digital assistant: AnythingLLM as the device's default assistant app (the slot Gemini holds), opened
+        Digital assistant: OPEN-VERSE as the device's default assistant app (the slot Gemini holds), opened
         with the assist gesture over any app. The system binds the service while the user has picked us in
         Settings > Default apps > Digital assistant app; the session launches the overlay activity and hands
         it the screenshot of the app underneath. Every assistant must also provide a speech recognizer, which

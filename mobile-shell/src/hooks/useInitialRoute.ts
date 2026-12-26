@@ -14,14 +14,10 @@ type InitialRoute = {
 async function determineInitialRoute() {
   await repairPartialOnboarding();
   const welcomeCompleted = await uiStore.getFromStorage('onboarding_welcome_completed', false);
-  const modelSelectionCompleted = await uiStore.getFromStorage('onboarding_model_selection_completed', false);
-  const surveyCompleted = await uiStore.getFromStorage('onboarding_survey_completed', false);
-  const dataHandlingCompleted = await uiStore.getFromStorage('onboarding_data_handling_completed', false);
+  const googleSignInCompleted = await uiStore.getFromStorage('onboarding_google_signin_completed', false);
 
   if (!welcomeCompleted) return PATHS.onboarding.welcome;
-  else if (!modelSelectionCompleted) return PATHS.onboarding.model_selection;
-  else if (!surveyCompleted) return PATHS.onboarding.survey;
-  else if (!dataHandlingCompleted) return PATHS.onboarding.data_handling;
+  else if (!googleSignInCompleted) return PATHS.google_sign_in;
   else return DEFAULT_INITIAL_ROUTE;
 }
 

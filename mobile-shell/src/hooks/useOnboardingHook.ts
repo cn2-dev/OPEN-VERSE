@@ -7,21 +7,17 @@ let repairing: Promise<void> | null = null;
 /**
  * The navigator used to treat onboarding as done once its first step was, so quitting partway through dropped the
  * user into the app with the last step never recorded - and the assistant, Quick Actions, sharing and deep links
- * kept asking them to finish setup. Data handling (the last step) creates the first workspace, so anyone who has one
+ * kept asking them to finish setup. Google sign-in (the last step) creates the first workspace, so anyone who has one
  * without the flag got in that way: record the remaining steps as done. Everyone else resumes onboarding.
  * Runs once per launch; both launch hooks await it before reading the onboarding flags.
  */
 export function repairPartialOnboarding(): Promise<void> {
     if (!repairing) repairing = (async () => {
         const welcomeCompleted = await uiStore.getFromStorage('onboarding_welcome_completed', false);
-        const dataHandlingCompleted = await uiStore.getFromStorage('onboarding_data_handling_completed', false);
-        if (!welcomeCompleted || dataHandlingCompleted) return;
+        const googleSignInCompleted = await uiStore.getFromStorage('onboarding_google_signin_completed', false);
+        if (!welcomeCompleted || googleSignInCompleted) return;
         if (!(await Workspace.first())) return;
-        await Promise.all([
-            uiStore.setToStorage('onboarding_model_selection_completed', true),
-            uiStore.setToStorage('onboarding_survey_completed', true),
-            uiStore.setToStorage('onboarding_data_handling_completed', true),
-        ]);
+        await uiStore.setToStorage('onboarding_google_signin_completed', true);
     })().catch((e) => console.error('[Onboarding] could not repair partial onboarding', e));
     return repairing;
 }
@@ -47,7 +43,7 @@ export function useOnboardingCompleted(): {
         // The last step, not the first: until it is recorded the onboarding screens must stay in the navigator,
         // or a relaunch mid-onboarding would land on Home with setup never finished.
         repairPartialOnboarding()
-            .then(() => uiStore.getFromStorage('onboarding_data_handling_completed', false))
+            .then(() => uiStore.getFromStorage('onboarding_google_signin_completed', false))
             .then(isOnboardingCompleted => setOnboardingCompleted(isOnboardingCompleted))
             .finally(() => setLoading(false));
     }, []);

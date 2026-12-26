@@ -15,6 +15,7 @@ import { rootStyles } from '@/utils/theme';
 import WorkspaceDrawer from '@/components/WorkspaceDrawer';
 import { PATHS } from './src/utils/paths';
 import Screens from '@/screens';
+import GoogleSignInScreen from '@/screens/Onboarding/GoogleSignIn';
 import './global.css';
 import { Suspense } from 'react';
 import SafeView from '@/components/SafeView';
@@ -38,9 +39,9 @@ const Drawer = createDrawerNavigator();
 const App = observer(() => {
   useEnablePushNotifications();
   useNotificationTapNavigation();
-  // Files and images other apps share to AnythingLLM open in a new thread with the content attached.
+  // Files and images other apps share to OPEN-VERSE open in a new thread with the content attached.
   useSharedContentNavigation();
-  // anythingllm:// links, eg. Hugging Face "Use this model" opening the on-device model picker.
+  // openverse:// links, eg. Hugging Face "Use this model" opening the on-device model picker.
   useDeepLinkNavigation();
   // Runs due scheduled jobs while the app is open and keeps the background wake-up armed.
   useScheduledJobsTicker();
@@ -124,30 +125,8 @@ const App = observer(() => {
                               }}
                             />
                             <Drawer.Screen
-                              name={PATHS.onboarding.model_selection}
-                              component={gestureHandlerRootHOC(
-                                Screens.OnboardingModelSelection,
-                              )}
-                              options={{
-                                headerShown: false,
-                                swipeEnabled: false,
-                              }}
-                            />
-                            <Drawer.Screen
-                              name={PATHS.onboarding.survey}
-                              component={gestureHandlerRootHOC(
-                                Screens.OnboardingSurvey,
-                              )}
-                              options={{
-                                headerShown: false,
-                                swipeEnabled: false,
-                              }}
-                            />
-                            <Drawer.Screen
-                              name={PATHS.onboarding.data_handling}
-                              component={gestureHandlerRootHOC(
-                                Screens.OnboardingDataHandling,
-                              )}
+                              name={PATHS.google_sign_in}
+                              component={gestureHandlerRootHOC(GoogleSignInScreen)}
                               options={{
                                 headerShown: false,
                                 swipeEnabled: false,
