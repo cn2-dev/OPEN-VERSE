@@ -267,6 +267,7 @@ jobs:
           REPO: cn2-dev/open-verse-releases
           TAG: v2.0.5
           DIST: dist
+          RELEASE_VERSION: '2.0.5'
           NOTES: 'OPEN-VERSE v2.0.5 - all platforms on the same version
 
             - Windows, macOS and Linux desktop installers carry the bundled agent payload
