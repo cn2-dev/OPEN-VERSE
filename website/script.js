@@ -1,9 +1,56 @@
 /* ============================================================================
-   OPEN-VERSE v2.0.5 — site behaviour
-   Mobile nav, scroll reveals, and the release-status line that reads the
-   same latest.json the in-app auto-updater uses, so the site and the desktop
-   app always agree on what is published.
+   OPEN-VERSE v2.0.6 — site behaviour
+   Theme switcher (Cosmic / Slate, persisted in localStorage), mobile nav,
+   scroll reveals, and the release-status line that reads the same latest.json
+   the in-app auto-updater uses, so the site and the apps always agree.
    ========================================================================== */
+
+// ---------------------------------------------------------------- theme toggle
+(function initThemeToggle() {
+  const actions = document.querySelector('.site-nav .nav-actions');
+  if (!actions) return;
+
+  const labels = { cosmic: 'Cosmic', slate: 'Slate' };
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.id = 'themeToggle';
+  button.className = 'theme-toggle';
+  button.innerHTML =
+    '<span class="theme-toggle-icon" aria-hidden="true"></span>' +
+    '<span class="theme-toggle-label"></span>';
+
+  const sync = (theme) => {
+    const current = theme === 'slate' ? 'slate' : 'cosmic';
+    const next = current === 'slate' ? 'cosmic' : 'slate';
+    button.dataset.theme = current;
+    button.querySelector('.theme-toggle-label').textContent = labels[current];
+    button.setAttribute('aria-label', `Theme: ${labels[current]}. Switch to ${labels[next]} theme`);
+    button.setAttribute('title', `Switch to ${labels[next]} theme`);
+  };
+
+  sync(window.OPENVERSE_THEME?.get() || 'cosmic');
+
+  button.addEventListener('click', () => {
+    const next = window.OPENVERSE_THEME
+      ? window.OPENVERSE_THEME.toggle()
+      : 'cosmic';
+    sync(next);
+  });
+
+  window.addEventListener('openverse-theme-change', (event) => {
+    sync(event.detail?.theme || 'cosmic');
+  });
+
+  // Keep other open tabs of the site on the same theme.
+  window.addEventListener('storage', (event) => {
+    if (!window.OPENVERSE_THEME) return;
+    if (event.key !== window.OPENVERSE_THEME.key) return;
+    sync(window.OPENVERSE_THEME.apply(event.newValue));
+  });
+
+  const mobileBtn = actions.querySelector('#mobileMenuBtn');
+  actions.insertBefore(button, mobileBtn || null);
+})();
 
 // --------------------------------------------------------------- mobile nav
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
