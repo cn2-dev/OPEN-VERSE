@@ -77,7 +77,7 @@ jobs:
   release:
     name: Publish GitHub Release
     needs: build
-    if: always() && (needs.build.result == 'success' || needs.build.result == 'failure')
+    if: needs.build.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Download all artifacts

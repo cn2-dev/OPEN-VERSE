@@ -146,6 +146,13 @@ module.exports = {
   directories: {
     output: 'release'
   },
+  toolsets: {
+    // Pin the pre-v27 NSIS bundle (Bin\makensis.exe). The new nsis@1.2.1
+    // bundle ships a makensis.cmd wrapper on Windows, and cmd.exe mangles the
+    // inner quotes of -X commands whose values contain spaces (LegalCopyright,
+    // FileDescription), failing with "unterminated string parsing line".
+    nsis: '0.0.0'
+  },
   // Vite copies public/** into dist/** during the renderer build, extraResources
   // ships assets/icon.ico to resources/icon.ico, and all other assets/ files
   // are read from the source tree at packaging time, never from app.asar.
