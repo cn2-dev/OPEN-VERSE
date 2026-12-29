@@ -25,7 +25,7 @@ jobs:
             builder_args: --linux AppImage --publish never
             artifact_glob: apps/desktop/release/*.AppImage
           - platform: macos
-            os: macos-latest
+            os: macos-15
             builder_args: --mac dmg --publish never
             artifact_glob: apps/desktop/release/*.dmg
           - platform: windows
