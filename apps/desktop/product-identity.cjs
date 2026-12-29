@@ -9,14 +9,14 @@
 'use strict'
 
 const variants = {
-  '': { display: 'Hermes', kebab: 'hermes', pascal: 'Hermes' },
+  '': { display: 'OPEN-VERSE', kebab: 'hermes', pascal: 'OPEN-VERSE' },
   light: {
-    display: 'Hermes Light',
+    display: 'OPEN-VERSE Light',
     kebab: 'hermes-light',
     pascal: 'HermesLight'
   },
   bundled: {
-    display: 'Hermes Agent',
+    display: 'OPEN-VERSE Agent',
     kebab: 'hermes-bundled',
     pascal: 'HermesBundled'
   }

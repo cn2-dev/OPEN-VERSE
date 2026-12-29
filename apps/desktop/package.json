@@ -1,13 +1,13 @@
 {
   "name": "hermes",
-  "productName": "Hermes",
+  "productName": "OPEN-VERSE",
   "private": true,
   "version": "1.0.6",
-  "description": "Native desktop shell for Hermes Agent.",
-  "author": "Nous Research",
+  "description": "OPEN-VERSE desktop app.",
+  "author": "CN2",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/NousResearch/hermes-agent.git"
+    "url": "git+https://github.com/cn2-dev/OPEN-VERSE.git"
   },
   "type": "module",
   "main": "dist/electron-main.mjs",

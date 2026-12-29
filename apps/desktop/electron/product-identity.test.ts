@@ -175,9 +175,9 @@ test('nonstable runtime pins userData before the app name can change', async ():
 })
 
 test.each([
-  [undefined, 'Hermes', 'hermes', 'latest', 'canary'],
-  ['bundled', 'Hermes Agent', 'hermes', 'latest', 'canary'],
-  ['light', 'Hermes Light', 'hermes-light', 'light', 'light-canary']
+  [undefined, 'OPEN-VERSE', 'hermes', 'latest', 'canary'],
+  ['bundled', 'OPEN-VERSE Agent', 'hermes', 'latest', 'canary'],
+  ['light', 'OPEN-VERSE Light', 'hermes-light', 'light', 'light-canary']
 ] as const)(
   '%s separates stable, canary and independent commits',
   async (
