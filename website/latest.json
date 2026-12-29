@@ -1,21 +1,21 @@
 {
   "version": "1.0.6",
   "status": "released",
-  "releaseNotes": "OPEN-VERSE v1.0.6 - all platforms on the same version\n\n- Fixed mobile launch crash on welcome screen (lowercase <defs> SVG element)\n- OAuth branding: all references replaced with \"OPEN-VERSE\"\n- Post-login workspace layout fixes: sidebar logo, capability card overlap, button separation\n- Gateway status banner no longer sticks when the gateway never connects\n- All platforms ship v1.0.6\n\nSHA256: see SHA256SUMS.txt",
+  "releaseNotes": "OPEN-VERSE desktop v1.0.6 - Windows, macOS and Linux installers\n\n- Windows installer is now a direct NSIS setup executable\n- Desktop artifacts named OPEN-VERSE-1.0.6-*\n- Desktop apps show OPEN-VERSE and version 1.0.6\n- Android and iOS remain on v2.0.7\n\nSHA256: see SHA256SUMS.txt",
   "platforms": {
     "windows": {
-      "url": "https://github.com/cn2-dev/OPEN-VERSE/releases/latest/download/Hermes-0.0.0-win-x64.msix",
-      "sha256": "bb708e3c33197c82ba0e055594ffcc44b9b817039f1084e4b978975d0d243239",
+      "url": "https://github.com/cn2-dev/OPEN-VERSE/releases/latest/download/OPEN-VERSE-1.0.6-win-x64.exe",
+      "sha256": "4891a921a904bc9d36fd225fb65d7492567febcd13821f366c9b320512060c24",
       "version": "1.0.6"
     },
     "macos": {
-      "url": "https://github.com/cn2-dev/OPEN-VERSE/releases/latest/download/Hermes-0.0.0-mac-arm64.dmg",
-      "sha256": "a7cfdfc80057425ba7232fb9b5545c655e1fef2d7f3ae9d84821860a159bc12b",
+      "url": "https://github.com/cn2-dev/OPEN-VERSE/releases/latest/download/OPEN-VERSE-1.0.6-mac-arm64.dmg",
+      "sha256": "54765cbcefa056ddadb1537718e8a9c851755ed7ae20e7903925935e95a8d362",
       "version": "1.0.6"
     },
     "linux": {
-      "url": "https://github.com/cn2-dev/OPEN-VERSE/releases/latest/download/Hermes-0.0.0-linux-x86_64.AppImage",
-      "sha256": "526f5209d10d45548af5e4a78facd0bcba70d8bfd46595e1d6d5cd977a48f194",
+      "url": "https://github.com/cn2-dev/OPEN-VERSE/releases/latest/download/OPEN-VERSE-1.0.6-linux-x86_64.AppImage",
+      "sha256": "e4c12d45ab49b9870261c9e6b00ebb1c0278b9b1067dff21fad8b2cb7841d26f",
       "version": "1.0.6"
     },
     "android": {
