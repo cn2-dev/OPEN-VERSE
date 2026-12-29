@@ -1,7 +1,7 @@
 {
-  "version": "2.0.7",
+  "version": "1.0.6",
   "status": "released",
-  "releaseNotes": "OPEN-VERSE v2.0.7 - all platforms on the same version\n\n- Fixed mobile launch crash on welcome screen (lowercase <defs> SVG element)\n- OAuth branding: all \"Hermes\" references replaced with \"OPEN-VERSE\"\n- Post-login workspace layout fixes: sidebar logo, capability card overlap, button separation\n- Gateway status banner no longer sticks when the gateway never connects\n- All platforms ship v2.0.7\n\nSHA256: see SHA256SUMS.txt",
+  "releaseNotes": "OPEN-VERSE v1.0.6 - all platforms on the same version\n\n- Fixed mobile launch crash on welcome screen (lowercase <defs> SVG element)\n- OAuth branding: all \"Hermes\" references replaced with \"OPEN-VERSE\"\n- Post-login workspace layout fixes: sidebar logo, capability card overlap, button separation\n- Gateway status banner no longer sticks when the gateway never connects\n- All platforms ship v1.0.6\n\nSHA256: see SHA256SUMS.txt",
   "platforms": {
     "windows": {
       "url": "https://github.com/cn2-dev/OPEN-VERSE/releases/latest/download/Hermes-0.0.0-win-x64.msix",
