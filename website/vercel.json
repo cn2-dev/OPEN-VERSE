@@ -2,7 +2,7 @@
   "version": 2,
   "framework": null,
   "buildCommand": null,
-  "installCommand": "",
+  "installCommand": "true",
   "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
