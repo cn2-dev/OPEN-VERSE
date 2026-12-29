@@ -5,17 +5,17 @@
   "platforms": {
     "windows": {
       "url": "https://github.com/cn2-dev/OPEN-VERSE/releases/latest/download/Hermes-0.0.0-win-x64.msix",
-      "sha256": "48206938eb1321ca71a5dc106bef62a66bd5b9817152a685a7734f5a410fcd78",
+      "sha256": "bb708e3c33197c82ba0e055594ffcc44b9b817039f1084e4b978975d0d243239",
       "version": "1.0.6"
     },
     "macos": {
-      "url": "https://github.com/cn2-dev/open-verse-releases/releases/latest/download/OPEN-VERSE-2.0.7-arm64.dmg",
-      "sha256": "c00927bb4f55e0cc7ab5349f7019a0ddeca6f91390a56cc9d37cce203530c88a",
-      "version": "2.0.7"
+      "url": "https://github.com/cn2-dev/OPEN-VERSE/releases/latest/download/Hermes-0.0.0-mac-arm64.dmg",
+      "sha256": "a7cfdfc80057425ba7232fb9b5545c655e1fef2d7f3ae9d84821860a159bc12b",
+      "version": "1.0.6"
     },
     "linux": {
       "url": "https://github.com/cn2-dev/OPEN-VERSE/releases/latest/download/Hermes-0.0.0-linux-x86_64.AppImage",
-      "sha256": "c86cbb35818692cb58e436d22ecb80c9397163b8c9fe8e902e16754bb1681436",
+      "sha256": "526f5209d10d45548af5e4a78facd0bcba70d8bfd46595e1d6d5cd977a48f194",
       "version": "1.0.6"
     },
     "android": {
@@ -30,6 +30,6 @@
     }
   },
   "checksums": {
-    "url": "https://github.com/cn2-dev/open-verse-releases/releases/latest/download/SHA256SUMS.txt"
+    "url": "https://github.com/cn2-dev/OPEN-VERSE/releases/latest/download/SHA256SUMS.txt"
   }
 }
