@@ -12,6 +12,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: build-open-verse-desktop-${{ inputs.tag }}
+  cancel-in-progress: false
+
 jobs:
   build:
     name: Build (${{ matrix.platform }})
