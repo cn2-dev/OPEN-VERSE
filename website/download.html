@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070D" />
+  <script>
+    /* Anti-flash theme bootstrap: apply the saved theme (cosmic = default,
+       slate) before the stylesheet paints so the first frame is never wrong.
+       localStorage is wrapped in try/catch so blocked storage cannot throw. */
+    (function () {
+      var theme = 'cosmic';
+      try {
+        var saved = window.localStorage.getItem('ov-theme');
+        if (saved !== 'slate' && saved !== 'cosmic') saved = window.localStorage.getItem('openverse-theme');
+        if (saved === 'slate' || saved === 'cosmic') theme = saved;
+      } catch (e) { /* storage blocked — keep the default theme */ }
+      document.documentElement.dataset.theme = theme;
+    })();
+    document.documentElement.classList.add('js');
+  </script>
+  <script src="theme.js"></script>
+  <meta name="description" content="Download OPEN-VERSE v2.0.7 — verified installers for Windows, macOS, Linux, Android and iOS." />
+  <title>Download | OPEN-VERSE</title>
+  <meta property="og:title" content="Download | OPEN-VERSE" />
+  <meta property="og:description" content="Download OPEN-VERSE v2.0.7 — verified installers for Windows, macOS, Linux, Android and iOS." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/public/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/public/favicon.svg" />
+  <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="canonical" href="https://open-verse.go-live.me/download.html" />
+  <meta property="og:url" content="https://open-verse.go-live.me/download.html" />
+  <meta property="og:site_name" content="OPEN-VERSE" />
+  <meta property="og:image" content="https://open-verse.go-live.me/public/openverse-og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://open-verse.go-live.me/public/openverse-og-card.png" />
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-link" aria-label="OPEN-VERSE by CN2 &mdash; Home">
+        <img class="brand-mark" src="/public/openverse-infinity-icon.svg" alt="OPEN-VERSE infinity mark" width="46" height="30" />
+        <span class="brand-text">
+          <span class="brand-name">OPEN-VERSE</span>
+          <span class="brand-by">by CN2</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="download.html" class="active">Download</a>
+        <a href="download.html#mobile">Mobile</a>
+        <a href="docs.html">Docs</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="download.html" class="btn btn-sm nav-cta">Download v2.0.7 &rarr;</a>
+        <button type="button" class="theme-toggle" id="themeToggle" title="Switch to Slate theme" aria-label="Theme: Cosmic. Switch to Slate theme">
+          <span class="theme-toggle-icon" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Cosmic</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">    <section class="section">
+      <div class="download-panel reveal" style="margin-top:78px">
+        <div class="download-head">
+          <span class="eyebrow">Get Started</span>
+          <h2>Download OPEN-VERSE <span class="ver">v2.0.7</span></h2>
+          <p>Get started in seconds. Available for all major platforms.</p>
+        </div>
+
+        <div class="dl-grid" id="desktop-downloads">
+          <div class="dl-card" data-platform="windows">
+            <span class="dl-os" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3v-6Zm0 13L10.5 19.5v-7H3v6Zm8.5.7L21 21V11.5h-9.5v7.7Zm0-15.4L21 2.5v8H11.5V4.3Z"/></svg></span>
+            <h3>Windows</h3>
+            <span class="dl-file">OPEN-VERSE-2.0.7-win64-setup.exe</span>
+            <a href="https://github.com/cn2-dev/open-verse-releases/releases/latest/download/OPEN-VERSE-2.0.7-win64-setup.exe" class="btn btn-red btn-sm" data-download="windows" download="OPEN-VERSE-2.0.7-win64-setup.exe">Download for Windows</a>
+            <div class="checksum-row">
+              <span class="checksum" data-checksum="windows"></span>
+              <button class="copy-btn" type="button" data-copy-sha="windows" aria-label="Copy the Windows SHA-256 checksum to the clipboard" disabled>Copy SHA-256</button>
+            </div>
+          </div>
+
+          <div class="dl-card" data-platform="macos">
+            <span class="dl-os" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.5.8 1.2 1.7 2.4 3 2.4 1.2 0 1.6-.8 3.1-.8 1.4 0 1.8.8 3.1.7 1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.5-1-2.5-3.7ZM14.1 5.4c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.7-1.3Z"/></svg></span>
+            <h3>macOS</h3>
+            <span class="dl-file">OPEN-VERSE-2.0.7-arm64.dmg</span>
+            <a href="https://github.com/cn2-dev/open-verse-releases/releases/latest/download/OPEN-VERSE-2.0.7-arm64.dmg" class="btn btn-red btn-sm" data-download="macos" download="OPEN-VERSE-2.0.7-arm64.dmg">Download for macOS</a>
+            <div class="checksum-row">
+              <span class="checksum" data-checksum="macos"></span>
+              <button class="copy-btn" type="button" data-copy-sha="macos" aria-label="Copy the macOS SHA-256 checksum to the clipboard" disabled>Copy SHA-256</button>
+            </div>
+          </div>
+
+          <div class="dl-card" data-platform="linux">
+            <span class="dl-os" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2.2c.7 0 1.9 1.4 2.3 3.4H9.7c.4-2 1.6-3.4 2.3-3.4Zm-3.9 1.3c.5-.9 1.1-1.5 1.6-1.5.5 0 1.1.6 1.6 1.5-.6.2-1.2.5-1.7 1-.6-.5-1.1-.8-1.5-1Zm-2.3 1.9c.4-.5.9-.9 1.3-.8.2 0 .6.4 1 1-.4.3-.8.7-1.1 1.1-.3-.5-.8-1-1.2-1.3Zm.4 9.4c-.5-.8-.7-1.7-.7-2.6s.3-1.8.7-2.6c.6 1 1.4 1.9 2.3 2.5-.9.7-1.7 1.6-2.3 2.7Zm1.9.8c.2 0 .6-.4 1-1 .5.5 1.1.9 1.7 1.1-.5.9-1.1 1.5-1.6 1.5-.5 0-1.1-.6-1.6-1.5.2-.1.4-.1.5-.1Zm5.9.9c-.7 0-1.9-1.4-2.3-3.4h4.6c-.4 2-1.6 3.4-2.3 3.4Zm.9-5.3h-4.7c-.1-.4-.2-.8-.2-1.2s0-.8.2-1.2h4.7c.1.4.2.8.2 1.2s-.1.8-.2 1.2Zm2.3 2.6c-.4.3-.9.7-1.2 1.1-.3-.4-.7-.8-1.1-1.1.4-.3.8-.7 1.1-1.1.3.5.8 1 1.2 1.1Zm-.4-3.2c-.9-.6-1.7-1.5-2.3-2.5.9-.6 1.7-1.5 2.3-2.7.5.8.7 1.7.7 2.6s-.3 1.8-.7 2.6Zm-4.4-3.6c.7 0 1.9 1.4 2.3 3.4H9.8c.4-2 1.6-3.4 2.3-3.4Zm-3.3 1.6c.6-.4 1.2-.8 1.8-1 .5.4 1.1.9 1.7 1-.4.5-.9 1-1.3 1.4-.4-.4-.8-.9-1.2-1.4Zm-1.2 3.4c0-.4 0-.8.2-1.2h4.7c-.1.4-.2.8-.2 1.2s0 .8.2 1.2H8.3Zm1.5 2.4c.4-.4.8-.8 1.2-1.1.4.4.8.7 1.1 1-.3.4-.7.8-1 1-.4-.2-.7-.4-1.3-.9Zm3.6 2.4c-.5 0-1.1-.6-1.6-1.5.6-.2 1.2-.5 1.7-1 .6.5 1.1.8 1.5 1-.5.9-1.1 1.5-1.6 1.5Zm2.1-.5c.4-.2.9-.4 1.3-.8.6 1 1.4 1.9 2.3 2.5-.9.7-1.7 1.6-2.3 2.7-.5-.8-.9-1.7-1.3-2.4Zm1.3-3.6c-.9-.6-1.7-1.5-2.3-2.5.9-.6 1.7-1.5 2.3-2.7.5.8.7 1.7.7 2.6s-.3 1.8-.7 2.6Z"/></svg></span>
+            <h3>Linux</h3>
+            <span class="dl-file">OPEN-VERSE-2.0.7.AppImage</span>
+            <a href="https://github.com/cn2-dev/open-verse-releases/releases/latest/download/OPEN-VERSE-2.0.7.AppImage" class="btn btn-red btn-sm" data-download="linux" download="OPEN-VERSE-2.0.7.AppImage">Download for Linux</a>
+            <div class="checksum-row">
+              <span class="checksum" data-checksum="linux"></span>
+              <button class="copy-btn" type="button" data-copy-sha="linux" aria-label="Copy the Linux SHA-256 checksum to the clipboard" disabled>Copy SHA-256</button>
+            </div>
+          </div>
+
+          <div class="dl-card" data-platform="android" id="mobile">
+            <span class="dl-os" aria-hidden="true">&#128241;</span>
+            <h3>Android</h3>
+            <span class="dl-file">OPEN-VERSE-2.0.7.apk</span>
+            <a href="https://github.com/cn2-dev/open-verse-releases/releases/latest/download/OPEN-VERSE-2.0.7.apk" class="btn btn-blue btn-sm" data-download="android" download="OPEN-VERSE-2.0.7.apk">Download for Android</a>
+            <div class="checksum-row">
+              <span class="checksum" data-checksum="android"></span>
+              <button class="copy-btn" type="button" data-copy-sha="android" aria-label="Copy the Android SHA-256 checksum to the clipboard" disabled>Copy SHA-256</button>
+            </div>
+          </div>
+
+          <div class="dl-card" data-platform="ios" id="mobile-ios">
+            <span class="dl-os" aria-hidden="true">&#128241;</span>
+            <h3>iOS</h3>
+            <span class="dl-file">OPEN-VERSE-2.0.7-ios-unsigned.ipa</span>
+            <a href="https://github.com/cn2-dev/open-verse-releases/releases/latest/download/OPEN-VERSE-2.0.7-ios-unsigned.ipa" class="btn btn-blue btn-sm" data-download="ios" download="OPEN-VERSE-2.0.7-ios-unsigned.ipa">Download for iOS</a>
+            <div class="checksum-row">
+              <span class="checksum" data-checksum="ios"></span>
+              <button class="copy-btn" type="button" data-copy-sha="ios" aria-label="Copy the iOS SHA-256 checksum to the clipboard" disabled>Copy SHA-256</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="status-line"><span class="status-dot" id="release-status-dot"></span><span id="release-status-text">Checking release status&hellip;</span></p>
+
+        <!-- First-time install: what each OS will ask, and exactly what to click. -->
+        <div class="install-guide" id="install-guide">
+          <div class="install-guide-head">
+            <span class="eyebrow">First-Time Install</span>
+            <h3>Expect one security prompt &mdash; here is exactly what to click</h3>
+            <p>The OPEN-VERSE installer is <strong>self-signed</strong>, so your operating system does not recognise the publisher and asks you to confirm it yourself. Nothing is wrong with the download. The prompts below are the normal, expected path for an unsigned release &mdash; follow the highlighted steps and the app installs normally.</p>
+          </div>
+
+          <div class="install-guide-grid">
+            <div class="install-guide-item" data-os="windows">
+              <div class="install-guide-os">
+                <span class="install-guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3v-6Zm0 13L10.5 19.5v-7H3v6Zm8.5.7L21 21V11.5h-9.5v7.7Zm0-15.4L21 2.5v8H11.5V4.3Z"/></svg></span>
+                <span class="install-guide-os-name">Windows</span>
+              </div>
+              <ol class="install-guide-steps">
+                <li><strong>Before you start:</strong> keep about <strong>2.5&nbsp;GB free</strong> on your <code>C:</code> drive, and make sure you can write to your browser&rsquo;s <strong>Downloads</strong> folder.</li>
+                <li><strong>Edge or Chrome</strong> may say the file <em>&ldquo;isn&rsquo;t commonly downloaded&rdquo;</em> &mdash; click <span class="pill">Keep</span>, then <span class="pill">Keep anyway</span>.</li>
+                <li><strong>Windows SmartScreen</strong> may say <em>&ldquo;Windows protected your PC&rdquo;</em> &mdash; click <span class="pill">More info</span>, then <span class="pill">Run anyway</span>.</li>
+              </ol>
+            </div>
+
+            <div class="install-guide-item" data-os="macos">
+              <div class="install-guide-os">
+                <span class="install-guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.5.8 1.2 1.7 2.4 3 2.4 1.2 0 1.6-.8 3.1-.8 1.4 0 1.8.8 3.1.7 1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.5-1-2.5-3.7ZM14.1 5.4c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.7-1.3Z"/></svg></span>
+                <span class="install-guide-os-name">macOS</span>
+              </div>
+              <ol class="install-guide-steps">
+                <li>Open the downloaded <code>.dmg</code> and drag <strong>OPEN-VERSE</strong> into your Applications folder.</li>
+                <li>The first launch is blocked because the build is <strong>unsigned</strong> &mdash; open <strong>System Settings &rarr; Privacy & Security</strong>.</li>
+                <li>Click <span class="pill">Open Anyway</span> beside the OPEN-VERSE warning, then launch the app once more.</li>
+              </ol>
+            </div>
+
+            <div class="install-guide-item" data-os="linux">
+              <div class="install-guide-os">
+                <span class="install-guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2.2c.7 0 1.9 1.4 2.3 3.4H9.7c.4-2 1.6-3.4 2.3-3.4Zm-3.9 1.3c.5-.9 1.1-1.5 1.6-1.5.5 0 1.1.6 1.6 1.5-.6.2-1.2.5-1.7 1-.6-.5-1.1-.8-1.5-1Zm-2.3 1.9c.4-.5.9-.9 1.3-.8.2 0 .6.4 1 1-.4.3-.8.7-1.1 1.1-.3-.5-.8-1-1.2-1.3Zm.4 9.4c-.5-.8-.7-1.7-.7-2.6s.3-1.8.7-2.6c.6 1 1.4 1.9 2.3 2.5-.9.7-1.7 1.6-2.3 2.7Zm1.9.8c.2 0 .6-.4 1-1 .5.5 1.1.9 1.7 1.1-.5.9-1.1 1.5-1.6 1.5-.5 0-1.1-.6-1.6-1.5.2-.1.4-.1.5-.1Zm5.9.9c-.7 0-1.9-1.4-2.3-3.4h4.6c-.4 2-1.6 3.4-2.3 3.4Zm.9-5.3h-4.7c-.1-.4-.2-.8-.2-1.2s0-.8.2-1.2h4.7c.1.4.2.8.2 1.2s-.1.8-.2 1.2Zm2.3 2.6c-.4.3-.9.7-1.2 1.1-.3-.4-.7-.8-1.1-1.1.4-.3.8-.7 1.1-1.1.3.5.8 1 1.2 1.1Zm-.4-3.2c-.9-.6-1.7-1.5-2.3-2.5.9-.6 1.7-1.5 2.3-2.7.5.8.7 1.7.7 2.6s-.3 1.8-.7 2.6Zm-4.4-3.6c.7 0 1.9 1.4 2.3 3.4H9.8c.4-2 1.6-3.4 2.3-3.4Zm-3.3 1.6c.6-.4 1.2-.8 1.8-1 .5.4 1.1.9 1.7 1-.4.5-.9 1-1.3 1.4-.4-.4-.8-.9-1.2-1.4Zm-1.2 3.4c0-.4 0-.8.2-1.2h4.7c-.1.4-.2.8-.2 1.2s0 .8.2 1.2H8.3Zm1.5 2.4c.4-.4.8-.8 1.2-1.1.4.4.8.7 1.1 1-.3.4-.7.8-1 1-.4-.2-.7-.4-1.3-.9Zm3.6 2.4c-.5 0-1.1-.6-1.6-1.5.6-.2 1.2-.5 1.7-1 .6.5 1.1.8 1.5 1-.5.9-1.1 1.5-1.6 1.5Zm2.1-.5c.4-.2.9-.4 1.3-.8.6 1 1.4 1.9 2.3 2.5-.9.7-1.7 1.6-2.3 2.7-.5-.8-.9-1.7-1.3-2.4Zm1.3-3.6c-.9-.6-1.7-1.5-2.3-2.5.9-.6 1.7-1.5 2.3-2.7.5.8.7 1.7.7 2.6s-.3 1.8-.7 2.6Z"/></svg></span>
+                <span class="install-guide-os-name">Linux</span>
+              </div>
+              <ol class="install-guide-steps">
+                <li>Download the <code>.AppImage</code> and make it executable. In a terminal, in the folder you downloaded it to, run:</li>
+              </ol>
+              <pre class="install-cmd"><code>chmod +x OPEN-VERSE-2.0.7.AppImage && ./OPEN-VERSE-2.0.7.AppImage</code></pre>
+            </div>
+
+            <div class="install-guide-item" data-os="android">
+              <div class="install-guide-os">
+                <span class="install-guide-icon" aria-hidden="true">&#128241;</span>
+                <span class="install-guide-os-name">Android</span>
+              </div>
+              <ol class="install-guide-steps">
+                <li>Download <code>OPEN-VERSE-2.0.7.apk</code> directly on your Android device (<code>arm64-v8a</code>).</li>
+                <li>Open the file and allow <strong>Install unknown apps</strong> for your browser or file manager if prompted.</li>
+              </ol>
+            </div>
+
+            <div class="install-guide-item" data-os="ios">
+              <div class="install-guide-os">
+                <span class="install-guide-icon" aria-hidden="true">&#128241;</span>
+                <span class="install-guide-os-name">iOS (Unsigned IPA)</span>
+              </div>
+              <ol class="install-guide-steps">
+                <li>The iOS release is an <strong>unsigned</strong> <code>.ipa</code> archive for sideloading or enterprise/TestFlight re-signing.</li>
+                <li>Install onto your device using <strong>AltStore</strong>, <strong>Sideloadly</strong>, or Xcode/Apple Configurator with your own signing profile.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head reveal">
+        <span class="eyebrow">Verify</span>
+        <h2>Checksums &amp; Integrity</h2>
+        <p>Every installer ships with a SHA-256 checksum so you can verify the exact binary you downloaded.</p>
+      </div>
+      <div class="grid-2 reveal">
+        <div class="card">
+          <h3>SHA-256 Checksums</h3>
+          <p class="muted">Verify any downloaded installer against the published <code>SHA256SUMS.txt</code> before you run it.</p>
+          <a href="https://github.com/cn2-dev/open-verse-releases/releases/latest/download/SHA256SUMS.txt" class="btn btn-sm">Download SHA256SUMS.txt</a>
+        </div>
+        <div class="card">
+          <h3>GitHub Releases</h3>
+          <p class="muted">Full release history, changelogs and every published build.</p>
+          <a href="https://github.com/cn2-dev/open-verse-releases/releases" target="_blank" rel="noopener" class="btn btn-sm">View All Releases on GitHub</a>
+        </div>
+      </div>
+    </section></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">OPEN-VERSE</div>
+        <div class="footer-tagline">THINK &bull; SEARCH &bull; EXECUTE</div>
+        <div class="footer-badges">
+          <span class="footer-badge"><span class="dot"></span>100% Secure &amp; Private</span>
+          <span class="footer-badge"><span class="dot"></span>Sovereign &amp; Proprietary</span>
+          <span class="footer-badge"><span class="dot"></span>Built for You</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Social &amp; Community</h4>
+        <div class="social-row">
+          <a class="social-link" href="https://github.com/cn2-dev" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="social-link" href="https://discord.gg/geYcQVxCp" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a class="social-link" href="https://www.youtube.com/@mr.cn2" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a class="social-link" href="https://x.com/mr_cn2" target="_blank" rel="noopener noreferrer">X</a>
+          <a class="social-link" href="https://cn2.is-a.dev" target="_blank" rel="noopener noreferrer">Web</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Open-Verse. All rights reserved.</span>
+      <span class="motto">THINK &bull; SEARCH &bull; EXECUTE</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

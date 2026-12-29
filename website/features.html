@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070D" />
+  <script>
+    /* Anti-flash theme bootstrap: apply the saved theme (cosmic = default,
+       slate) before the stylesheet paints so the first frame is never wrong.
+       localStorage is wrapped in try/catch so blocked storage cannot throw. */
+    (function () {
+      var theme = 'cosmic';
+      try {
+        var saved = window.localStorage.getItem('ov-theme');
+        if (saved !== 'slate' && saved !== 'cosmic') saved = window.localStorage.getItem('openverse-theme');
+        if (saved === 'slate' || saved === 'cosmic') theme = saved;
+      } catch (e) { /* storage blocked — keep the default theme */ }
+      document.documentElement.dataset.theme = theme;
+    })();
+    document.documentElement.classList.add('js');
+  </script>
+  <script src="theme.js"></script>
+  <meta name="description" content="OPEN-VERSE features — OPEN-VERSE local engine, Google Sign-In, 3-way model routing, private GDrive sync, terminal scripting and cross-device sync." />
+  <title>Features | OPEN-VERSE</title>
+  <meta property="og:title" content="Features | OPEN-VERSE" />
+  <meta property="og:description" content="OPEN-VERSE local engine, Google Sign-In, 3-way model routing, private GDrive sync, terminal scripting and cross-device sync." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/public/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/public/favicon.svg" />
+  <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="canonical" href="https://open-verse.go-live.me/features.html" />
+  <meta property="og:url" content="https://open-verse.go-live.me/features.html" />
+  <meta property="og:site_name" content="OPEN-VERSE" />
+  <meta property="og:image" content="https://open-verse.go-live.me/public/openverse-og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://open-verse.go-live.me/public/openverse-og-card.png" />
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-link" aria-label="OPEN-VERSE by CN2 &mdash; Home">
+        <img class="brand-mark" src="/public/openverse-infinity-icon.svg" alt="OPEN-VERSE infinity mark" width="46" height="30" />
+        <span class="brand-text">
+          <span class="brand-name">OPEN-VERSE</span>
+          <span class="brand-by">by CN2</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="features.html" class="active">Features</a>
+        <a href="download.html">Download</a>
+        <a href="download.html#mobile">Mobile</a>
+        <a href="docs.html">Docs</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="download.html" class="btn btn-sm nav-cta">Download v2.0.7 &rarr;</a>
+        <button type="button" class="theme-toggle" id="themeToggle" title="Switch to Slate theme" aria-label="Theme: Cosmic. Switch to Slate theme">
+          <span class="theme-toggle-icon" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Cosmic</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="section">
+      <div class="section-head reveal">
+        <span class="eyebrow">The Core</span>
+        <h2>One engine. Every surface.</h2>
+        <p>Six capabilities that make OPEN-VERSE a complete personal AI universe.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <span class="feature-num">01</span>
+          <div class="feature-icon" aria-hidden="true">&#128421;</div>
+          <h3>Desktop Host Engine</h3>
+          <p>OPEN-VERSE local runtime on Win/Mac/Linux. The full agent &mdash; planning, tool use and persistent memory &mdash; runs on your own machine with a self-contained runtime, so no Python or CLI install is required.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <span class="feature-num">02</span>
+          <div class="feature-icon" aria-hidden="true">&#128274;</div>
+          <h3>Google Sign-In</h3>
+          <p>Sign in with your Google account on any device &mdash; the same context follows you everywhere.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <span class="feature-num">03</span>
+          <div class="feature-icon" aria-hidden="true">&#128256;</div>
+          <h3>Smart 3-Way Routing</h3>
+          <p>Cloud, BYO API keys, or local Ollama. Each request picks the route that is fastest and cheapest while local-first stays the default.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <span class="feature-num">04</span>
+          <div class="feature-icon" aria-hidden="true">&#128451;</div>
+          <h3>Private GDrive Sync</h3>
+          <p>Chats &amp; memory in private appDataFolder. Your conversations live in a Drive folder only your Google account can read &mdash; no central OPEN-VERSE database.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <span class="feature-num">05</span>
+          <div class="feature-icon" aria-hidden="true">&#9000;</div>
+          <h3>Terminal &amp; Scripting</h3>
+          <p>Execute tools and scripts locally. The agent drives your shell, filesystem and automation directly on the host machine.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <span class="feature-num">06</span>
+          <div class="feature-icon" aria-hidden="true">&#128225;</div>
+          <h3>Multi-Device Sync</h3>
+          <p>Control your sessions from anywhere. Pick up any thread on the desktop, the phone or the tablet &mdash; the same context follows you.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="download-panel reveal">
+        <div class="download-head">
+          <span class="eyebrow">Get Started</span>
+          <h2>Download OPEN-VERSE <span class="ver">v2.0.7</span></h2>
+          <p>Get started in seconds. Available for all major platforms.</p>
+        </div>
+        <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
+          <a href="download.html" class="btn btn-red">Download for Windows, macOS &amp; Linux &rarr;</a>
+          <a href="download.html#mobile" class="btn btn-blue">&#128241; Mobile</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">OPEN-VERSE</div>
+        <div class="footer-tagline">THINK &bull; SEARCH &bull; EXECUTE</div>
+        <div class="footer-badges">
+          <span class="footer-badge"><span class="dot"></span>100% Secure &amp; Private</span>
+          <span class="footer-badge"><span class="dot"></span>Sovereign &amp; Proprietary</span>
+          <span class="footer-badge"><span class="dot"></span>Built for You</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Social &amp; Community</h4>
+        <div class="social-row">
+          <a class="social-link" href="https://github.com/cn2-dev" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="social-link" href="https://discord.gg/geYcQVxCp" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a class="social-link" href="https://www.youtube.com/@mr.cn2" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a class="social-link" href="https://x.com/mr_cn2" target="_blank" rel="noopener noreferrer">X</a>
+          <a class="social-link" href="https://cn2.is-a.dev" target="_blank" rel="noopener noreferrer">Web</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Open-Verse. All rights reserved.</span>
+      <span class="motto">THINK &bull; SEARCH &bull; EXECUTE</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

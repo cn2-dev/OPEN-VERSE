@@ -1,0 +1,48 @@
+# Vercel build isolation — Phase 2.
+#
+# The production site is a static site rooted at `website/`. React Native
+# sources, iOS/Android native projects and the Hermes desktop source tree must
+# never enter a web deployment: they carry native toolchains (CocoaPods, Gradle,
+# node-pty, better-sqlite3) that the web build cannot compile.
+#
+# The Vercel project sets Root Directory = "website", so THIS file is the
+# effective ignore list for production deploys. The repo-root `.vercelignore`
+# is a second safety net for deployments that run from the repository root.
+
+# Mobile & tablet companion (React Native + iOS/Android native projects)
+mobile-shell/
+mobile-shell/**
+open-verse-source-codes/mobile/
+open-verse-source-codes/mobile/**
+
+# Desktop Electron app + vendored server/collector
+open-verse-source-codes/desktop/
+open-verse-source-codes/desktop/**
+
+# Upstream Hermes Agent source (vendored desktop core)
+hermes-agent/
+hermes-agent/**
+
+# Workspace scaffolding that is not part of the published site
+account/
+CODEX/
+GEMINI-ANTIGRAVITY/
+vision/
+website-new/
+tests/
+
+# Build + dependency trees
+**/node_modules/
+**/.next/
+**/dist/
+**/build/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+
+# Secrets and Vercel metadata
+**/.env*
+**/.env.local
+**/.vercel/
+.git/
+.gitignore

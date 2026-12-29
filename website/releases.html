@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070D" />
+  <script>
+    /* Anti-flash theme bootstrap: apply the saved theme (cosmic = default,
+       slate) before the stylesheet paints so the first frame is never wrong.
+       localStorage is wrapped in try/catch so blocked storage cannot throw. */
+    (function () {
+      var theme = 'cosmic';
+      try {
+        var saved = window.localStorage.getItem('ov-theme');
+        if (saved !== 'slate' && saved !== 'cosmic') saved = window.localStorage.getItem('openverse-theme');
+        if (saved === 'slate' || saved === 'cosmic') theme = saved;
+      } catch (e) { /* storage blocked — keep the default theme */ }
+      document.documentElement.dataset.theme = theme;
+    })();
+    document.documentElement.classList.add('js');
+  </script>
+  <script src="theme.js"></script>
+  <meta name="description" content="OPEN-VERSE verified release history from GitHub — v2.0.7 installers for Windows, macOS, Linux, Android and iOS, release notes and checksums." />
+  <title>Releases | OPEN-VERSE</title>
+  <meta property="og:title" content="Releases | OPEN-VERSE" />
+  <meta property="og:description" content="OPEN-VERSE verified release history from GitHub — v2.0.7 installers for Windows, macOS, Linux, Android and iOS, release notes and checksums." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/public/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/public/favicon.svg" />
+  <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="canonical" href="https://open-verse.go-live.me/releases.html" />
+  <meta property="og:url" content="https://open-verse.go-live.me/releases.html" />
+  <meta property="og:site_name" content="OPEN-VERSE" />
+  <meta property="og:image" content="https://open-verse.go-live.me/public/openverse-og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://open-verse.go-live.me/public/openverse-og-card.png" />
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-link" aria-label="OPEN-VERSE by CN2 &mdash; Home">
+        <img class="brand-mark" src="/public/openverse-infinity-icon.svg" alt="OPEN-VERSE infinity mark" width="46" height="30" />
+        <span class="brand-text">
+          <span class="brand-name">OPEN-VERSE</span>
+          <span class="brand-by">by CN2</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="download.html">Download</a>
+        <a href="download.html#mobile">Mobile</a>
+        <a href="docs.html">Docs</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="download.html" class="btn btn-sm nav-cta">Download v2.0.7 &rarr;</a>
+        <button type="button" class="theme-toggle" id="themeToggle" title="Switch to Slate theme" aria-label="Theme: Cosmic. Switch to Slate theme">
+          <span class="theme-toggle-icon" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Cosmic</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">    <section class="section">
+      <div class="section-head reveal">
+        <span class="eyebrow">Releases</span>
+        <h2>Verified release history</h2>
+        <p>Published from <code>cn2-dev/open-verse-releases</code> &mdash; never from upstream.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header">
+          <h3 id="v207-release-heading">OPEN-VERSE v2.0.7 <span class="pill">Latest</span></h3>
+          <a href="https://github.com/cn2-dev/open-verse-releases/releases/tag/v2.0.7" target="_blank" rel="noopener" class="btn btn-sm">View on GitHub</a>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="v207-release-heading" style="width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;">
+        <table class="release-table" style="min-width:680px;width:100%;">
+          <thead>
+            <tr>
+              <th scope="col">Platform</th>
+              <th scope="col">File</th>
+              <th scope="col">SHA-256</th>
+              <th scope="col">Download</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Windows (x64)</th>
+              <td><code>OPEN-VERSE-2.0.7-win64-setup.exe</code></td>
+              <td><code>dc53b6859c4d73152aa02dd939e2fe0045172ce0da8d44e93bfb78780a94f2d7</code></td>
+              <td><a href="https://github.com/cn2-dev/open-verse-releases/releases/latest/download/OPEN-VERSE-2.0.7-win64-setup.exe" class="btn btn-red btn-sm" download="OPEN-VERSE-2.0.7-win64-setup.exe">Download for Windows</a></td>
+            </tr>
+            <tr>
+              <th scope="row">macOS (Apple Silicon)</th>
+              <td><code>OPEN-VERSE-2.0.7-arm64.dmg</code></td>
+              <td><code>c00927bb4f55e0cc7ab5349f7019a0ddeca6f91390a56cc9d37cce203530c88a</code></td>
+              <td><a href="https://github.com/cn2-dev/open-verse-releases/releases/latest/download/OPEN-VERSE-2.0.7-arm64.dmg" class="btn btn-red btn-sm" download="OPEN-VERSE-2.0.7-arm64.dmg">Download for macOS</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Linux (x64)</th>
+              <td><code>OPEN-VERSE-2.0.7.AppImage</code></td>
+              <td><code>29879c292cd2e0e72b25a53fdec0c9142afa0125cedb43191c388e0b31359ef3</code></td>
+              <td><a href="https://github.com/cn2-dev/open-verse-releases/releases/latest/download/OPEN-VERSE-2.0.7.AppImage" class="btn btn-red btn-sm" download="OPEN-VERSE-2.0.7.AppImage">Download for Linux</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Android (arm64)</th>
+              <td><code>OPEN-VERSE-2.0.7.apk</code></td>
+              <td><code>27836dfd811960d59a02502dfb36cec59a82a5d1325b2a150efefd4d720233dd</code></td>
+              <td><a href="https://github.com/cn2-dev/open-verse-releases/releases/latest/download/OPEN-VERSE-2.0.7.apk" class="btn btn-blue btn-sm" download="OPEN-VERSE-2.0.7.apk">Download for Android</a></td>
+            </tr>
+            <tr>
+              <th scope="row">iOS (unsigned IPA)</th>
+              <td><code>OPEN-VERSE-2.0.7-ios-unsigned.ipa</code></td>
+              <td><code>8e74391c20ac1fa6c2734dfe6eb93a65b38269c8586a578427cbbdaf3212df6b</code></td>
+              <td><a href="https://github.com/cn2-dev/open-verse-releases/releases/latest/download/OPEN-VERSE-2.0.7-ios-unsigned.ipa" class="btn btn-blue btn-sm" download="OPEN-VERSE-2.0.7-ios-unsigned.ipa">Download for iOS</a></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <ul class="release-note" style="padding-left:20px;line-height:1.65;">
+          <li>Fixed mobile launch crash on the welcome screen (replaced lowercase <code>&lt;defs&gt;</code> SVG tag with <code>&lt;Defs&gt;</code>).</li>
+          <li>OAuth branding: all user-facing &ldquo;Hermes&rdquo; references replaced with &ldquo;OPEN-VERSE&rdquo;.</li>
+          <li>Post-login workspace layout fixes: sidebar logo, capability card spacing, and button separation.</li>
+          <li>Gateway status banner no longer sticks when the gateway never connects.</li>
+        </ul>
+        <p class="release-note">OPEN-VERSE v2.0.7 ships on all five platforms. Desktop and iOS builds are unsigned/self-signed (see the <a href="download.html#install-guide">First-Time Install guide</a> for OS prompts and iOS sideloading). Full checksums: <a href="https://github.com/cn2-dev/open-verse-releases/releases/latest/download/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header">
+          <h3>OPEN-VERSE v2.0.3</h3>
+          <a href="https://github.com/cn2-dev/open-verse-releases/releases/tag/v2.0.3" target="_blank" rel="noopener" class="btn btn-sm">View on GitHub</a>
+        </div>
+        <div style="width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;">
+        <table class="release-table" style="min-width:520px;width:100%;">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>File</th>
+              <th>Download</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Windows</td>
+              <td><code>OPEN-VERSE-2.0.3-win64-setup.exe</code></td>
+              <td><a href="https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.3/OPEN-VERSE-2.0.3-win64-setup.exe" class="btn btn-red btn-sm">Download</a></td>
+            </tr>
+            <tr>
+              <td>macOS</td>
+              <td><code>OPEN-VERSE-2.0.3-arm64.dmg</code></td>
+              <td><a href="https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.3/OPEN-VERSE-2.0.3-arm64.dmg" class="btn btn-red btn-sm">Download</a></td>
+            </tr>
+            <tr>
+              <td>Linux</td>
+              <td><code>OPEN-VERSE-2.0.3.AppImage</code></td>
+              <td><a href="https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.3/OPEN-VERSE-2.0.3.AppImage" class="btn btn-red btn-sm">Download</a></td>
+            </tr>
+            <tr>
+              <td>Android</td>
+              <td><code>OPEN-VERSE-2.0.3.apk</code></td>
+              <td><a href="https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.3/OPEN-VERSE-2.0.3.apk" class="btn btn-blue btn-sm">Download</a></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="release-note">SHA-256 checksums are published as <code>SHA256SUMS.txt</code> on the GitHub release page.</p>
+      </div>
+    </section></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">OPEN-VERSE</div>
+        <div class="footer-tagline">THINK &bull; SEARCH &bull; EXECUTE</div>
+        <div class="footer-badges">
+          <span class="footer-badge"><span class="dot"></span>100% Secure &amp; Private</span>
+          <span class="footer-badge"><span class="dot"></span>Sovereign &amp; Proprietary</span>
+          <span class="footer-badge"><span class="dot"></span>Built for You</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Social &amp; Community</h4>
+        <div class="social-row">
+          <a class="social-link" href="https://github.com/cn2-dev" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="social-link" href="https://discord.gg/geYcQVxCp" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a class="social-link" href="https://www.youtube.com/@mr.cn2" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a class="social-link" href="https://x.com/mr_cn2" target="_blank" rel="noopener noreferrer">X</a>
+          <a class="social-link" href="https://cn2.is-a.dev" target="_blank" rel="noopener noreferrer">Web</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Open-Verse. All rights reserved.</span>
+      <span class="motto">THINK &bull; SEARCH &bull; EXECUTE</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
