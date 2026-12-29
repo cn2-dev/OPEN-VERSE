@@ -4,9 +4,9 @@
   "releaseNotes": "OPEN-VERSE v2.0.7 - all platforms on the same version\n\n- Fixed mobile launch crash on welcome screen (lowercase <defs> SVG element)\n- OAuth branding: all \"Hermes\" references replaced with \"OPEN-VERSE\"\n- Post-login workspace layout fixes: sidebar logo, capability card overlap, button separation\n- Gateway status banner no longer sticks when the gateway never connects\n- All platforms ship v2.0.7\n\nSHA256: see SHA256SUMS.txt",
   "platforms": {
     "windows": {
-      "url": "https://github.com/cn2-dev/open-verse-releases/releases/latest/download/OPEN-VERSE-2.0.7-win64-setup.exe",
-      "sha256": "dc53b6859c4d73152aa02dd939e2fe0045172ce0da8d44e93bfb78780a94f2d7",
-      "version": "2.0.7"
+      "url": "https://github.com/cn2-dev/OPEN-VERSE/releases/latest/download/Hermes-0.0.0-win-x64.msix",
+      "sha256": "48206938eb1321ca71a5dc106bef62a66bd5b9817152a685a7734f5a410fcd78",
+      "version": "1.0.6"
     },
     "macos": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/latest/download/OPEN-VERSE-2.0.7-arm64.dmg",
@@ -14,9 +14,9 @@
       "version": "2.0.7"
     },
     "linux": {
-      "url": "https://github.com/cn2-dev/open-verse-releases/releases/latest/download/OPEN-VERSE-2.0.7.AppImage",
-      "sha256": "29879c292cd2e0e72b25a53fdec0c9142afa0125cedb43191c388e0b31359ef3",
-      "version": "2.0.7"
+      "url": "https://github.com/cn2-dev/OPEN-VERSE/releases/latest/download/Hermes-0.0.0-linux-x86_64.AppImage",
+      "sha256": "c86cbb35818692cb58e436d22ecb80c9397163b8c9fe8e902e16754bb1681436",
+      "version": "1.0.6"
     },
     "android": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/latest/download/OPEN-VERSE-2.0.7.apk",
