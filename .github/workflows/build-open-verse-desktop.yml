@@ -30,8 +30,8 @@ jobs:
             artifact_glob: apps/desktop/release/*.dmg
           - platform: windows
             os: windows-latest
-            builder_args: --win msix --publish never
-            artifact_glob: apps/desktop/release/*.msix
+            builder_args: --win nsis --publish never
+            artifact_glob: apps/desktop/release/*.exe
 
     steps:
       - name: Checkout repository
