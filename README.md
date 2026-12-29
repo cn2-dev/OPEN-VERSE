@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://hermesagent.com/"><img src="assets/banner.png" alt="Hermes Agent" width="100%"></a>
+  <a href="https://open-verse.go-live.me/"><img src="assets/banner.png" alt="Hermes Agent" width="100%"></a>
 </p>
 
 <h1 align="center">Hermes Agent ☤</h1>
@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://hermesagent.com/">hermesagent.com</a> ·
-  <a href="https://hermesagent.com/docs/">Docs</a> ·
+  <a href="https://open-verse.go-live.me/">open-verse.go-live.me</a> ·
+  <a href="https://open-verse.go-live.me/docs.html">Docs</a> ·
   <a href="https://discord.gg/NousResearch">Discord</a> ·
   <a href="LICENSE">MIT</a>
 </p>
@@ -27,7 +27,7 @@ Hermes remembers your preferences, searches past conversations, and turns comple
 <details>
 <summary><strong>What can Hermes do?</strong></summary>
 
-Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenRouter, OpenAI, your own endpoint, and [many others](https://hermesagent.com/docs/integrations/providers). Switch with `hermes model` — no code changes, no lock-in.
+Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenRouter, OpenAI, your own endpoint, and [many others](https://open-verse.go-live.me/docs/integrations/providers). Switch with `hermes model` — no code changes, no lock-in.
 
 <table>
 <tr><td><b>A real terminal interface</b></td><td>Full TUI with multiline editing, slash-command autocomplete, conversation history, interrupt-and-redirect, and streaming tool output.</td></tr>
@@ -46,9 +46,9 @@ Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenR
 <table dir="ltr">
 <tr>
   <td width="33%" align="center" valign="top">
-    <a href="https://hermesagent.com/desktop#downloads"><img src="assets/install-desktop.svg" width="32" height="32" alt=""><br><strong>Hermes Desktop</strong></a>
+    <a href="https://open-verse.go-live.me/download.html"><img src="assets/install-desktop.svg" width="32" height="32" alt=""><br><strong>Hermes Desktop</strong></a>
     <p dir="auto">Use the app on macOS, Windows, or Linux.</p>
-    <a href="https://hermesagent.com/desktop#downloads"><strong>Download Desktop →</strong></a>
+    <a href="https://open-verse.go-live.me/download.html"><strong>Download Desktop →</strong></a>
   </td>
   <td width="33%" align="center" valign="top">
     <a href="#hermes-cli"><img src="assets/install-cli.svg" width="32" height="32" alt=""><br><strong>Hermes CLI</strong></a>
@@ -56,9 +56,9 @@ Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenR
     <a href="#hermes-cli"><strong>Install the CLI →</strong></a>
   </td>
   <td width="33%" align="center" valign="top">
-    <a href="https://hermesagent.com/mobile#download"><img src="assets/install-mobile.svg" width="32" height="32" alt=""><br><strong>Hermes Mobile</strong></a>
+    <a href="https://open-verse.go-live.me/download.html"><img src="assets/install-mobile.svg" width="32" height="32" alt=""><br><strong>Hermes Mobile</strong></a>
     <p dir="auto">Continue a conversation on iPhone or Android.</p>
-    <a href="https://hermesagent.com/mobile#download"><strong>Get the app →</strong></a>
+    <a href="https://open-verse.go-live.me/download.html"><strong>Get the app →</strong></a>
   </td>
 </tr>
 </table>
@@ -68,7 +68,7 @@ Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenR
 #### Linux, macOS, WSL2
 
 ```bash
-curl -fsSL https://hermesagent.com/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/cn2-dev/OPEN-VERSE/main/scripts/install.sh | bash
 ```
 
 #### Windows (native, PowerShell)
@@ -78,16 +78,16 @@ curl -fsSL https://hermesagent.com/install.sh | bash
 Run this in PowerShell:
 
 ```powershell
-iex (irm https://hermesagent.com/install.ps1)
+iex (irm https://raw.githubusercontent.com/cn2-dev/OPEN-VERSE/main/scripts/install.ps1)
 ```
 
 The source installer delegates Python 3.14, Node.js, npm, pnpm, ripgrep, FFmpeg,
 and Python dependencies to PM. If Git is absent, it stages the verified Git
 for Windows archive in Hermes' tool store. It does not replace your system Git.
-See [installation methods](https://hermesagent.com/docs/getting-started/installation)
+See [installation methods](https://open-verse.go-live.me/docs/getting-started/installation)
 for the separate MSIX/App Installer package and its update ownership.
 
-> **Android / Termux:** A signed APT repository is available for aarch64 devices, with a `stable` channel (tagged releases) and a prerelease `canary` channel. The package includes Python, Node.js, and the TUI. Use the [Termux guide](https://hermesagent.com/docs/getting-started/termux), not the desktop/server installer script.
+> **Android / Termux:** A signed APT repository is available for aarch64 devices, with a `stable` channel (tagged releases) and a prerelease `canary` channel. The package includes Python, Node.js, and the TUI. Use the [Termux guide](https://open-verse.go-live.me/docs/getting-started/termux), not the desktop/server installer script.
 >
 > **Windows:** Native Windows is fully supported — the PowerShell one-liner above installs everything. If you'd rather use WSL2, the Linux command works there too. Native Windows install lives under `%LOCALAPPDATA%\hermes`; WSL2 installs under `~/.hermes` as on Linux.
 
@@ -149,7 +149,7 @@ hermes update       # Update to the latest version
 hermes doctor       # Diagnose any issues
 ```
 
-📖 **[Full documentation →](https://hermesagent.com/docs/)**
+📖 **[Full documentation →](https://open-verse.go-live.me/docs.html)**
 
 ---
 
@@ -166,7 +166,7 @@ One command from a fresh install:
 hermes setup --portal
 ```
 
-That logs you in via OAuth, sets Nous as your provider, and turns on the Tool Gateway. Check what's wired up any time with `hermes portal info`. Full details on the [Tool Gateway docs page](https://hermesagent.com/docs/user-guide/features/tool-gateway).
+That logs you in via OAuth, sets Nous as your provider, and turns on the Tool Gateway. Check what's wired up any time with `hermes portal info`. Full details on the [Tool Gateway docs page](https://open-verse.go-live.me/docs/user-guide/features/tool-gateway).
 
 You can still bring your own keys per-tool whenever you want — the gateway is per-backend, not all-or-nothing.
 
@@ -188,31 +188,31 @@ Hermes has two entry points: start the terminal UI with `hermes`, or run the gat
 | Interrupt current work         | `Ctrl+C` or send a new message                | `/stop` or send a new message                                                    |
 | Platform-specific status       | `/platforms`                                  | `/status`, `/sethome`                                                            |
 
-For the full command lists, see the [CLI guide](https://hermesagent.com/docs/user-guide/cli) and the [Messaging Gateway guide](https://hermesagent.com/docs/user-guide/messaging).
+For the full command lists, see the [CLI guide](https://open-verse.go-live.me/docs/user-guide/cli) and the [Messaging Gateway guide](https://open-verse.go-live.me/docs/user-guide/messaging).
 
 ---
 
 ## Documentation
 
-All documentation lives at **[hermesagent.com/docs](https://hermesagent.com/docs/)**:
+All documentation lives at **[open-verse.go-live.me/docs.html](https://open-verse.go-live.me/docs.html)**:
 
 | Section                                                                                             | What's Covered                                             |
 | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| [Quickstart](https://hermesagent.com/docs/getting-started/quickstart)                 | Install → setup → first conversation in 2 minutes          |
-| [CLI Usage](https://hermesagent.com/docs/user-guide/cli)                              | Commands, keybindings, personalities, sessions             |
-| [Configuration](https://hermesagent.com/docs/user-guide/configuration)                | Config file, providers, models, all options                |
-| [Messaging Gateway](https://hermesagent.com/docs/user-guide/messaging)                | Telegram, Discord, Slack, WhatsApp, Signal, Home Assistant |
-| [Security](https://hermesagent.com/docs/user-guide/security)                          | Command approval, DM pairing, container isolation          |
-| [Tools & Toolsets](https://hermesagent.com/docs/user-guide/features/tools)            | 40+ tools, toolset system, terminal backends               |
-| [Skills System](https://hermesagent.com/docs/user-guide/features/skills)              | Procedural memory, Skills Hub, creating skills             |
-| [Memory](https://hermesagent.com/docs/user-guide/features/memory)                     | Persistent memory, user profiles, best practices           |
-| [MCP Integration](https://hermesagent.com/docs/user-guide/features/mcp)               | Connect any MCP server for extended capabilities           |
-| [Cron Scheduling](https://hermesagent.com/docs/user-guide/features/cron)              | Scheduled tasks with platform delivery                     |
-| [Context Files](https://hermesagent.com/docs/user-guide/features/context-files)       | Project context that shapes every conversation             |
-| [Architecture](https://hermesagent.com/docs/developer-guide/architecture)             | Project structure, agent loop, key classes                 |
-| [Contributing](https://hermesagent.com/docs/developer-guide/contributing)             | Development setup, PR process, code style                  |
-| [CLI Reference](https://hermesagent.com/docs/reference/cli-commands)                  | All commands and flags                                     |
-| [Environment Variables](https://hermesagent.com/docs/reference/environment-variables) | Complete env var reference                                 |
+| [Quickstart](https://open-verse.go-live.me/docs/getting-started/quickstart)                 | Install → setup → first conversation in 2 minutes          |
+| [CLI Usage](https://open-verse.go-live.me/docs/user-guide/cli)                              | Commands, keybindings, personalities, sessions             |
+| [Configuration](https://open-verse.go-live.me/docs/user-guide/configuration)                | Config file, providers, models, all options                |
+| [Messaging Gateway](https://open-verse.go-live.me/docs/user-guide/messaging)                | Telegram, Discord, Slack, WhatsApp, Signal, Home Assistant |
+| [Security](https://open-verse.go-live.me/docs/user-guide/security)                          | Command approval, DM pairing, container isolation          |
+| [Tools & Toolsets](https://open-verse.go-live.me/docs/user-guide/features/tools)            | 40+ tools, toolset system, terminal backends               |
+| [Skills System](https://open-verse.go-live.me/docs/user-guide/features/skills)              | Procedural memory, Skills Hub, creating skills             |
+| [Memory](https://open-verse.go-live.me/docs/user-guide/features/memory)                     | Persistent memory, user profiles, best practices           |
+| [MCP Integration](https://open-verse.go-live.me/docs/user-guide/features/mcp)               | Connect any MCP server for extended capabilities           |
+| [Cron Scheduling](https://open-verse.go-live.me/docs/user-guide/features/cron)              | Scheduled tasks with platform delivery                     |
+| [Context Files](https://open-verse.go-live.me/docs/user-guide/features/context-files)       | Project context that shapes every conversation             |
+| [Architecture](https://open-verse.go-live.me/docs/developer-guide/architecture)             | Project structure, agent loop, key classes                 |
+| [Contributing](https://open-verse.go-live.me/docs/developer-guide/contributing)             | Development setup, PR process, code style                  |
+| [CLI Reference](https://open-verse.go-live.me/docs/reference/cli-commands)                  | All commands and flags                                     |
+| [Environment Variables](https://open-verse.go-live.me/docs/reference/environment-variables) | Complete env var reference                                 |
 
 ---
 
@@ -243,13 +243,13 @@ What gets imported from OpenClaw:
 - **TTS assets** — workspace audio files
 - **Workspace instructions** — AGENTS.md (with `--workspace-target`)
 
-`hermes claw migrate` still works as the older spelling. See the [OpenClaw migration guide](https://hermesagent.com/docs/guides/migrate-from-openclaw) and [Import from Other Agents](https://hermesagent.com/docs/user-guide/import-from-other-agents).
+`hermes claw migrate` still works as the older spelling. See the [OpenClaw migration guide](https://open-verse.go-live.me/docs/guides/migrate-from-openclaw) and [Import from Other Agents](https://open-verse.go-live.me/docs/user-guide/import-from-other-agents).
 
 ---
 
 ## Contributing
 
-We welcome contributions! See the [Contributing Guide](https://hermesagent.com/docs/developer-guide/contributing) for development setup, code style, and PR process.
+We welcome contributions! See the [Contributing Guide](https://open-verse.go-live.me/docs/developer-guide/contributing) for development setup, code style, and PR process.
 
 Start with the [PM developer workflow](apps/docs/content/en/reference/package-management.md#developer-workflow)
 for activation, daily use, dependency changes, and leaving the environment.
