@@ -18,9 +18,14 @@
       "sha256": "089a441475284d88ddec72b1b75d69ca26b0fdb7e26c34dd0b308faf21bf15bd",
       "version": "2.0.8"
     },
+    "android": {
+      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.8/OPEN-VERSE-2.0.8.apk",
+      "sha256": "2b461a88fe76b8247ec76442fdd9392aae304aa7f1df3bc0b615da7a8fc1d9f3",
+      "version": "2.0.8"
+    },
     "ios": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v2.0.8/OPEN-VERSE-2.0.8-ios-unsigned.ipa",
-      "sha256": "f727c64eacb737dd83b8cb653d1bcd17b2f0f5cd90dfceecdde2cd63606f3e9c",
+      "sha256": "caa6c35e3fa8980e2652754646ee3a06b41d9e5951636d8a96fe5c17bfbf6457",
       "version": "2.0.8"
     }
   },
