@@ -46,9 +46,10 @@ DEFAULT_TIERS = frozenset({"official", "verified"})
 # Browse taxonomy for the catalog page / picker. Entries without one land on the Desktop shelf
 # (the common case for community submissions); "general" is for plugins that fit no shelf.
 CATALOG_CATEGORIES = ("desktop", "memory", "platform", "web", "tools", "voice", "automation", "models", "general")
-# Tried in order. deploy-site.yml mirrors the docs feed to hermes-assets after every Pages deploy.
+# Tried in order; both are served from the OPEN-VERSE website.
 LIVE_CATALOG_URLS = (
     "https://open-verse.go-live.me/static/api/plugin-catalog.json",
+    "https://open-verse.go-live.me/docs/api/plugin-catalog.json",
 )
 LIVE_CATALOG_TTL_SECONDS = 6 * 60 * 60
 # Offline pins expire, but cached removals remain a permanent kill list.

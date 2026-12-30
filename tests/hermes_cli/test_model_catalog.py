@@ -251,13 +251,13 @@ class TestFallbackChain:
     when the primary URL fails, so one dead or bot-gated host never freezes the
     user's disk cache and new model releases still reach the picker.
 
-    The primary is the hermes-assets CDN mirror; the docs URL it mirrors comes
+    The primary is the OPEN-VERSE static catalog; the docs URL it mirrors comes
     next, then the raw copy of ``apps/docs/public/api/model-catalog.json``, then
     the legacy ``website/static/api`` raw URL — released clients fetch it, and a
     web redirect cannot repair a GitHub raw path.
     """
 
-    PRIMARY = "https://hermes-assets.nousresearch.com/api/model-catalog.json"
+    PRIMARY = "https://open-verse.go-live.me/static/api/model-catalog.json"
     DOCS = "https://open-verse.go-live.me/docs/api/model-catalog.json"
     NEW_RAW = (
         "https://raw.githubusercontent.com/cn2-dev/OPEN-VERSE"

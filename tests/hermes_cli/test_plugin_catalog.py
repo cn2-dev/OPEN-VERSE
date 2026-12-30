@@ -515,31 +515,32 @@ def test_the_docs_host_redirect_to_github_pages_is_followed(tmp_path, monkeypatc
     assert [e["name"] for e in pc.fetch_live_catalog(force=True)["entries"]] == ["published"]
 
 
-def test_the_cdn_mirror_is_read_first_and_the_docs_url_when_it_is_down(tmp_path, monkeypatch):
-    """Shipped URL order: hermes-assets first; a failing mirror falls back to the docs host's redirect."""
+def test_the_static_catalog_is_read_first_and_the_docs_url_when_it_is_down(tmp_path, monkeypatch):
+    """Shipped URL order: static catalog first; a failure falls back to the docs path."""
     import httpx
     shipped = pc.LIVE_CATALOG_URLS
+    assert shipped[0] == "https://open-verse.go-live.me/static/api/plugin-catalog.json"
     cache = _fresh_cache(tmp_path, monkeypatch, {"entries": [], "removed": []})
     cache.unlink()
     monkeypatch.setattr(pc, "LIVE_CATALOG_URLS", shipped)
-    asked, cdn_up = [], [True]
+    asked, static_up = [], [True]
     pages = "https://open-verse.go-live.me/docs/api/plugin-catalog.json"
     docs = _redirecting_to(pages, {"entries": [_entry("from-docs")], "removed": []})
 
     def handler(request):
-        asked.append(request.url.host)
-        if request.url.host == "hermes-assets.nousresearch.com":
+        asked.append(request.url.path)
+        if request.url.path == "/static/api/plugin-catalog.json":
             return (httpx.Response(200, json={"entries": [_entry("from-cdn")], "removed": []})
-                    if cdn_up[0] else httpx.Response(503))
+                    if static_up[0] else httpx.Response(503))
         return docs(request)
 
     _serve_with(monkeypatch, handler)
     assert [e["name"] for e in pc.fetch_live_catalog(force=True)["entries"]] == ["from-cdn"]
-    assert asked == ["hermes-assets.nousresearch.com"]
+    assert asked == ["/static/api/plugin-catalog.json"]
     asked.clear()
-    cdn_up[0] = False
+    static_up[0] = False
     assert [e["name"] for e in pc.fetch_live_catalog(force=True)["entries"]] == ["from-docs"]
-    assert asked == ["open-verse.go-live.me"]
+    assert asked == ["/static/api/plugin-catalog.json", "/docs/api/plugin-catalog.json"]
 
 
 @pytest.mark.parametrize("mirror_body", [b"{not json", b'{"items": []}'])
@@ -550,13 +551,13 @@ def test_a_mirror_answering_200_with_a_broken_document_falls_back_to_the_docs_ur
     cache = _fresh_cache(tmp_path, monkeypatch, {"entries": [], "removed": []})
     cache.unlink()
     monkeypatch.setattr(pc, "LIVE_CATALOG_URLS", (
-        "https://hermes-assets.nousresearch.com/api/plugin-catalog.json",
+        "https://open-verse.go-live.me/static/api/plugin-catalog.json",
         "https://open-verse.go-live.me/docs/api/plugin-catalog.json"))
     pages = "https://open-verse.go-live.me/docs/api/plugin-catalog.json"
     docs = _redirecting_to(pages, {"entries": [_entry("from-docs")], "removed": []})
 
     def handler(request):
-        if request.url.host == "hermes-assets.nousresearch.com":
+        if request.url.path == "/static/api/plugin-catalog.json":
             return httpx.Response(200, content=mirror_body, headers={"content-type": "application/json"})
         return docs(request)
 

@@ -82,7 +82,7 @@ class TestPackagedChannelRefusalHints:
         assert "Hermes Agent Canary" in message
         assert "hermes-canary" in message
         assert "nightly preview builds" in message
-        assert "https://hermes-assets.nousresearch.com/releases/canary/index.html" in message
+        assert "https://open-verse.go-live.me/releases.html" in message
         assert "open-verse.go-live.me/docs/getting-started/updating#canary-nightly-builds" not in message
         assert cfg.read_bytes() == before
 
@@ -610,7 +610,7 @@ class TestPackagedChannelRefusalCLI:
                     "tag": "v1.0.0",
                 },
                 "canary",
-                "https://hermes-assets.nousresearch.com/releases/canary/index.html",
+                "https://open-verse.go-live.me/releases.html",
                 "open-verse.go-live.me/docs/getting-started/updating#canary-nightly-builds",
             ),
             (

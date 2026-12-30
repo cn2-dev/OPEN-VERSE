@@ -8,7 +8,7 @@ import {
   validateChannelName
 } from './channel-protocol'
 
-export const DEFAULT_CHANNEL_PUBLIC_BASE = 'https://hermes-assets.nousresearch.com'
+export const DEFAULT_CHANNEL_PUBLIC_BASE = 'https://open-verse.go-live.me'
 
 export interface ResolveChannelReleaseTagInput {
   channel: string

@@ -14,7 +14,7 @@ import urllib.request
 from hermes_cli.update_channel import STABLE_TAG_RE, is_canary_tag
 
 logger = logging.getLogger(__name__)
-_PUBLIC_BASE = "https://hermes-assets.nousresearch.com"
+_PUBLIC_BASE = "https://open-verse.go-live.me"
 OFFICIAL_REPOSITORY = "cn2-dev/OPEN-VERSE"
 # An https remote may carry credentials (`https://user:token@github.com/...`). Userinfo may not
 # contain `/`, `?`, `#` or a backslash, so `https://example.com?next=@github.com/...` is not GitHub.

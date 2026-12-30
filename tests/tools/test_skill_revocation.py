@@ -1199,7 +1199,7 @@ def test_a_local_session_answers_a_revoked_command_and_its_alias_with_the_notice
 # ── The download's time limit ────────────────────────────────────────────────
 
 def _response(chunks, redirect=False):
-    request = httpx.Request("GET", "https://hermes-assets.nousresearch.com/api/revoked-skills.json")
+    request = httpx.Request("GET", "https://open-verse.go-live.me/api/revoked-skills.json")
     response = httpx.Response(302 if redirect else 200, request=request,
                               headers={"location": str(request.url)} if redirect else {})
     if redirect:

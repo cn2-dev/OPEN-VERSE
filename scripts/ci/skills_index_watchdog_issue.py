@@ -38,7 +38,7 @@ WATCHDOGS = {
 **Status:** `{status}`
 **Detail:** {detail}
 
-The Hermes Marketplace and the CLI read `hermes-assets.nousresearch.com/api/skills-index.json`
+The Hermes Marketplace and the CLI read `open-verse.go-live.me/static/api/skills-index.json`
 (mirrored from `/docs/api/skills-index.json` by Deploy Site's `publish-catalog-feeds` job).
 The unified index is rebuilt by `.github/workflows/skills-index.yml` (cron 6/18 UTC)
 and redeployed by `.github/workflows/deploy-site.yml` (on every push affecting apps/docs/skills).

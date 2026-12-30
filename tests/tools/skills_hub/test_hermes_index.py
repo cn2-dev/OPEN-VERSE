@@ -88,14 +88,14 @@ class TestLoadHermesIndex:
     def test_the_cdn_mirror_is_read_first_and_the_docs_url_when_it_fails(
         self, monkeypatch, tmp_path, mirror_answer
     ):
-        """hermes-assets serves the index; a mirror outage or a broken mirror copy falls back to docs."""
+        """Our static index is primary; an outage or a broken copy falls back to the docs path."""
         self._isolate_cache(monkeypatch, tmp_path)
         asked = []
 
         def fake_get(url, *args, **kwargs):
-            asked.append(httpx.URL(url).host)
+            asked.append(httpx.URL(url).path)
             resp = MagicMock()
-            if url.startswith("https://hermes-assets.nousresearch.com/"):
+            if httpx.URL(url).path == "/static/api/skills-index.json":
                 resp.status_code = mirror_answer if isinstance(mirror_answer, int) else 200
                 if isinstance(mirror_answer, Exception):
                     resp.json.side_effect = mirror_answer
@@ -109,7 +109,7 @@ class TestLoadHermesIndex:
         monkeypatch.setattr("tools.skills_hub._ssrf_safe_http_get", fake_get)
 
         assert _load_hermes_index() == {"skills": [{"name": "from-docs"}]}
-        assert asked == ["open-verse.go-live.me"]
+        assert asked == ["/static/api/skills-index.json", "/docs/api/skills-index.json"]
 
     def test_stalled_hosts_share_one_fetch_allowance(self, monkeypatch, tmp_path):
         """Both hosts stalling must not outlast the single-URL 15s wait: search runs in a 30s fan-out."""
