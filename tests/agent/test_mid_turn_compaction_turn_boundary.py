@@ -25,6 +25,8 @@ def test_post_tool_compression_reanchors_the_active_user_boundary(monkeypatch):
     agent = SimpleNamespace(
         context_compressor=Compressor(),
         compression_enabled=True,
+        _compression_feasibility_checked=False,
+        _compression_feasibility_route=None,
         _clear_context_overflow_warn=lambda: None,
         _safe_print=lambda *_args: None,
         _compress_context=lambda *_args, **_kwargs: (compressed, "system"),
@@ -32,7 +34,7 @@ def test_post_tool_compression_reanchors_the_active_user_boundary(monkeypatch):
         _current_turn_message_uid=None,
     )
     monkeypatch.setattr(
-        "agent.compaction.conversation_compression.conversation_history_after_compression",
+        "agent.compaction.transcript_anchors.conversation_history_after_compression",
         lambda _agent, _messages, _history: [],
     )
     monkeypatch.setattr(
