@@ -288,7 +288,7 @@ describe('Linux AppImage single-range differential downloads against R2-strict e
   })
 
   it('bakes single-range config into electron-builder linux.publish so default app-update.yml uses single ranges', async () => {
-    const publicBase = 'https://hermes-assets.nousresearch.com'
+    const publicBase = 'https://open-verse.go-live.me'
     vi.stubEnv('CLOUDFLARE_R2_PUBLIC_URL', publicBase)
     vi.stubEnv('HERMES_DESKTOP_CHANNEL', 'canary')
     vi.stubEnv('HERMES_DESKTOP_VARIANT', 'bundled')

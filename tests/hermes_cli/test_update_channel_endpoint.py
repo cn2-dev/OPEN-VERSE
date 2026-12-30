@@ -154,7 +154,7 @@ def checkout_env(tmp_path, monkeypatch):
                 "version": "0.24.0+canary.20261210T022429Z",
                 "identity": {},
                 "bundleEnv": {},
-                "publicBase": "https://hermes-assets.nousresearch.com",
+                "publicBase": "https://open-verse.go-live.me",
             },
             "packages": [],
         },

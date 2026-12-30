@@ -241,7 +241,7 @@ def test_up_to_date_rest_check_exposes_root_track_across_channels_for_named_prof
                 "version": "0.24.0+canary.20261204T000000Z",
                 "identity": {},
                 "bundleEnv": {},
-                "publicBase": "https://hermes-assets.nousresearch.com",
+                "publicBase": "https://open-verse.go-live.me",
             },
             "packages": [],
         },

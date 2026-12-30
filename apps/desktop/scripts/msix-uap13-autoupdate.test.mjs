@@ -71,7 +71,7 @@ function attributes(xml, tag) {
   return Object.fromEntries([...element[0].matchAll(/(\w+)="([^"]*)"/g)].map(([, key, value]) => [key, value]))
 }
 
-const assets = 'https://hermes-assets.nousresearch.com'
+const assets = 'https://open-verse.go-live.me'
 
 // Stable promotion points its feed at the receipt-bound archive copy of the bundle; canary
 // publication keeps its copy beside the feed (scripts/bundles/release_artifacts.py).
@@ -139,7 +139,7 @@ test('Store, commit, dev, stable Light, and channel-request builds strictly excl
   expect(fs.existsSync(staleAi)).toBe(false)
 
   // Eligibility gate rejects every non-sideload-release mode.
-  const base = 'https://hermes-assets.nousresearch.com'
+  const base = 'https://open-verse.go-live.me'
   expect(sideloadAutoUpdateFeed({ tag: 'v0.27.1', store: true, light: false, channelRequest: null, publicUrl: base, variant: 'store' })).toBeNull()
   expect(sideloadAutoUpdateFeed({ tag: 'v0.27.1', store: false, light: true, channelRequest: null, publicUrl: base, variant: 'light' })).toBeNull()
   expect(sideloadAutoUpdateFeed({ tag: 'commit.20260907T001800Z-v0.27.1', store: false, light: false, channelRequest: null, publicUrl: base, variant: 'bundled' })).toBeNull()
@@ -200,7 +200,7 @@ test('electron-builder win.extraResources includes Update.appinstaller only for 
     return req(configPath)
   }
 
-  const base = 'https://hermes-assets.nousresearch.com'
+  const base = 'https://open-verse.go-live.me'
   const hasAi = cfg => cfg.win.extraResources.some(r => r.to === 'Update.appinstaller')
 
   expect(hasAi(loadConfig({ HERMES_DESKTOP_VARIANT: 'bundled', HERMES_PAYLOAD_TAG: 'v0.27.1', CLOUDFLARE_R2_PUBLIC_URL: base }))).toBe(true)

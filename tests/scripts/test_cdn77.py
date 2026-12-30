@@ -7,7 +7,7 @@ import pytest
 
 from scripts.releases import cdn77
 
-BASE = "https://hermes-assets.nousresearch.com"
+BASE = "https://open-verse.go-live.me"
 FEED = "releases/darwin/stable/latest-mac.yml"
 HEAD = "releases/stable/index.html"
 CANARY_DMG = "releases/darwin/canary/HermesBundled-mac-arm64.dmg"
