@@ -1,8 +1,8 @@
 # Catalog entry for the Hermes Agent Plugin Hackathon.
-# At submission time this file is added to the NousResearch/hermes-agent
+# At submission time this file is added to the cn2-dev/OPEN-VERSE
 # repository as `plugin-catalog/calendar-agenda.yaml` via pull request.
-# Schema: plugin-catalog/README.md in NousResearch/hermes-agent
-# (mirrored at https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/catalog-submission)
+# Schema: plugin-catalog/README.md in cn2-dev/OPEN-VERSE
+# (mirrored at https://open-verse.go-live.me/docs/developer-guide/plugins/catalog-submission)
 #
 # Attribution: author/maintainer is the owner himself, GitHub `sanpeita`;
 # the plugin is published as `sanpeita/hermes-calendar-agenda`.

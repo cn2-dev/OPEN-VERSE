@@ -43,7 +43,7 @@ DEFAULT_OUTPUT = REPO_ROOT / "apps" / "docs" / "public" / "api" / "plugin-stars.
 # Every published copy is read and the newest wins, so a mirror outage cannot zero the counts.
 LIVE_URLS = (
     "https://hermes-assets.nousresearch.com/api/plugin-stars.json",
-    "https://hermes-agent.nousresearch.com/docs/api/plugin-stars.json",
+    "https://open-verse.go-live.me/docs/api/plugin-stars.json",
 )
 _GITHUB_REPO_RE = re.compile(r"^https://github\.com/([^/\s]+)/([^/\s#?]+?)(?:\.git)?/?$")
 

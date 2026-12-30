@@ -24,7 +24,7 @@ BACKEND_SCHEMA = "persistence/sqlite/_schema_ddl.py"
 SCHEMA_SOURCES = (*STATE_MODULES, BACKEND_SCHEMA)  # the state-store modules and the SQLite backend's schema
 # What a clone holds of a target: not its commit, the commit but not every schema object, or all of it.
 Presence = Literal["absent", "partial", "complete"]
-ROLLBACK_DOCS_URL = "https://hermes-agent.nousresearch.com/docs/getting-started/updating#rolling-back-to-an-older-release"
+ROLLBACK_DOCS_URL = "https://open-verse.go-live.me/docs/getting-started/updating#rolling-back-to-an-older-release"
 
 
 def saved_state_way_back(blocking_features: tuple[str, ...]) -> str:

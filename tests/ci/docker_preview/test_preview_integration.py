@@ -32,7 +32,7 @@ BASE = "0.23.3"
 RUN_ID = 4242
 ACTIVE_RUN_ID = 77
 COMMENT_ID = 987
-REPO_API = "/repos/NousResearch/hermes-agent"
+REPO_API = "/repos/cn2-dev/OPEN-VERSE"
 COMMAND = re.compile(r"python3 -m scripts\.ci\.docker_preview (\S+)")
 STEP_OUTPUT = re.compile(r"\$\{\{ steps\.([A-Za-z0-9_-]+)\.outputs\.([A-Za-z0-9_-]+) \}\}")
 

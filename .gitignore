@@ -166,6 +166,10 @@ result
 /website/static/llms*.txt
 /website/static/api/*
 !/website/static/api/model-catalog.json
+!/website/static/api/plugin-catalog.json
+!/website/static/api/plugins.json
+!/website/static/api/skills-index.json
+!/website/static/api/revoked-skills.json
 
 apps/docs/public/api/skills-index.json
 # skills.json + skills-meta.json are build artifacts emitted by

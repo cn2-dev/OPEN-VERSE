@@ -56,10 +56,10 @@ def releases(tmp_path, monkeypatch):
     responses = {}
     requests = []
     for channel, tag in tags.items():
-        responses[f"/repos/NousResearch/hermes-agent/commits/{tag}"] = {
+        responses[f"/repos/cn2-dev/OPEN-VERSE/commits/{tag}"] = {
             "sha": commits[1 if channel == "stable" else 2],
         }
-    responses["/repos/NousResearch/hermes-agent/releases/latest"] = {
+    responses["/repos/cn2-dev/OPEN-VERSE/releases/latest"] = {
         "tag_name": tags["stable"], "draft": False, "prerelease": False,
     }
 
@@ -181,9 +181,9 @@ def test_fork_origin_uses_its_own_published_release_not_the_official_pointer(rel
 
 
 @pytest.mark.parametrize("url, fork", [
-    ("https://x-access-token:abc@github.com/NousResearch/hermes-agent.git", False),
+    ("https://x-access-token:abc@github.com/cn2-dev/OPEN-VERSE.git", False),
     ("https://me:ghp_token@github.com/Fixture/hermes-agent", True),
-    ("https://example.com?next=@github.com/NousResearch/hermes-agent", True),
+    ("https://example.com?next=@github.com/cn2-dev/OPEN-VERSE", True),
 ])
 def test_token_in_origin_url_does_not_change_fork_detection(url, fork):
     from hermes_cli.update_cmd_git import _is_fork
@@ -226,7 +226,7 @@ def test_origin_tag_cannot_substitute_a_fork_commit(releases):
 
 
 def _track_official_origin(releases):
-    official = "https://github.com/NousResearch/hermes-agent.git"
+    official = "https://github.com/cn2-dev/OPEN-VERSE.git"
     git(releases.root, "remote", "set-url", "origin", official)
     git(releases.root, "config", f"url.{releases.origin.as_uri()}.insteadOf", official)
 

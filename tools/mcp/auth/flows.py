@@ -565,7 +565,7 @@ _SSH_HINT_LOOPBACK = (
     "         ssh -N -L {port}:127.0.0.1:{port} <user>@<this-host>\n"
     "       then open the URL above and let it redirect normally.\n"
     "\n"
-    "  See: https://hermes-agent.nousresearch.com/docs/guides/oauth-over-ssh\n")
+    "  See: https://open-verse.go-live.me/docs/guides/oauth-over-ssh\n")
 
 
 def _announce_authorization_url(
@@ -743,7 +743,7 @@ def _make_callback_waiter(port: int, cimd_url: str | None = None, timeout: float
 
     return _wait
 
-_CIMD_CLIENT_METADATA_URL = "https://hermesagent.com/oauth/client-metadata.json"
+_CIMD_CLIENT_METADATA_URL = "https://open-verse.go-live.me/oauth/client-metadata.json"
 # Loopback ports/hosts declared in that document (hermes-portal apps/marketing/public/oauth/client-metadata.json;
 # exact match, so no ephemeral port under CIMD); below Linux's 32768 ephemeral floor.
 _CIMD_PORTS = (27890, 27891, 27892, 27893, 27894)

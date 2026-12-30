@@ -416,7 +416,7 @@ def _beta_header(betas: list) -> dict[str, str]:
 def _attribution_headers() -> dict[str, str]:
     """Same client-attribution set sent to OpenRouter / Vercel AI Gateway / Fireworks."""
     return {
-        "HTTP-Referer": "https://hermes-agent.nousresearch.com", "X-Title": "Hermes Agent",
+        "HTTP-Referer": "https://open-verse.go-live.me", "X-Title": "Hermes Agent",
         "User-Agent": f"HermesAgent/{get_version_info().base_version}",
     }
 
@@ -730,8 +730,8 @@ _OAUTH_PROTECTED_PATH_PATTERN = re.compile(
     rf"|(?:~|[A-Za-z]:)?[\\/](?:{_OAUTH_PATH_COMPONENT})(?:[\\/](?:{_OAUTH_PATH_COMPONENT}))*"
 )
 # The slug is rewritten only as a standalone prose word. Joined to a host, path, repo, mailbox,
-# quoted as an identifier, or naming an index row (``hermes-agent.nousresearch.com``,
-# ``~/.hermes/hermes-agent/venv``, ``NousResearch/hermes-agent``, ``skill_view(name='hermes-agent')``,
+# quoted as an identifier, or naming an index row (``open-verse.go-live.me``,
+# ``~/.hermes/hermes-agent/venv``, ``cn2-dev/OPEN-VERSE``, ``skill_view(name='hermes-agent')``,
 # the skills-index line ``- hermes-agent: ...``) it is an address or key the model dereferences,
 # and the rewritten form does not exist or collides with another skill (#48860, #134744). The
 # OPENING quote and a TRAILING colon mark identifiers; a sentence-final ``.`` or a possessive

@@ -154,7 +154,7 @@ builds, headless CLI machines), see
 Wondering whether another server (an MLX server on a Mac, say) beats the
 managed llama-server on your machine? The repository ships an opt-in
 comparison harness in
-[`evals/local_inference_compare`](https://github.com/NousResearch/hermes-agent/tree/main/evals/local_inference_compare).
+[`evals/local_inference_compare`](https://github.com/cn2-dev/OPEN-VERSE/tree/main/evals/local_inference_compare).
 It sends the same vision, tool-call and text cases to each local server with
 matched model, quantization and sampling settings, and records first-token
 time for cold and warm runs, the server's peak memory, and every failed case.

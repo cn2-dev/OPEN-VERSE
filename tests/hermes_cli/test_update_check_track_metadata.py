@@ -17,7 +17,7 @@ import pytest
 
 pytestmark = pytest.mark.real_release_channels
 
-_OFFICIAL_URL = "https://github.com/NousResearch/hermes-agent.git"
+_OFFICIAL_URL = "https://github.com/cn2-dev/OPEN-VERSE.git"
 
 
 def _write_yaml(path: Path, data: dict) -> None:
@@ -108,12 +108,12 @@ def checkout_env(tmp_path, monkeypatch):
     monkeypatch.setattr(source_check, "remote_git_run", local_remote_git_run)
 
     responses = {
-        "/repos/NousResearch/hermes-agent/releases/latest": (
+        "/repos/cn2-dev/OPEN-VERSE/releases/latest": (
             200, {"tag_name": "v0.23.6", "draft": False, "prerelease": False},
         ),
-        "/repos/NousResearch/hermes-agent/commits/v0.23.6": (200, {"sha": release_sha}),
-        "/repos/NousResearch/hermes-agent/commits/main": (200, main_tip),
-        "/repos/NousResearch/hermes-agent/commits/feat%2Fcustom": (200, custom_tip),
+        "/repos/cn2-dev/OPEN-VERSE/commits/v0.23.6": (200, {"sha": release_sha}),
+        "/repos/cn2-dev/OPEN-VERSE/commits/main": (200, main_tip),
+        "/repos/cn2-dev/OPEN-VERSE/commits/feat%2Fcustom": (200, custom_tip),
     }
 
     class Handler(BaseHTTPRequestHandler):
@@ -222,7 +222,7 @@ def test_up_to_date_rest_check_exposes_root_track_across_channels_for_named_prof
     env.git("checkout", "--detach", env.main_tip)
     _write_yaml(env.root / "config.yaml", _install_config(env.repo, "canary"))
     canary_record = {
-        "schema": 1, "name": "canary", "repository": "NousResearch/hermes-agent",
+        "schema": 1, "name": "canary", "repository": "cn2-dev/OPEN-VERSE",
         "policy": "preview", "state": "active", "identity": {}, "nextSequence": 2,
         "head": {"buildId": "canary-build", "sequence": 1},
     }
@@ -235,7 +235,7 @@ def test_up_to_date_rest_check_exposes_root_track_across_channels_for_named_prof
                 "buildId": "canary-build",
                 "channel": "canary",
                 "sequence": 1,
-                "repository": "NousResearch/hermes-agent",
+                "repository": "cn2-dev/OPEN-VERSE",
                 "commit": env.main_tip,
                 "sourceVersion": "0.24.0",
                 "version": "0.24.0+canary.20261204T000000Z",

@@ -356,9 +356,9 @@ def render(state: PageState) -> str:
         other_name, body = "Canary (nightly)", _stable_body(state, repo_url, changes)
     links = "".join(_link(url, text, ' class="sub"') for url, text in (
         (r2.public_url_for(state.base_url, r2.channel_page_key_for(other)), other_name),
-        ("https://hermesagent.com/docs", "Docs"),
+        ("https://open-verse.go-live.me/docs", "Docs"),
         (repo_url, "GitHub"),
-        ("https://discord.gg/NousResearch", "Discord"),
+        ("https://discord.gg/geYcQVxCp", "Discord"),
     ))
     return (
         '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
@@ -367,7 +367,7 @@ def render(state: PageState) -> str:
         f"<title>{title}</title>\n<style>{_style()}</style>\n"
         f'<script type="application/json" id="hermes-page">{_dump(state)}</script>\n</head>\n<body>\n'
         '<div class="shell"><aside><div class="stick">\n'
-        f'<a class="brand" href="https://hermesagent.com/">{_logos()}Hermes Agent{badge}</a>\n'
+        f'<a class="brand" href="https://open-verse.go-live.me/">{_logos()}Hermes Agent{badge}</a>\n'
         '<nav aria-label="Page"><h2>This page</h2><a class="sub" href="#downloads">Downloads</a>'
         f'<a class="sub" href="#past">{past}</a><h2>More</h2>{links}</nav>\n'
         f"</div></aside>\n<main>\n{body}\n</main></div>\n</body>\n</html>\n"

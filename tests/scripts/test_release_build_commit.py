@@ -138,14 +138,14 @@ def test_commit_build_dispatch_is_repository_independent(fixture_repo):
     repo, upstream, invoke = fixture_repo
     tip = git(repo, 'rev-parse', 'HEAD')
     # The upstream URL selects only the repository the claim and dispatch go to.
-    git(repo, 'remote', 'set-url', 'origin', 'https://github.com/NousResearch/hermes-agent.git')
+    git(repo, 'remote', 'set-url', 'origin', 'https://github.com/cn2-dev/OPEN-VERSE.git')
     result, calls = invoke('--build-commit', tip, '--publish',
-                           extra={'PROBE_UPSTREAM_URL': 'https://github.com/NousResearch/hermes-agent.git'})
+                           extra={'PROBE_UPSTREAM_URL': 'https://github.com/cn2-dev/OPEN-VERSE.git'})
     assert result.returncode == 0, result.stderr
     tag = claims(upstream)[-1]
     dispatches = [call for call in calls if call[1:3] == ['workflow', 'run']]
     assert dispatches == [['gh', 'workflow', 'run', 'stable-release.yml', '--ref', 'main',
-                           '--repo', 'NousResearch/hermes-agent', '-f', f'tag={tag}']]
+                           '--repo', 'cn2-dev/OPEN-VERSE', '-f', f'tag={tag}']]
 
 
 def test_commit_build_on_another_default_branch_builds_tagless_without_a_claim(fixture_repo):

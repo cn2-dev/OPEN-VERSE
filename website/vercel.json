@@ -6,6 +6,76 @@
   "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/install.sh",
+      "destination": "https://raw.githubusercontent.com/cn2-dev/OPEN-VERSE/main/scripts/install.sh"
+    },
+    {
+      "source": "/install.ps1",
+      "destination": "https://raw.githubusercontent.com/cn2-dev/OPEN-VERSE/main/scripts/install.ps1"
+    },
+    {
+      "source": "/install.cmd",
+      "destination": "https://raw.githubusercontent.com/cn2-dev/OPEN-VERSE/main/scripts/install.cmd"
+    },
+    {
+      "source": "/api/model-catalog.json",
+      "destination": "/static/api/model-catalog.json"
+    },
+    {
+      "source": "/api/plugin-catalog.json",
+      "destination": "/static/api/plugin-catalog.json"
+    },
+    {
+      "source": "/api/plugins.json",
+      "destination": "/static/api/plugins.json"
+    },
+    {
+      "source": "/api/skills-index.json",
+      "destination": "/static/api/skills-index.json"
+    },
+    {
+      "source": "/api/revoked-skills.json",
+      "destination": "/static/api/revoked-skills.json"
+    },
+    {
+      "source": "/docs/api/model-catalog.json",
+      "destination": "/static/api/model-catalog.json"
+    },
+    {
+      "source": "/docs/api/plugin-catalog.json",
+      "destination": "/static/api/plugin-catalog.json"
+    },
+    {
+      "source": "/docs/api/plugins.json",
+      "destination": "/static/api/plugins.json"
+    },
+    {
+      "source": "/docs/api/skills-index.json",
+      "destination": "/static/api/skills-index.json"
+    },
+    {
+      "source": "/docs/api/revoked-skills.json",
+      "destination": "/static/api/revoked-skills.json"
+    },
+    {
+      "source": "/docs/:path*",
+      "destination": "/docs.html"
+    },
+    {
+      "source": "/desktop",
+      "destination": "/download.html"
+    },
+    {
+      "source": "/mobile",
+      "destination": "/download.html"
+    },
+    {
+      "source": "/marketplace",
+      "destination": "/features.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

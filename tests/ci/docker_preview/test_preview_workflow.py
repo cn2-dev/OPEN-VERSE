@@ -27,7 +27,7 @@ from tests.ci import _gha_expr as gha
 
 ROOT = Path(__file__).resolve().parents[3]
 WORKFLOW_PATH = ROOT / ".github/workflows/docker-preview.yml"
-REPOSITORY = "NousResearch/hermes-agent"
+REPOSITORY = "cn2-dev/OPEN-VERSE"
 PR = 1234
 HEAD_SHA = "1a2b3c4" + "deadbeef" * 4 + "d"
 WORKFLOW_SHA = "f" * 40
@@ -536,7 +536,7 @@ PREFILTER_AND_GATE = {
     "/Preview": (True, "ignored"),
     "/PREVIEW": (True, "ignored"),
     "https://example.com/preview/x": (False, "ignored"),
-    "see https://github.com/NousResearch/hermes-agent/pull/1/preview": (False, "ignored"),
+    "see https://github.com/cn2-dev/OPEN-VERSE/pull/1/preview": (False, "ignored"),
     f"see /preview {HEAD_SHA}": (False, "ignored"),
     "please /preview": (False, "ignored"),
     "/preview\n": (False, "ignored"),

@@ -485,20 +485,20 @@ def _redirecting_to(target: str, doc: dict):
     import httpx
 
     def handler(request):
-        if request.url.host == "hermes-agent.nousresearch.com":
+        if request.url.host == "open-verse.go-live.me":
             return httpx.Response(301, headers={"location": target})
         return httpx.Response(200, json=doc)
     return handler
 
 
 @pytest.mark.parametrize("target", ["https://evil.example/plugin-catalog.json",
-                                    "http://nousresearch.github.io/hermes-agent/docs/api/plugin-catalog.json"])
+                                    "http://open-verse.go-live.me/docs/api/plugin-catalog.json"])
 def test_a_redirect_off_the_catalog_hosts_is_a_failed_fetch(tmp_path, monkeypatch, target):
     """The doc names the repo + sha every catalog install clones: a redirect onto another host (or a
     downgrade to http) must not let whoever answers there pick them (#127900)."""
     cache = _fresh_cache(tmp_path, monkeypatch, {"entries": [], "removed": []})
     cache.unlink()
-    monkeypatch.setattr(pc, "LIVE_CATALOG_URLS", ("https://hermes-agent.nousresearch.com/docs/api/plugin-catalog.json",))
+    monkeypatch.setattr(pc, "LIVE_CATALOG_URLS", ("https://open-verse.go-live.me/docs/api/plugin-catalog.json",))
     _serve_with(monkeypatch, _redirecting_to(target, {"entries": [_entry("hijacked")], "removed": []}))
     assert pc.fetch_live_catalog(force=True) is None
     assert not cache.exists()
@@ -509,8 +509,8 @@ def test_the_docs_host_redirect_to_github_pages_is_followed(tmp_path, monkeypatc
     """The published doc really lives behind a 301 to GitHub Pages; that hop must keep working."""
     cache = _fresh_cache(tmp_path, monkeypatch, {"entries": [], "removed": []})
     cache.unlink()
-    monkeypatch.setattr(pc, "LIVE_CATALOG_URLS", ("https://hermes-agent.nousresearch.com/docs/api/plugin-catalog.json",))
-    pages = "https://nousresearch.github.io/hermes-agent/docs/api/plugin-catalog.json"
+    monkeypatch.setattr(pc, "LIVE_CATALOG_URLS", ("https://open-verse.go-live.me/docs/api/plugin-catalog.json",))
+    pages = "https://open-verse.go-live.me/docs/api/plugin-catalog.json"
     _serve_with(monkeypatch, _redirecting_to(pages, {"entries": [_entry("published")], "removed": []}))
     assert [e["name"] for e in pc.fetch_live_catalog(force=True)["entries"]] == ["published"]
 
@@ -523,7 +523,7 @@ def test_the_cdn_mirror_is_read_first_and_the_docs_url_when_it_is_down(tmp_path,
     cache.unlink()
     monkeypatch.setattr(pc, "LIVE_CATALOG_URLS", shipped)
     asked, cdn_up = [], [True]
-    pages = "https://nousresearch.github.io/hermes-agent/docs/api/plugin-catalog.json"
+    pages = "https://open-verse.go-live.me/docs/api/plugin-catalog.json"
     docs = _redirecting_to(pages, {"entries": [_entry("from-docs")], "removed": []})
 
     def handler(request):
@@ -539,7 +539,7 @@ def test_the_cdn_mirror_is_read_first_and_the_docs_url_when_it_is_down(tmp_path,
     asked.clear()
     cdn_up[0] = False
     assert [e["name"] for e in pc.fetch_live_catalog(force=True)["entries"]] == ["from-docs"]
-    assert asked == ["hermes-assets.nousresearch.com", "hermes-agent.nousresearch.com", "nousresearch.github.io"]
+    assert asked == ["open-verse.go-live.me"]
 
 
 @pytest.mark.parametrize("mirror_body", [b"{not json", b'{"items": []}'])
@@ -551,8 +551,8 @@ def test_a_mirror_answering_200_with_a_broken_document_falls_back_to_the_docs_ur
     cache.unlink()
     monkeypatch.setattr(pc, "LIVE_CATALOG_URLS", (
         "https://hermes-assets.nousresearch.com/api/plugin-catalog.json",
-        "https://hermes-agent.nousresearch.com/docs/api/plugin-catalog.json"))
-    pages = "https://nousresearch.github.io/hermes-agent/docs/api/plugin-catalog.json"
+        "https://open-verse.go-live.me/docs/api/plugin-catalog.json"))
+    pages = "https://open-verse.go-live.me/docs/api/plugin-catalog.json"
     docs = _redirecting_to(pages, {"entries": [_entry("from-docs")], "removed": []})
 
     def handler(request):

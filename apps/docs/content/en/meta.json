@@ -2,7 +2,7 @@
   "title": "Hermes Agent",
   "pages": [
     "user-stories",
-    "external:[Browse the Marketplace](https://hermesagent.com/marketplace)",
+    "external:[Browse the Marketplace](https://open-verse.go-live.me/marketplace)",
     "getting-started",
     "user-guide",
     "user-guide/features",
@@ -11,6 +11,6 @@
     "guides",
     "developer-guide",
     "reference",
-    "external:[Compare Hermes Agent](https://hermesagent.com/compare)"
+    "external:[Compare Hermes Agent](https://open-verse.go-live.me/compare)"
   ]
 }

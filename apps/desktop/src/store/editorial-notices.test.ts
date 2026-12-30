@@ -36,8 +36,8 @@ describe('editorial links', () => {
   it.each([
     'https://nousresearch.com/blog',
     'https://www.nousresearch.com/blog',
-    'https://hermesagent.com/blog/guide',
-    'https://docs.hermesagent.com/guide',
+    'https://open-verse.go-live.me/blog/guide',
+    'https://docs.open-verse.go-live.me/guide',
     'https://x.com/nousresearch',
     'https://twitter.com/nousresearch',
     'https://github.com/NousResearch',
@@ -51,21 +51,21 @@ describe('editorial links', () => {
     'javascript:alert(1)',
     'data:text/html,<script>alert(1)</script>',
     'http://nousresearch.com/blog',
-    'https://user:pass@hermesagent.com/blog',
+    'https://user:pass@open-verse.go-live.me/blog',
     'https://nousresearch.com.evil.example/blog',
     'https://github.com.evil.example/NousResearch',
     'https://evil.example/hermes',
     'https://constructor/x',
     'https://__proto__/x',
     'https://nousresearch.com:8443/',
-    '//hermesagent.com/blog',
+    '//open-verse.go-live.me/blog',
     'not a url'
   ])('refuses %s', url => {
     expect(sanitizeEditorialNoticeUrl(url)).toBeNull()
   })
 
   it('keeps sanitizePortalNoticeUrl strictly Portal-only for the #167739 notices', () => {
-    expect(sanitizePortalNoticeUrl('https://hermesagent.com/blog/guide')).toBeNull()
+    expect(sanitizePortalNoticeUrl('https://open-verse.go-live.me/blog/guide')).toBeNull()
   })
 })
 
@@ -113,7 +113,7 @@ describe('sanitizing a delivery', () => {
     })
     expect(
       sanitizeEditorialNotice(
-        notice({ cta: { destination: 'https://hermesagent.com/blog/guide', external: true, label: 'Read' } })
+        notice({ cta: { destination: 'https://open-verse.go-live.me/blog/guide', external: true, label: 'Read' } })
       )?.cta
     ).toMatchObject({ external: true })
   })

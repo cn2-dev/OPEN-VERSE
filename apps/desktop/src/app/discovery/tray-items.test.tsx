@@ -261,7 +261,7 @@ describe('the Hermes Mobile item in the notifications tray', () => {
     expect(await within(row()).findByRole('button', { name: copy.mobileApp.cloudAction })).toBeTruthy()
     expect(within(row()).getByText(copy.mobileApp.cloudDescription)).toBeTruthy()
     fireEvent.click(within(row()).getByRole('button', { name: new RegExp(copy.mobileApp.action) }))
-    expect(openExternal).toHaveBeenCalledWith('https://hermesagent.com/mobile')
+    expect(openExternal).toHaveBeenCalledWith('https://open-verse.go-live.me/mobile')
 
     fireEvent.click(bell())
     fireEvent.click(within(row()).getByRole('button', { name: copy.mobileApp.cloudAction }))

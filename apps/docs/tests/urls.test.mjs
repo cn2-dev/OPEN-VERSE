@@ -13,12 +13,12 @@ test('public files and canonical URLs carry exactly one docs mount', () => {
   assert.equal(publicHref('/api/model-catalog.json'), '/docs/api/model-catalog.json');
   assert.equal(publicHref('/docs/api/model-catalog.json'), '/docs/api/model-catalog.json');
   assert.equal(publicHref('/'), '/docs/');
-  assert.equal(canonicalUrl('/zh-Hans/user-guide/cli'), 'https://hermesagent.com/docs/zh-Hans/user-guide/cli');
-  assert.equal(canonicalUrl('/docs/zh-Hans/user-guide/cli/'), 'https://hermesagent.com/docs/zh-Hans/user-guide/cli');
+  assert.equal(canonicalUrl('/zh-Hans/user-guide/cli'), 'https://open-verse.go-live.me/docs/zh-Hans/user-guide/cli');
+  assert.equal(canonicalUrl('/docs/zh-Hans/user-guide/cli/'), 'https://open-verse.go-live.me/docs/zh-Hans/user-guide/cli');
   // Production serves the slashless form; /x/ answers 308 -> /x at the edge.
-  assert.equal(canonicalUrl('/'), 'https://hermesagent.com/docs');
-  assert.equal(canonicalUrl('/zh-Hans'), 'https://hermesagent.com/docs/zh-Hans');
-  assert.equal(canonicalUrl('/plugins?view=all#install'), 'https://hermesagent.com/docs/plugins?view=all#install');
+  assert.equal(canonicalUrl('/'), 'https://open-verse.go-live.me/docs');
+  assert.equal(canonicalUrl('/zh-Hans'), 'https://open-verse.go-live.me/docs/zh-Hans');
+  assert.equal(canonicalUrl('/plugins?view=all#install'), 'https://open-verse.go-live.me/docs/plugins?view=all#install');
 });
 
 test('outside URLs and document-local fragments are not localized', () => {

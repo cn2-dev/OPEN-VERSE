@@ -24,7 +24,7 @@ DESTINATION = "docker://docker.io/nousresearch/hermes-agent"
 SLIM = "v0.23.3-pr1234-1a2b3c4"
 TAGS = {"slim": SLIM, "desktop": f"{SLIM}-desktop"}
 PASSWORD = "dockerhub-secret-token"
-PULL = "/repos/NousResearch/hermes-agent/pulls/1234"
+PULL = "/repos/cn2-dev/OPEN-VERSE/pulls/1234"
 OCI_MANIFEST = "application/vnd.oci.image.manifest.v1+json"
 
 
@@ -38,7 +38,7 @@ LOCAL = {variant: sha(f"local manifest {variant}".encode()) for variant in TAGS}
 def remote_image(which, **changes):
     """Manifest bytes, config bytes of an image already in the registry under ``which``'s tag."""
     labels = {"org.opencontainers.image.revision": HEAD,
-              "org.opencontainers.image.source": "https://github.com/NousResearch/hermes-agent",
+              "org.opencontainers.image.source": "https://github.com/cn2-dev/OPEN-VERSE",
               "org.opencontainers.image.version": "0.23.3+12.g1a2b3c4",
               "com.nousresearch.hermes-agent.preview.pr": "1234",
               "com.nousresearch.hermes-agent.preview.variant": which,
@@ -183,7 +183,7 @@ def world(tmp_path):
     (temp / "validated.json").write_text(json.dumps(validated))
     env = {"DOCKERHUB_USERNAME": "dockerhub-user", "DOCKERHUB_TOKEN": PASSWORD, "GH_TOKEN": "gh-token", "PR": "1234",
            "HEAD_SHA": HEAD, "BASE": "0.23.3", "VERSION": "0.23.3+12.g1a2b3c4", "VARIANTS": '["slim","desktop"]',
-           "RUNNER_TEMP": str(temp), "GITHUB_RUN_ATTEMPT": "1", "GITHUB_REPOSITORY": "NousResearch/hermes-agent",
+           "RUNNER_TEMP": str(temp), "GITHUB_RUN_ATTEMPT": "1", "GITHUB_REPOSITORY": "cn2-dev/OPEN-VERSE",
            "GITHUB_OUTPUT": str(tmp_path / "out"), "PATH": "/usr/bin:/bin"}
     events: list = []
     state = {"temp": temp, "env": env, "registry": Registry(events), "pulls": Pulls(pull()), "free": 10 * 1024**3,

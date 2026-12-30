@@ -40,7 +40,7 @@ def _valid_entry(**overrides) -> dict:
     base = {
         "suite": "python",
         "test_id": "tests/sample/test_demo.py::test_flaky",
-        "issue": "https://github.com/NousResearch/hermes-agent/issues/4242",
+        "issue": "https://github.com/cn2-dev/OPEN-VERSE/issues/4242",
         "owner": "@alice",
         "reason": "Intermittent port bind race on shared runner",
         "quarantined_at": "2026-12-01",

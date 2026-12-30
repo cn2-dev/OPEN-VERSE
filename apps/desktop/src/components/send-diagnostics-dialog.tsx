@@ -31,9 +31,9 @@ import {
 } from '@/store/send-diagnostics'
 
 const SUPPORT_LINKS = [
-  { key: 'github', url: 'https://github.com/NousResearch/hermes-agent/issues' },
+  { key: 'github', url: 'https://github.com/cn2-dev/OPEN-VERSE/issues' },
   { key: 'portal', url: 'https://portal.nousresearch.com/help' },
-  { key: 'discord', url: 'https://discord.gg/NousResearch' }
+  { key: 'discord', url: 'https://discord.gg/geYcQVxCp' }
 ] as const
 
 export function SendDiagnosticsHost() {

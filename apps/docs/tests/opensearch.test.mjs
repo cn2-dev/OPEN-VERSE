@@ -10,27 +10,27 @@ test('the English descriptor points at the English search page and itself', () =
   assert.ok(xml.includes('<ShortName>Hermes Agent</ShortName>'));
   assert.ok(xml.includes('<InputEncoding>UTF-8</InputEncoding>'));
   assert.ok(xml.includes(
-    '<Url type="text/html" method="get" template="https://hermesagent.com/docs/search?q={searchTerms}"/>',
+    '<Url type="text/html" method="get" template="https://open-verse.go-live.me/docs/search?q={searchTerms}"/>',
   ));
   assert.ok(xml.includes(
-    '<Url type="application/opensearchdescription+xml" rel="self" template="https://hermesagent.com/docs/opensearch.xml" />',
+    '<Url type="application/opensearchdescription+xml" rel="self" template="https://open-verse.go-live.me/docs/opensearch.xml" />',
   ));
   assert.ok(xml.includes(
-    '<Image width="16" height="16" type="image/x-icon">https://hermesagent.com/docs/img/favicon.ico</Image>',
+    '<Image width="16" height="16" type="image/x-icon">https://open-verse.go-live.me/docs/img/favicon.ico</Image>',
   ));
-  assert.ok(xml.includes('<moz:SearchForm>https://hermesagent.com/docs</moz:SearchForm>'));
+  assert.ok(xml.includes('<moz:SearchForm>https://open-verse.go-live.me/docs</moz:SearchForm>'));
 });
 
 test('the Chinese descriptor localizes search while sharing the canonical icon', () => {
   const xml = openSearchXml('zh-Hans');
   assert.ok(xml.includes(
-    '<Url type="text/html" method="get" template="https://hermesagent.com/docs/zh-Hans/search?q={searchTerms}"/>',
+    '<Url type="text/html" method="get" template="https://open-verse.go-live.me/docs/zh-Hans/search?q={searchTerms}"/>',
   ));
   assert.ok(xml.includes(
-    '<Url type="application/opensearchdescription+xml" rel="self" template="https://hermesagent.com/docs/zh-Hans/opensearch.xml" />',
+    '<Url type="application/opensearchdescription+xml" rel="self" template="https://open-verse.go-live.me/docs/zh-Hans/opensearch.xml" />',
   ));
   assert.ok(xml.includes(
-    '<Image width="16" height="16" type="image/x-icon">https://hermesagent.com/docs/img/favicon.ico</Image>',
+    '<Image width="16" height="16" type="image/x-icon">https://open-verse.go-live.me/docs/img/favicon.ico</Image>',
   ));
-  assert.ok(xml.includes('<moz:SearchForm>https://hermesagent.com/docs/zh-Hans</moz:SearchForm>'));
+  assert.ok(xml.includes('<moz:SearchForm>https://open-verse.go-live.me/docs/zh-Hans</moz:SearchForm>'));
 });

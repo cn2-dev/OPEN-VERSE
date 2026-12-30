@@ -12,7 +12,7 @@ version: "1.0.0"
 title: "Plan Usage"
 platforms: []
 known_issues:
-  - "Hermes core reports a Claude window at exactly 1% used as 100% until it reaches 2% (it reads Anthropic's utilization as a 0-1 fraction; upstream NousResearch/hermes-agent#145660, fix PRs #139916 and #145663 open). Plan Usage counts a Claude 100% only after a reading of 50%+ in the same window; otherwise the chip shows 1%? and no warning or alert is sent. Right after a desktop reload, an account truly at 100% shows 1%? until the window resets (push alerts use the saved ledger)."
+  - "Hermes core reports a Claude window at exactly 1% used as 100% until it reaches 2% (it reads Anthropic's utilization as a 0-1 fraction; upstream cn2-dev/OPEN-VERSE#145660, fix PRs #139916 and #145663 open). Plan Usage counts a Claude 100% only after a reading of 50%+ in the same window; otherwise the chip shows 1%? and no warning or alert is sent. Right after a desktop reload, an account truly at 100% shows 1%? until the window resets (push alerts use the saved ledger)."
   - "Usage rows are matched to pool accounts by label in pool order; give each account its own --label so two accounts are never confused."
   - "Hermes core reports its own credential cooldown and a used-up quota the same way. Plan Usage says Limit reached only when an account-wide window is at 100%; otherwise it says Paused by Hermes (quota limit not confirmed), even if the provider did report a limit but no usage figures are loaded."
   - "Hermes tells plugins which provider a chat uses, not which pool account. The open-chat layout names the first usable account under the default fill_first strategy, and only the provider and account count under any other strategy."

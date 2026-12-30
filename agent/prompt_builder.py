@@ -237,14 +237,14 @@ HERMES_AGENT_HELP_GUIDANCE = (
     "time zone, helper or time limits), or asks about Hermes Agent itself (settings, setup, use, problems), "
     "first load skill_view(name='hermes-agent'), even when you could just agree: a promise or memory note "
     "changes no setting. Their name, language, style or facts are not settings. It has "
-    "the commands, so don't guess. Latest docs: https://hermes-agent.nousresearch.com/docs."
+    "the commands, so don't guess. Latest docs: https://open-verse.go-live.me/docs."
 )
 
 # Variant for sessions without the skills toolset (e.g. Blank Slate): naming skill_view() there would dangle.
 HERMES_AGENT_HELP_GUIDANCE_NO_SKILLS = (
     "For help with Hermes Agent itself — configuring, setting up, using, extending, or troubleshooting it — "
     "or to understand your own features, tools, or capabilities, the documentation at "
-    "https://hermes-agent.nousresearch.com/docs is the "
+    "https://open-verse.go-live.me/docs is the "
     "authoritative reference and always holds the latest, most up-to-date information. Point the user there "
     "(or read it yourself if you have a way to fetch web content)."
 )

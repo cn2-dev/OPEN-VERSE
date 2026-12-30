@@ -20,7 +20,7 @@ import tempfile
 from pathlib import Path
 from typing import Any, Callable
 
-REPO = "NousResearch/hermes-agent"
+REPO = "cn2-dev/OPEN-VERSE"
 PACKS = "NousResearch/hermes-language-packs"
 ENTRY = "plugin-catalog/hermes-language-packs.yaml"
 BRANCH = "i18n/pin-language-packs"

@@ -24,16 +24,16 @@ Nemotron 3 Ultra was free on [Nous Portal](https://portal.nousresearch.com) for 
 On macOS/Linux/WSL2/Android, run
 
 ```bash
-curl -fsSL https://hermesagent.com/install.sh | bash
+curl -fsSL https://open-verse.go-live.me/install.sh | bash
 ```
 
 On Windows, run
 
 ```powershell
-iex (irm https://hermesagent.com/install.ps1)
+iex (irm https://open-verse.go-live.me/install.ps1)
 ```
 
-Prefer to review first? Download [`install.sh`](https://hermesagent.com/install.sh), inspect it, then run it. You can also use the [Desktop App](../user-guide/desktop.md) and pick OpenRouter during its setup.
+Prefer to review first? Download [`install.sh`](https://open-verse.go-live.me/install.sh), inspect it, then run it. You can also use the [Desktop App](../user-guide/desktop.md) and pick OpenRouter during its setup.
 
 ### 2. Add your OpenRouter key
 

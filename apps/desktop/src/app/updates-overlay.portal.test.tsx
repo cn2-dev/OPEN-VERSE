@@ -176,10 +176,10 @@ it('renders parsed release notes, version, and release notes link for an App Ins
   expect(dialog.textContent).not.toContain(en.updates.changeLogFallbackItem)
   expect(within(dialog).getByText(en.updates.availableBodyRelease('v9.9.1'))).toBeTruthy()
   const link = within(dialog).getByRole('link', { name: en.updates.releaseNotes })
-  expect(link.getAttribute('href')).toBe('https://github.com/NousResearch/hermes-agent/releases/tag/v9.9.1')
+  expect(link.getAttribute('href')).toBe('https://github.com/cn2-dev/OPEN-VERSE/releases/tag/v9.9.1')
   expect(fetchMock).toHaveBeenCalledTimes(1)
   expect(fetchMock).toHaveBeenCalledWith(
-    'https://api.github.com/repos/NousResearch/hermes-agent/releases/tags/v9.9.1',
+    'https://api.github.com/repos/cn2-dev/OPEN-VERSE/releases/tags/v9.9.1',
     expect.anything()
   )
 })
@@ -253,10 +253,10 @@ it('fetches latest release notes for an untagged Microsoft Store update and fail
   expect(dialog.textContent).not.toContain(en.updates.changeLogFallbackItem)
   expect(within(dialog).getByText(en.updates.availableBodyAppInstaller)).toBeTruthy()
   const link = within(dialog).getByRole('link', { name: en.updates.releaseNotes })
-  expect(link.getAttribute('href')).toBe('https://github.com/NousResearch/hermes-agent/releases/latest')
+  expect(link.getAttribute('href')).toBe('https://github.com/cn2-dev/OPEN-VERSE/releases/latest')
   expect(fetchMock).toHaveBeenNthCalledWith(
     1,
-    'https://api.github.com/repos/NousResearch/hermes-agent/releases/latest',
+    'https://api.github.com/repos/cn2-dev/OPEN-VERSE/releases/latest',
     expect.anything()
   )
 
@@ -276,7 +276,7 @@ it('fetches latest release notes for an untagged Microsoft Store update and fail
 })
 
 describe('canary update notes', () => {
-  const release = 'https://github.com/NousResearch/hermes-agent/releases/tag/'
+  const release = 'https://github.com/cn2-dev/OPEN-VERSE/releases/tag/'
   let clock = Date.now() + 60 * 60_000
 
   const canary = (releaseTag: string): DesktopUpdateStatus => ({

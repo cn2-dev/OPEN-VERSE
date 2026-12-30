@@ -83,7 +83,7 @@ class TestPackagedChannelRefusalHints:
         assert "hermes-canary" in message
         assert "nightly preview builds" in message
         assert "https://hermes-assets.nousresearch.com/releases/canary/index.html" in message
-        assert "hermesagent.com/docs/getting-started/updating#canary-nightly-builds" not in message
+        assert "open-verse.go-live.me/docs/getting-started/updating#canary-nightly-builds" not in message
         assert cfg.read_bytes() == before
 
     @pytest.mark.parametrize(
@@ -123,7 +123,7 @@ class TestPackagedChannelRefusalHints:
         assert message.startswith(f"channels don't apply here; updates are owned by {expected_owner}\n")
         assert "Microsoft Store" in message
         assert "side by side" in message
-        assert "https://hermesagent.com/docs/getting-started/updating#canary-nightly-builds" in message
+        assert "https://open-verse.go-live.me/docs/getting-started/updating#canary-nightly-builds" in message
         assert "hermes-assets.nousresearch.com" not in message
         assert cfg.read_bytes() == before
 
@@ -158,7 +158,7 @@ class TestPackagedChannelRefusalHints:
         assert "hermes-canary" in message
         assert "macOS/Windows" in message
         assert "Linux" in message
-        assert "https://hermesagent.com/" in message
+        assert "https://open-verse.go-live.me/" in message
         assert "hermes-assets.nousresearch.com" not in message
         assert cfg.read_bytes() == before
 
@@ -199,7 +199,7 @@ class TestPackagedChannelRefusalHints:
         assert message.startswith("channels don't apply here; updates are owned by desktop-app\n")
         assert "r2-preview" in message
         assert "side by side" in message
-        assert "https://hermesagent.com/" in message
+        assert "https://open-verse.go-live.me/" in message
         assert "hermes-assets.nousresearch.com" not in message
         assert cfg.read_bytes() == before
 
@@ -244,7 +244,7 @@ class TestPackagedChannelRefusalHints:
         assert "shares the Stable" in message
         assert "side-by-side" not in message
         assert "side by side" not in message
-        assert "https://hermesagent.com/" in message
+        assert "https://open-verse.go-live.me/" in message
         assert "hermes-assets.nousresearch.com" not in message
         assert cfg.read_bytes() == before
 
@@ -276,7 +276,7 @@ class TestPackagedChannelRefusalHints:
         assert "r2-minimal" in message
         assert "side-by-side" not in message
         assert "side by side" not in message
-        assert "https://hermesagent.com/" in message
+        assert "https://open-verse.go-live.me/" in message
         assert cfg.read_bytes() == before
 
     def test_malformed_channel_build_bundle_falls_back_to_plain_refusal(self, tmp_path, monkeypatch):
@@ -611,7 +611,7 @@ class TestPackagedChannelRefusalCLI:
                 },
                 "canary",
                 "https://hermes-assets.nousresearch.com/releases/canary/index.html",
-                "hermesagent.com/docs/getting-started/updating#canary-nightly-builds",
+                "open-verse.go-live.me/docs/getting-started/updating#canary-nightly-builds",
             ),
             (
                 {
@@ -622,7 +622,7 @@ class TestPackagedChannelRefusalCLI:
                     "tag": "v1.0.0",
                 },
                 "canary",
-                "https://hermesagent.com/docs/getting-started/updating#canary-nightly-builds",
+                "https://open-verse.go-live.me/docs/getting-started/updating#canary-nightly-builds",
                 "hermes-assets.nousresearch.com",
             ),
             (
@@ -634,7 +634,7 @@ class TestPackagedChannelRefusalCLI:
                     "tag": "canary.20261208T064730Z-v1.0.0",
                 },
                 "stable",
-                "https://hermesagent.com/",
+                "https://open-verse.go-live.me/",
                 "hermes-assets.nousresearch.com",
             ),
             (

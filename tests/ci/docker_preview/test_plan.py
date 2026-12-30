@@ -17,7 +17,7 @@ from tests.ci.docker_preview.fakes import CannedRegistry, read_outputs
 HOST = "https://registry-1.docker.io"
 TOKEN_URL = "https://auth.docker.io/token?service=registry.docker.io&scope=repository:nousresearch/hermes-agent:pull"
 TOKEN = registry.Response(200, {}, json.dumps({"access_token": "anon"}).encode())
-UPSTREAM = "https://github.com/NousResearch/hermes-agent"
+UPSTREAM = "https://github.com/cn2-dev/OPEN-VERSE"
 
 
 def git(repo, *args):

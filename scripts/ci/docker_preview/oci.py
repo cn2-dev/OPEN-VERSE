@@ -22,7 +22,7 @@ from pathlib import Path
 
 from scripts.ci.docker_preview import actions, pr, stamp, tags
 
-SOURCE_URL = "https://github.com/NousResearch/hermes-agent"
+SOURCE_URL = "https://github.com/cn2-dev/OPEN-VERSE"
 VARIANTS = ("slim", "desktop")
 LABEL_REVISION = "org.opencontainers.image.revision"
 LABEL_SOURCE = "org.opencontainers.image.source"

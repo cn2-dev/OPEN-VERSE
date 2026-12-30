@@ -28,7 +28,7 @@ try:  # hardened parser wherever defusedxml is installed (every Hermes environme
 except ImportError:  # a bare Python: stdlib, which never fetches external entities
     from xml.etree.ElementTree import fromstring as _xml_fromstring
 
-USER_AGENT = "hermes-agent/1.0 (rss-feeds skill; +https://github.com/NousResearch/hermes-agent)"
+USER_AGENT = "hermes-agent/1.0 (rss-feeds skill; +https://github.com/cn2-dev/OPEN-VERSE)"
 TIMEOUT = 20
 NS = {
     "atom": "http://www.w3.org/2005/Atom",

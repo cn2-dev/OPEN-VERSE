@@ -27,7 +27,7 @@ from utils import atomic_json_write
 logger = logging.getLogger(__name__)
 
 # deploy-site.yml mirrors the docs feed here (CDN77 over R2) after every Pages deploy.
-DEFAULT_CATALOG_URL = "https://hermes-assets.nousresearch.com/api/model-catalog.json"
+DEFAULT_CATALOG_URL = "https://open-verse.go-live.me/static/api/model-catalog.json"
 # The docs URL is the same bytes; the docs site sits behind Vercel, which occasionally 403s
 # non-browser clients (bot challenge), and the raw GitHub copies are not bot-gated.
 # Order matters: the manifest lives in the docs app's public tree, so its raw
@@ -35,9 +35,9 @@ DEFAULT_CATALOG_URL = "https://hermes-assets.nousresearch.com/api/model-catalog.
 # released clients fetch it and a web redirect cannot repair a raw path.
 # scripts/build_model_catalog.py keeps the two byte-identical.
 DEFAULT_CATALOG_FALLBACK_URLS: tuple[str, ...] = (
-    "https://hermes-agent.nousresearch.com/docs/api/model-catalog.json",
-    "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/apps/docs/public/api/model-catalog.json",
-    "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/website/static/api/model-catalog.json",
+    "https://open-verse.go-live.me/docs/api/model-catalog.json",
+    "https://raw.githubusercontent.com/cn2-dev/OPEN-VERSE/main/apps/docs/public/api/model-catalog.json",
+    "https://raw.githubusercontent.com/cn2-dev/OPEN-VERSE/main/website/static/api/model-catalog.json",
 )
 DEFAULT_TTL_MINUTES = 20
 # Legacy key, honoured only when the user set it explicitly; ``ttl_minutes`` is the shipped default.

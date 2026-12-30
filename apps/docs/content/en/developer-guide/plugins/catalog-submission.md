@@ -12,7 +12,7 @@ catalog plugin by name, at the exact commit a maintainer read. This page holds
 the complete guidelines for getting a plugin in and keeping it there.
 
 The canonical copy of the admission rules is
-[`plugin-catalog/README.md`](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/README.md)
+[`plugin-catalog/README.md`](https://github.com/cn2-dev/OPEN-VERSE/blob/main/plugin-catalog/README.md)
 in the repository. The [rules section](#admission-rules) below mirrors it word
 for word, and a test fails the build if the two drift apart.
 
@@ -58,9 +58,9 @@ for word, and a test fails the build if the two drift apart.
 ## Opening the PR
 
 1. Add **one** file, `plugin-catalog/<name>.yaml`, to
-   [`NousResearch/hermes-agent`](https://github.com/NousResearch/hermes-agent).
+   [`cn2-dev/OPEN-VERSE`](https://github.com/cn2-dev/OPEN-VERSE).
    The fields are documented in the README's
-   [entry schema](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/README.md#entry-schema)
+   [entry schema](https://github.com/cn2-dev/OPEN-VERSE/blob/main/plugin-catalog/README.md#entry-schema)
    and in [What's in an entry](../../user-guide/features/plugin-catalog.md#whats-in-an-entry).
    Pin `sha` to a full 40-character commit, and quote `version`.
 2. In the PR description, say what the plugin does, which Hermes surfaces it
@@ -72,7 +72,7 @@ for word, and a test fails the build if the two drift apart.
    declines. Rule 3 and rule 9 problems are declines rather than bug-fix
    requests: the plugin has to change its design before it can be listed.
 
-Your plugin's [Marketplace](https://hermesagent.com/marketplace) page at `/marketplace/<name>` is built from
+Your plugin's [Marketplace](https://open-verse.go-live.me/marketplace) page at `/marketplace/<name>` is built from
 the same file. The README at the pinned commit renders there by default, and
 `screenshots:` fills the gallery. There is no separate listing to maintain.
 
@@ -315,7 +315,7 @@ changed or removed, open a PR on its file. Owners keep control of their entries.
   installed. Keep the pinned commit reachable; to come back, resubmit with a
   live repository and pin.
 - **Removal** adds the plugin to
-  [`removed.yaml`](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/README.md#removedyaml--the-blocklist),
+  [`removed.yaml`](https://github.com/cn2-dev/OPEN-VERSE/blob/main/plugin-catalog/README.md#removedyaml--the-blocklist),
   which is reserved for security and policy incidents. Installers refuse
   anything on that list, and installed copies stop updating and cannot be
   enabled.
@@ -323,7 +323,7 @@ changed or removed, open a PR on its file. Owners keep control of their entries.
 ## Asking for a hook
 
 If your plugin needs something the plugin surface doesn't offer, open an issue
-on [hermes-agent](https://github.com/NousResearch/hermes-agent/issues)
+on [hermes-agent](https://github.com/cn2-dev/OPEN-VERSE/issues)
 describing what you need and why. We would much rather add a proper seam than
 list a patch, and a plugin that will use the hook is exactly the concrete
 consumer a new hook needs.

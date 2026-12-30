@@ -11,13 +11,13 @@
 <p align="center">
   <a href="https://open-verse.go-live.me/">open-verse.go-live.me</a> ·
   <a href="https://open-verse.go-live.me/docs.html">Docs</a> ·
-  <a href="https://discord.gg/NousResearch">Discord</a> ·
+  <a href="https://discord.gg/geYcQVxCp">Discord</a> ·
   <a href="LICENSE">MIT</a>
 </p>
 
 <p align="center" dir="ltr">
-  <a href="https://apps.apple.com/us/app/hermes-agent-by-nous-research/id6807440627"><img src="assets/app-store-badge.svg" height="40" alt="Download Hermes Agent for iPhone on the App Store"></a>&nbsp;
-  <a href="https://play.google.com/store/apps/details?id=ai.nousresearch.hermes.mobile"><img src="assets/google-play-badge.png" width="134" height="40" alt="Get Hermes Agent for Android on Google Play"></a>
+  <a href="https://open-verse.go-live.me/download.html"><img src="assets/app-store-badge.svg" height="40" alt="Download Hermes Agent for iPhone on the App Store"></a>&nbsp;
+  <a href="https://open-verse.go-live.me/download.html"><img src="assets/google-play-badge.png" width="134" height="40" alt="Get Hermes Agent for Android on Google Play"></a>
 </p>
 
 <p align="center" dir="ltr"><strong>English</strong> · <a href="README.es.md">Español</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ur-pk.md">اردو</a></p>
@@ -73,7 +73,7 @@ curl -fsSL https://raw.githubusercontent.com/cn2-dev/OPEN-VERSE/main/scripts/ins
 
 #### Windows (native, PowerShell)
 
-> **Heads up:** Native Windows runs Hermes without WSL — CLI, gateway, TUI, and tools all work natively. If you'd rather use WSL2, the Linux/macOS one-liner above works there too. Found a bug? Please [file issues](https://github.com/NousResearch/hermes-agent/issues).
+> **Heads up:** Native Windows runs Hermes without WSL — CLI, gateway, TUI, and tools all work natively. If you'd rather use WSL2, the Linux/macOS one-liner above works there too. Found a bug? Please [file issues](https://github.com/cn2-dev/OPEN-VERSE/issues).
 
 Run this in PowerShell:
 
@@ -259,9 +259,9 @@ for activation, daily use, dependency changes, and leaving the environment.
 
 ## Community
 
-- 💬 [Discord](https://discord.gg/NousResearch)
+- 💬 [Discord](https://discord.gg/geYcQVxCp)
 - 📚 [Skills Hub](https://agentskills.io)
-- 🐛 [Issues](https://github.com/NousResearch/hermes-agent/issues)
+- 🐛 [Issues](https://github.com/cn2-dev/OPEN-VERSE/issues)
 - 🔌 [computer-use-linux](https://github.com/avifenesh/computer-use-linux) — Linux desktop-control MCP server for Hermes and other MCP hosts, with AT-SPI accessibility trees, Wayland/X11 input, screenshots, and compositor window targeting.
 - 🔌 [HermesClaw](https://github.com/AaronWong1999/hermesclaw) — Community WeChat bridge: Run Hermes Agent and OpenClaw on the same WeChat account.
 

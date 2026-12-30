@@ -1,4 +1,4 @@
-"""Regression for NousResearch/hermes-agent#149497: shared tool-store pins stay usable."""
+"""Regression for cn2-dev/OPEN-VERSE#149497: shared tool-store pins stay usable."""
 
 import shutil
 

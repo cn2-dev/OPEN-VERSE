@@ -45,12 +45,12 @@ Starting release: `v2026.7.30` (v0.19.1), commit `cc4cab2f592e60a197e796506de916
 
 | Install → update | Verified failing job |
 |---|---|
-| `desktop-installer@latest` → `hermes-desktop-app-update` | [125232826636](https://github.com/NousResearch/hermes-agent/actions/runs/41431962361/job/125232826636) |
-| `desktop-installer@latest` → `open-app-update` | [125232827364](https://github.com/NousResearch/hermes-agent/actions/runs/41431962361/job/125232827364) |
+| `desktop-installer@latest` → `hermes-desktop-app-update` | [125232826636](https://github.com/cn2-dev/OPEN-VERSE/actions/runs/41431962361/job/125232826636) |
+| `desktop-installer@latest` → `open-app-update` | [125232827364](https://github.com/cn2-dev/OPEN-VERSE/actions/runs/41431962361/job/125232827364) |
 
 `desktop-installer@latest` is the published `Hermes-Setup.dmg` (June 2026 build). It copies itself to `HERMES_HOME/hermes-setup`; the v0.19.1 app's Update now spawns that copy with `--update` and exits. The June binary writes the update marker with its own PID, then runs the old checkout's `hermes update`. v2026.7.30's `update_lock.py` recognises its orchestrator only through `HERMES_UPDATE_HANDOFF_PID`, which the June binary predates (the ancestor-PID fallback landed a day after the tag). The pre-pull CLI therefore exits 2 within a second with `✗ Another Hermes update is already running (PID <hermes-setup>)`, and hermes-setup shows "UPDATE DID NOT FINISH". Nothing fetches and no completion receipt is written. The refusal runs in v0.19.1 code, so the update target cannot repair it. The same DMG legs from v0.22.5 and HEAD → NEXT pass, as do the installer-script v2026.7.30 legs.
 
-Evidence required (`macos-desktop-e2e.sh` rotates `HERMES_HOME/logs/bootstrap-installer.log` before the attempt and collects it on failure): the assertion `app-driven update exited 1; transcript above`, plus both of these in the fresh `bootstrap-installer.log`: the `bootstrap.log: ✗ Another Hermes update is already running (PID …` refusal and hermes-setup's `update stage stage=update state=Failed … Hermes is still running. Close all Hermes windows and try the update again.` A completion-receipt timeout without the refusal (for example a fetch failure) is not this limitation. Diagnosis: [debug run 41435547785](https://github.com/NousResearch/hermes-agent/actions/runs/41435547785/job/125244635706).
+Evidence required (`macos-desktop-e2e.sh` rotates `HERMES_HOME/logs/bootstrap-installer.log` before the attempt and collects it on failure): the assertion `app-driven update exited 1; transcript above`, plus both of these in the fresh `bootstrap-installer.log`: the `bootstrap.log: ✗ Another Hermes update is already running (PID …` refusal and hermes-setup's `update stage stage=update state=Failed … Hermes is still running. Close all Hermes windows and try the update again.` A completion-receipt timeout without the refusal (for example a fetch failure) is not this limitation. Diagnosis: [debug run 41435547785](https://github.com/cn2-dev/OPEN-VERSE/actions/runs/41435547785/job/125244635706).
 
 Recovery: run `hermes update` from a terminal, or re-run the installer. Both are separate tested routes (`desktop-installer@latest` → `hermes-update` / `installer-script`).
 
@@ -62,10 +62,10 @@ Starting release: `v1.0.3`, commit `0d1146454c1f98757ec420f14ab480c29dc8367e` (p
 
 | Install → update | Release attempt | Verified failing job |
 |---|---|---|
-| `packaged-app` → `open-app-update` (x64) | rc.2-v1.0.4 | [151128212112](https://github.com/NousResearch/hermes-agent/actions/runs/49122951838/job/151128212112) |
-| `packaged-app` → `open-app-update` (arm64) | rc.2-v1.0.4 | [151128212979](https://github.com/NousResearch/hermes-agent/actions/runs/49122951838/job/151128212979) |
-| `packaged-app` → `open-app-update` (x64) | rc.4-v1.0.4 | [151238221396](https://github.com/NousResearch/hermes-agent/actions/runs/49163638375/job/151238221396) |
-| `packaged-app` → `open-app-update` (arm64) | rc.4-v1.0.4 | [151238221383](https://github.com/NousResearch/hermes-agent/actions/runs/49163638375/job/151238221383) |
+| `packaged-app` → `open-app-update` (x64) | rc.2-v1.0.4 | [151128212112](https://github.com/cn2-dev/OPEN-VERSE/actions/runs/49122951838/job/151128212112) |
+| `packaged-app` → `open-app-update` (arm64) | rc.2-v1.0.4 | [151128212979](https://github.com/cn2-dev/OPEN-VERSE/actions/runs/49122951838/job/151128212979) |
+| `packaged-app` → `open-app-update` (x64) | rc.4-v1.0.4 | [151238221396](https://github.com/cn2-dev/OPEN-VERSE/actions/runs/49163638375/job/151238221396) |
+| `packaged-app` → `open-app-update` (arm64) | rc.4-v1.0.4 | [151238221383](https://github.com/cn2-dev/OPEN-VERSE/actions/runs/49163638375/job/151238221383) |
 
 v1.0.3's Update now stages the new package, quits, and leaves the swap and relaunch to its relaunch waiter (`apps/desktop/scripts/update-relaunch-waiter.ps1` as released). The packaged app starts that waiter, so Windows runs it inside the old package's AppX container. Its first registration of the staged package is refused with `0x80073D02` (the waiter itself keeps the old package in use), and the `ForceTargetApplicationShutdown` retry then closes the old package, waiter included. The new package registers (`Status Ok`) and nothing starts Hermes. The waiter that runs is v1.0.3's, so no change in a later release can reach it; v1.0.4 and later hand the swap to a one-time task outside the package (#169286), so a leg starting from them is not covered.
 

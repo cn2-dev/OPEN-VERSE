@@ -47,7 +47,7 @@ the `cronjob` tool, the `hermes cron` CLI (`list`, `add`, `edit`,
   is enabled, and eligible deliveries can mirror into the target
   session.
 
-User docs: https://hermesagent.com/docs/user-guide/features/cron
+User docs: https://open-verse.go-live.me/docs/user-guide/features/cron
 
 ### Curator (skill lifecycle)
 
@@ -74,7 +74,7 @@ so nothing is lost.
 
 Config: `curator.*` (`enabled`, `interval_hours`, `min_idle_hours`,
 `stale_after_days`, `archive_after_days`, `backup.*`).
-User docs: https://hermesagent.com/docs/user-guide/features/curator
+User docs: https://open-verse.go-live.me/docs/user-guide/features/curator
 
 ### Kanban (multi-agent work queue)
 
@@ -105,4 +105,4 @@ sessions still have zero `kanban_*` schema footprint unless configured.
 
 Project-linked tasks (worktree + branch by default under a Project's primary folder, when it has one):
 `references/projects-and-folders.md`.
-User docs: https://hermesagent.com/docs/user-guide/features/kanban
+User docs: https://open-verse.go-live.me/docs/user-guide/features/kanban

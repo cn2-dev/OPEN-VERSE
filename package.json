@@ -22,13 +22,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/NousResearch/Hermes-Agent.git"
+    "url": "git+https://github.com/cn2-dev/OPEN-VERSE.git"
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/NousResearch/Hermes-Agent/issues"
+    "url": "https://github.com/cn2-dev/OPEN-VERSE/issues"
   },
-  "homepage": "https://github.com/NousResearch/Hermes-Agent#readme",
+  "homepage": "https://github.com/cn2-dev/OPEN-VERSE#readme",
   "devDependencies": {
     "eslint-plugin-perfectionist": "5.14.0",
     "eslint-plugin-unused-imports": "4.4.1",

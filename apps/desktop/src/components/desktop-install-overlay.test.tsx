@@ -108,7 +108,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
     expect(screen.getByRole('button', { name: 'Connect to a self-hosted agent' })).toBeTruthy()
     expect(screen.queryByText(/install Hermes locally|Will install to|\/lab\/unused/i)).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Run Hermes on this computer' }))
-    expect(desktop.openExternal).toHaveBeenCalledWith('https://hermesagent.com/desktop')
+    expect(desktop.openExternal).toHaveBeenCalledWith('https://open-verse.go-live.me/desktop')
     expect(desktop.continueBootstrapLocal).not.toHaveBeenCalled()
   })
 

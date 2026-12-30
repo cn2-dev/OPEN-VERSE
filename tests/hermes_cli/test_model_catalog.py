@@ -258,13 +258,13 @@ class TestFallbackChain:
     """
 
     PRIMARY = "https://hermes-assets.nousresearch.com/api/model-catalog.json"
-    DOCS = "https://hermes-agent.nousresearch.com/docs/api/model-catalog.json"
+    DOCS = "https://open-verse.go-live.me/docs/api/model-catalog.json"
     NEW_RAW = (
-        "https://raw.githubusercontent.com/NousResearch/hermes-agent"
+        "https://raw.githubusercontent.com/cn2-dev/OPEN-VERSE"
         "/main/apps/docs/public/api/model-catalog.json"
     )
     LEGACY_RAW = (
-        "https://raw.githubusercontent.com/NousResearch/hermes-agent"
+        "https://raw.githubusercontent.com/cn2-dev/OPEN-VERSE"
         "/main/website/static/api/model-catalog.json"
     )
 

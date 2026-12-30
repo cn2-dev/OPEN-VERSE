@@ -231,7 +231,7 @@ def test_aggregation_reports_expired_healthy_and_active_quarantines():
     assert [e.test_id for e, _ in report.healthy_quarantines] == [healthy.test_id]
     assert len(report.active_quarantines) == 3
 
-    md = fw.render_markdown(report, repo="NousResearch/hermes-agent")
+    md = fw.render_markdown(report, repo="cn2-dev/OPEN-VERSE")
     assert "Expired Quarantines (1)" in md
     assert "6d overdue" in md
     assert "Ready to Unquarantine (1)" in md
@@ -989,7 +989,7 @@ def test_cli_dry_run_aggregates_local_reports_and_keeps_token_out_of_argv(tmp_pa
             "--root", str(tmp_path),
             "--manifest", str(manifest),
             "--reports-dir", str(reports),
-            "--repo", "NousResearch/hermes-agent",
+            "--repo", "cn2-dev/OPEN-VERSE",
             "--today", "2026-12-10",
             "--json-out", str(json_out),
             "--summary-out", str(summary_out),

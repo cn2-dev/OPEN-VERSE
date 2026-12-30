@@ -30,10 +30,10 @@ afterEach(() => {
 
 describe('notification tray QR code', () => {
   it('accepts only https URLs without credentials', () => {
-    expect(safeQrUrl('https://hermesagent.com/mobile/download')).toBe('https://hermesagent.com/mobile/download')
-    expect(safeQrUrl('http://hermesagent.com/mobile/download')).toBeNull()
+    expect(safeQrUrl('https://open-verse.go-live.me/mobile/download')).toBe('https://open-verse.go-live.me/mobile/download')
+    expect(safeQrUrl('https://open-verse.go-live.me/mobile/download')).toBeNull()
     expect(safeQrUrl('javascript:alert(1)')).toBeNull()
-    expect(safeQrUrl('https://user:pass@hermesagent.com/mobile/download')).toBeNull()
+    expect(safeQrUrl('https://user:pass@open-verse.go-live.me/mobile/download')).toBeNull()
   })
 
   it('attaches the mobile download QR code to the Hermes Mobile tray card without duplicating it', async () => {

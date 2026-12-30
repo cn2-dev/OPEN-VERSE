@@ -208,7 +208,7 @@ describe('update notes', () => {
   })
 
   it('resolves release tags, notes sources, and URLs across packaged and canary channels', () => {
-    const base = 'https://github.com/NousResearch/hermes-agent'
+    const base = 'https://github.com/cn2-dev/OPEN-VERSE'
 
     const storeWithTag = { channel: 'stable', releaseTag: 'v1.0.7' }
     expect(updateReleaseTag(storeWithTag)).toBe('v1.0.7')
@@ -311,7 +311,7 @@ describe('update notes', () => {
       )
 
     const linkOnly =
-      '**Full Changelog**: [prev...next](https://github.com/NousResearch/hermes-agent/compare/prev...next)'
+      '**Full Changelog**: [prev...next](https://github.com/cn2-dev/OPEN-VERSE/compare/prev...next)'
 
     it.each([
       ['untagged', { kind: 'prs' }, null, 0, false],
@@ -478,7 +478,7 @@ describe('update notes', () => {
       '',
       '<!-- HERMES_BUILDS_TABLE -->',
       '',
-      '**Full Changelog**: [prev...next](https://github.com/NousResearch/hermes-agent/compare/prev...next)',
+      '**Full Changelog**: [prev...next](https://github.com/cn2-dev/OPEN-VERSE/compare/prev...next)',
       ''
     ].join('\n')
 

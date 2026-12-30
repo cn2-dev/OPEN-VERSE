@@ -119,7 +119,7 @@ it('does not resolve releaseTag or fetch channel manifests from installed Store 
       buildId,
       channel: 'stable',
       sequence: 2,
-      repository: 'NousResearch/hermes-agent',
+      repository: 'cn2-dev/OPEN-VERSE',
       commit: 'b'.repeat(40),
       sourceVersion: '1.0.7',
       version: '1.0.7',
@@ -149,7 +149,7 @@ it('does not resolve releaseTag or fetch channel manifests from installed Store 
   const recordBody = JSON.stringify({
     schema: 1,
     name: 'stable',
-    repository: 'NousResearch/hermes-agent',
+    repository: 'cn2-dev/OPEN-VERSE',
     policy: 'stable-release',
     state: 'active',
     revision: 2,

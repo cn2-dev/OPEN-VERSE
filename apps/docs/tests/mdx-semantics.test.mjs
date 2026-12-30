@@ -57,11 +57,11 @@ test('Chinese Markdown links to translated headings on native and fallback pages
     path: 'content/en/developer-guide/codebase-ownership.md',
     value: '[check](/developer-guide/contributing#before-submitting) [commands](/developer-guide/contributing#developer-commands)',
   }, { ...options, ...runtime, format: 'md' });
-  const commands = '[commands](https://hermesagent.com/docs/developer-guide/contributing#developer-commands)';
+  const commands = '[commands](https://open-verse.go-live.me/docs/developer-guide/contributing#developer-commands)';
   assert.equal(fallback._markdown.trim(),
-    `[check](https://hermesagent.com/docs/developer-guide/contributing#before-submitting) ${commands}`);
+    `[check](https://open-verse.go-live.me/docs/developer-guide/contributing#before-submitting) ${commands}`);
   assert.equal(decodeURIComponent(fallback._markdownZh ?? fallback._markdown).trim(),
-    `[check](https://hermesagent.com/docs/zh-Hans/developer-guide/contributing#提交前检查) ${commands}`);
+    `[check](https://open-verse.go-live.me/docs/zh-Hans/developer-guide/contributing#提交前检查) ${commands}`);
 });
 
 test('unrecognized code languages stay readable rather than breaking the page', async () => {

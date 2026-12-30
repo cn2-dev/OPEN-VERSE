@@ -68,7 +68,7 @@ function createFixture(overrides?: {
       buildId,
       channel,
       sequence: 2,
-      repository: 'NousResearch/hermes-agent',
+      repository: 'cn2-dev/OPEN-VERSE',
       commit: 'b'.repeat(40),
       sourceVersion,
       version,
@@ -95,7 +95,7 @@ function createFixture(overrides?: {
   const record: ActiveChannel = {
     schema: 1,
     name: channel,
-    repository: 'NousResearch/hermes-agent',
+    repository: 'cn2-dev/OPEN-VERSE',
     policy,
     state: 'active',
     revision: 2,

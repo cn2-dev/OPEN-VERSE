@@ -28,7 +28,7 @@ import { $freeTierSignIn } from '@/store/free-tier-sign-in'
 import { $activeGatewayRoute, $gateway, activeGatewayRoute } from '@/store/gateway'
 import { $connection } from '@/store/session'
 
-export const HERMES_MOBILE_URL = 'https://hermesagent.com/mobile'
+export const HERMES_MOBILE_URL = 'https://open-verse.go-live.me/mobile'
 
 type PlanVerdict = 'free' | 'paid' | 'unknown'
 

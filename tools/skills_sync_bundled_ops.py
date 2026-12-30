@@ -60,13 +60,13 @@ def reset_bundled_skill(name: str, restore: bool = False) -> dict:
     return {"ok": True, "action": action, "message": message, "synced": synced}
 
 
-_OWN_REPO_PREFIXES = ("nousresearch/hermes-agent/skills/", "skills-sh/nousresearch/hermes-agent/")
+_OWN_REPO_PREFIXES = ("cn2-dev/open-verse/skills/", "skills-sh/cn2-dev/open-verse/")
 
 
 def bundled_skill_for_install(identifier: str) -> Optional[str]:
     """Bundled skill name an install identifier means, else None: a bare bundled name, or this
-    repo's own copy of one (``NousResearch/hermes-agent/skills/<cat>/<name>``, which the Skills Hub
-    site hands out for built-ins, or its ``skills-sh/nousresearch/hermes-agent/<name>`` mirror).
+    repo's own copy of one (``cn2-dev/OPEN-VERSE/skills/<cat>/<name>``, which the Skills Hub
+    site hands out for built-ins, or its ``skills-sh/cn2-dev/open-verse/<name>`` mirror).
     Fetched from GitHub, that copy is scanned as a community skill and refused — every time."""
     ident = identifier.strip().strip("/")
     lowered = ident.lower()

@@ -18,10 +18,10 @@ platform-gated features are supported), see **[Platform Support](./platform-supp
 ### Desktop packages on macOS, Windows, and Linux
 
 Download **Stable** for macOS or Windows from the
-[Hermes website](https://hermesagent.com/). On Linux, use
+[Hermes website](https://open-verse.go-live.me/). On Linux, use
 [`install.sh`](#linux--macos--wsl2) if your Stable release doesn't list an
 AppImage. You can also build an AppImage with `scripts/build-bundle.sh` (see the
-[desktop build guide](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/BUILDING.md)).
+[desktop build guide](https://github.com/cn2-dev/OPEN-VERSE/blob/main/apps/desktop/BUILDING.md)).
 A local build is a one-off commit build: its CLI command is
 `hermes-<short-sha>`, and it does not update itself.
 
@@ -58,7 +58,7 @@ sizes and expected download versus local install/swap times.
 **[Canary (nightly builds)](./updating.md#canary-nightly-builds)** installs
 alongside Stable as **Hermes Agent Canary** (`hermes-canary`). Back up your
 Hermes home before trying it: both apps share your agents, configuration, and
-sessions. The [Canary downloads page](https://hermes-assets.nousresearch.com/releases/canary/index.html)
+sessions. The [Canary downloads page](https://open-verse.go-live.me/releases.html)
 lists macOS and Windows packages and, when available, Linux AppImages.
 
 A `Hermes-Setup` bootstrap installer is different: it downloads a source
@@ -82,14 +82,14 @@ For a command-line only install without Hermes Desktop, run:
 
 #### Linux / macOS / WSL2
 ```bash
-curl -fsSL https://hermesagent.com/install.sh | bash
+curl -fsSL https://open-verse.go-live.me/install.sh | bash
 ```
 
 #### Windows (native)
 
 Run in powershell:
 ```powershell
-iex (irm https://hermesagent.com/install.ps1) 
+iex (irm https://open-verse.go-live.me/install.ps1)
 ```
 
 If you want to install & run Hermes Desktop after a command-line only install, simply run
@@ -259,7 +259,7 @@ configuration, and launcher must belong to that user.
 2. As the service user, run the regular installer:
 
    ```bash
-   curl -fsSL https://hermesagent.com/install.sh | bash
+   curl -fsSL https://open-verse.go-live.me/install.sh | bash
    ```
 
 3. Add the actual launcher directory to the service user's shell environment:

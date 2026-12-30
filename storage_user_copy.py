@@ -16,7 +16,7 @@ from sqlite_support import _WAL_INCOMPAT_MARKERS
 from storage_errors import classify_persistence_error, is_disk_full_error
 from storage_space import no_space_at
 
-STORAGE_RECOVERY_DOCS_URL = "https://hermes-agent.nousresearch.com/docs/user-guide/session-storage-recovery"
+STORAGE_RECOVERY_DOCS_URL = "https://open-verse.go-live.me/docs/user-guide/session-storage-recovery"
 
 
 @dataclass(frozen=True)

@@ -121,8 +121,8 @@ export function docsIndex() {
   return [
     '# Hermes Agent',
     `> ${source.getPage([], 'en')?.data.description}`,
-    'Install: `curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash` (Linux, macOS, WSL2)',
-    'Repo: https://github.com/NousResearch/hermes-agent',
+    'Install: `curl -fsSL https://raw.githubusercontent.com/cn2-dev/OPEN-VERSE/main/scripts/install.sh | bash` (Linux, macOS, WSL2)',
+    'Repo: https://github.com/cn2-dev/OPEN-VERSE',
     `Full text: ${canonicalUrl('/llms-full.txt')}. Append .md to an article URL for Markdown.`,
     ...sections.map(({ title, first }) => {
       const items = pages([...first, ...(groups.get(title) ?? [])]);

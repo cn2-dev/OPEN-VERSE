@@ -20,7 +20,7 @@ import {
 import { MarkdownTextContent } from './markdown-text'
 
 const URL_455 = 'https://linear.app/hermes/issue/HADESK-455/linear-issue-link-previews'
-const PR_URL = 'https://github.com/NousResearch/hermes-agent/pull/164443'
+const PR_URL = 'https://github.com/cn2-dev/OPEN-VERSE/pull/164443'
 
 const STATES: Record<string, [LinearIssuePreview['stateType'], string]> = {
   'HADESK-455': ['started', 'In Progress']

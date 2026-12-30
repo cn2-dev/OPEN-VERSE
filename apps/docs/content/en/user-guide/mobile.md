@@ -169,9 +169,9 @@ For other sign-in providers (such as self-hosted OIDC or deployment session toke
 
 Install the app published by **Nous Research**:
 
-- **iOS / iPadOS (Hermes Agent by Nous Research):** [App Store](https://apps.apple.com/us/app/hermes-agent-by-nous-research/id6807440627)
-- **Android (Hermes Agent by Nous Research):** [Google Play](https://play.google.com/store/apps/details?id=ai.nousresearch.hermes.mobile)
-- **Overview page:** [hermesagent.com/mobile](https://hermesagent.com/mobile)
+- **iOS / iPadOS (Hermes Agent by Nous Research):** [App Store](https://open-verse.go-live.me/download.html)
+- **Android (Hermes Agent by Nous Research):** [Google Play](https://open-verse.go-live.me/download.html)
+- **Overview page:** [open-verse.go-live.me/mobile](https://open-verse.go-live.me/mobile)
 
 Only sign in or enter API keys in apps published by **Nous Research**. If you entered credentials in an unofficial app, revoke those keys at [portal.nousresearch.com](https://portal.nousresearch.com) and update any reused passwords.
 
@@ -220,7 +220,7 @@ No. Previews are end-to-end encrypted on your agent and decrypted only on your p
 
 ### Need help?
 
-- **Community support:** Join the [Nous Research Discord](https://discord.gg/NousResearch) for setup questions and general troubleshooting (do not share account or billing details in public channels).
+- **Community support:** Join the [Nous Research Discord](https://discord.gg/geYcQVxCp) for setup questions and general troubleshooting (do not share account or billing details in public channels).
 - **Account or billing support:** Email `support@nousresearch.com` from the email on your Nous account (or include the email shown in the bottom-left of [portal.nousresearch.com](https://portal.nousresearch.com)).
 - **Privacy requests:** Email `privacy@nousresearch.com`.
 

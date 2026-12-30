@@ -1,6 +1,6 @@
 """A local viewer attached to a messaging-owned session can run reviewed reads; writes name the owning chat.
 
-Regression for NousResearch/hermes-agent#153927: ``slash.exec`` folded every non-True
+Regression for cn2-dev/OPEN-VERSE#153927: ``slash.exec`` folded every non-True
 ``authorize_local_source`` answer into a bare ``permission_denied``, so ``/status``, ``/context``
 and bare ``/usage`` failed on Telegram/Matrix/WeChat/Feishu sessions opened from the CLI, Desktop
 or iOS. Reads now run for a viewer with ``session:read`` and return only to that viewer. Writes

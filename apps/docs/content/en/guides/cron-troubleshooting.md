@@ -224,7 +224,7 @@ If you've worked through this guide and the issue persists:
 
 1. Run the job with `hermes cron run <job_id>` only if it is safe to repeat its effects. Check the CLI outcome and `hermes cron runs <job_id>` before retrying.
 2. Check `~/.hermes/logs/agent.log` for scheduler messages and `~/.hermes/logs/errors.log` for warnings
-3. Open an issue at [github.com/NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) with:
+3. Open an issue at [github.com/cn2-dev/OPEN-VERSE](https://github.com/cn2-dev/OPEN-VERSE) with:
    - The job ID and schedule
    - The delivery target
    - What you expected vs. what happened

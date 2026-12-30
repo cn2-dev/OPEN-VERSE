@@ -39,8 +39,8 @@ logger = logging.getLogger(__name__)
 
 SHIPPED_LIST = Path(plugin_catalog.__file__).parent / "data" / "revoked-skills.json"
 LIVE_URLS = (
-    "https://hermes-assets.nousresearch.com/api/revoked-skills.json",
-    "https://hermes-agent.nousresearch.com/docs/api/revoked-skills.json",
+    "https://open-verse.go-live.me/static/api/revoked-skills.json",
+    "https://open-verse.go-live.me/docs/api/revoked-skills.json",
 )
 REFRESH_SECONDS = 60 * 60
 # An install or update check asks for a copy at most this old.

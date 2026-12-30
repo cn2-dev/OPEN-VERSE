@@ -3,7 +3,7 @@
   "updated_at": "2026-12-21T20:05:50Z",
   "metadata": {
     "source": "hermes-agent repo",
-    "docs": "https://open-verse.go-live.me/docs.html"
+    "docs": "https://open-verse.go-live.me/docs/reference/model-catalog"
   },
   "providers": {
     "openrouter": {

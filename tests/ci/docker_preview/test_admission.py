@@ -27,7 +27,7 @@ from tests.ci.docker_preview.comment_fakes import (
 )
 
 OTHER = 4999
-OTHER_URL = f"https://github.com/NousResearch/hermes-agent/actions/runs/{OTHER}"
+OTHER_URL = f"https://github.com/cn2-dev/OPEN-VERSE/actions/runs/{OTHER}"
 LISTS = [list_path(status) for status in STATUSES]
 SELF_ONLY = [*LISTS, jobs_path(RUN_ID)]
 BUSY_NOTICE = (f"::notice title=Preview ignored::another preview run for PR #{PR} is in progress: {OTHER_URL}")
@@ -102,9 +102,9 @@ def test_request_shape(tmp_path):
     fetch = world()
     run_admit(tmp_path, fetch)
     assert fetch.calls == [("GET", path, None) for path in SELF_ONLY]
-    assert LISTS[0] == ("/repos/NousResearch/hermes-agent/actions/workflows/docker-preview.yml/runs"
+    assert LISTS[0] == ("/repos/cn2-dev/OPEN-VERSE/actions/workflows/docker-preview.yml/runs"
                         "?event=issue_comment&status=in_progress&per_page=100&page=1")
-    assert jobs_path(RUN_ID) == f"/repos/NousResearch/hermes-agent/actions/runs/{RUN_ID}/attempts/1/jobs?per_page=100"
+    assert jobs_path(RUN_ID) == f"/repos/cn2-dev/OPEN-VERSE/actions/runs/{RUN_ID}/attempts/1/jobs?per_page=100"
 
 
 def test_proceed_when_only_this_run_is_listed(tmp_path, capsys):

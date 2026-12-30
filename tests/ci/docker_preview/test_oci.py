@@ -30,7 +30,7 @@ def expected(variant="slim"):
 def labels(variant="slim"):
     return {
         "org.opencontainers.image.revision": HEAD,
-        "org.opencontainers.image.source": "https://github.com/NousResearch/hermes-agent",
+        "org.opencontainers.image.source": "https://github.com/cn2-dev/OPEN-VERSE",
         "org.opencontainers.image.version": "0.23.3+12.g1a2b3c4",
         "com.nousresearch.hermes-agent.preview.pr": "1234",
         "com.nousresearch.hermes-agent.preview.variant": variant,

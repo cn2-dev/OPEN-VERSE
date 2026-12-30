@@ -702,9 +702,9 @@ def _run_debug_share_nous(args, *, log_lines: int, redact: bool) -> None:
     print("\nShare this private link with the Nous team — only Nous staff "
           "(via Google login) can open it.\n"
           "\nPick up the discussion in:\n"
-          "  GitHub Issues        https://github.com/NousResearch/hermes-agent/issues\n"
+          "  GitHub Issues        https://github.com/cn2-dev/OPEN-VERSE/issues\n"
           "  Nous Portal Support  https://portal.nousresearch.com/help\n"
-          "  Discord              https://discord.gg/NousResearch")
+          "  Discord              https://discord.gg/geYcQVxCp")
 
 
 def run_debug_delete(args):

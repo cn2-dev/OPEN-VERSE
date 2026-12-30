@@ -74,7 +74,7 @@ describe('isStableBundledStamp and isStableBundledDesktop', () => {
           buildId: 'b1',
           channel: 'pr-123',
           sequence: 1,
-          repository: 'NousResearch/hermes-agent',
+          repository: 'cn2-dev/OPEN-VERSE',
           commit: 'abc1234',
           sourceVersion: '0.25.0',
           version: '0.25.0-pr.1',

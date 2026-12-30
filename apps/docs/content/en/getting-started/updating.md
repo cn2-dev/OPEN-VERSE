@@ -177,7 +177,7 @@ including through `hermes update` or `hermes update --check`. They explain:
 ### Canary (nightly builds) [#canary-nightly-builds]
 
 **Hermes Agent Canary** (`hermes-canary`) is the nightly preview of Hermes
-Desktop. It installs alongside **Hermes Agent** ([Stable](https://hermesagent.com/),
+Desktop. It installs alongside **Hermes Agent** ([Stable](https://open-verse.go-live.me/),
 `hermes`) without replacing it, even on Windows. Look for Canary's yellow icon
 (dark yellow in dark mode). Each app keeps its own desktop state and update
 feed. To switch channels, open the other app. You can't change a bundled
@@ -199,7 +199,7 @@ On an older Windows installation that still keeps its data in
 `$env:HERMES_HOME = "$env:USERPROFILE\.hermes"`.
 :::
 
-Download it from the [Canary downloads page](https://hermes-assets.nousresearch.com/releases/canary/index.html).
+Download it from the [Canary downloads page](https://open-verse.go-live.me/releases.html).
 Choose **Hermes Desktop** to run the agent on this computer. **Hermes Light** is
 a smaller app that only connects to an agent already running on another computer
 or server. To install Hermes Desktop:
@@ -208,7 +208,7 @@ or server. To install Hermes Desktop:
   `Hermes Agent Canary.app` to Applications. In-app updates use the signed ZIP
   from `canary-mac.yml`.
 - **Windows 11 22H2 or later (x64 or ARM64):** open
-  [`canary.appinstaller`](https://hermes-assets.nousresearch.com/releases/win32/canary/canary.appinstaller)
+  [`canary.appinstaller`](https://open-verse.go-live.me/download.html)
   with Windows App Installer, which also delivers updates. Canary installs
   outside the Microsoft Store. The Store still manages updates for Stable if
   you installed it there.
@@ -355,8 +355,8 @@ On Windows, a Desktop reopened during packaging is stopped again immediately bef
 
 Run the installer again to repair it. It moves the damaged checkout aside as `hermes-agent.broken-<timestamp>` (nothing is deleted) and clones fresh; your config, sessions and other data live outside the checkout and are kept. The error prints the exact command for your checkout. For the default location it is:
 
-- Linux / macOS / WSL2: `curl -fsSL https://hermesagent.com/install.sh | bash`
-- Windows (PowerShell): `iex (irm https://hermesagent.com/install.ps1)`
+- Linux / macOS / WSL2: `curl -fsSL https://open-verse.go-live.me/install.sh | bash`
+- Windows (PowerShell): `iex (irm https://open-verse.go-live.me/install.ps1)`
 
 A checkout installed somewhere else needs its directory passed again (`bash -s -- --dir <path>` on Linux/macOS, `-InstallDir <path>` on Windows), as in the printed command; without it the installer repairs the default location instead.
 
@@ -678,7 +678,7 @@ A few situations stop with a message rather than carry on, because carrying on c
 hermes --version
 ```
 
-Compare against the latest release at the [GitHub releases page](https://github.com/NousResearch/hermes-agent/releases).
+Compare against the latest release at the [GitHub releases page](https://github.com/cn2-dev/OPEN-VERSE/releases).
 
 ### Updating from Messaging Platforms
 

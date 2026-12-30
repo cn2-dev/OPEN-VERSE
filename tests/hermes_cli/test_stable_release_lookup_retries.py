@@ -50,7 +50,7 @@ def flaky_origin(tmp_path, monkeypatch):
         "#!/bin/sh\n"
         f'n=$(cat "{counter}"); echo $((n+1)) > "{counter}"\n'
         f'if [ "$n" -lt "$(cat "{tmp_path / "fails"}")" ]; then\n'
-        "  echo \"fatal: unable to access 'https://github.com/NousResearch/hermes-agent.git/':"
+        "  echo \"fatal: unable to access 'https://github.com/cn2-dev/OPEN-VERSE.git/':"
         " Recv failure: Connection reset by peer\" >&2; exit 128\nfi\n"
         'exec git-upload-pack "$@"\n')
     script.chmod(0o755)
@@ -58,9 +58,9 @@ def flaky_origin(tmp_path, monkeypatch):
 
     # GitHub's answers for the release; the API transport itself is what a test may break.
     answers = {
-        "https://api.github.com/repos/NousResearch/hermes-agent/releases/latest":
+        "https://api.github.com/repos/cn2-dev/OPEN-VERSE/releases/latest":
             {"tag_name": TAG, "draft": False, "prerelease": False},
-        f"https://api.github.com/repos/NousResearch/hermes-agent/commits/{TAG}": {"sha": release},
+        f"https://api.github.com/repos/cn2-dev/OPEN-VERSE/commits/{TAG}": {"sha": release},
     }
     api_failures = []
 

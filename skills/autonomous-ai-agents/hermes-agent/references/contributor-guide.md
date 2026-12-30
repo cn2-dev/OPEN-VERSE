@@ -1,6 +1,6 @@
 # Contributor Quick Reference
 
-For occasional contributors and PR authors. Full developer docs: https://hermesagent.com/docs/developer-guide/
+For occasional contributors and PR authors. Full developer docs: https://open-verse.go-live.me/docs/developer-guide/
 
 ### Project Layout
 

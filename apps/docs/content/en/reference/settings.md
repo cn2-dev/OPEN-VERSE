@@ -944,7 +944,7 @@ A flag lasts for one launch. API keys and other secrets are variables, not setti
 | `model_catalog.enabled` | `true` |  |  | [Model Catalog](./model-catalog.md) |
 | `model_catalog.providers` | empty |  |  | [Model Catalog](./model-catalog.md) |
 | `model_catalog.ttl_minutes` | `20` |  |  | [Model Catalog](./model-catalog.md) |
-| `model_catalog.url` | `"https://hermes-assets.nousresearch.com/api/model-catalog.json"` |  |  | [Model Catalog](./model-catalog.md) |
+| `model_catalog.url` | `"https://open-verse.go-live.me/static/api/model-catalog.json"` |  |  | [Model Catalog](./model-catalog.md) |
 
 ## model_overrides [#model_overrides]
 

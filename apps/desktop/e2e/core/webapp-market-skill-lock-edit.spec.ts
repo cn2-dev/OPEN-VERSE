@@ -289,7 +289,7 @@ test('Hermes Market skill detail toggles lock and opens SKILL.md editor visibly 
     await context.addInitScript(() => {
       localStorage.setItem('hermes:update-toast-snooze-until', String(Date.now() + 86_400_000))
     })
-    await context.route('https://nousresearch.github.io/hermes-agent/docs/api/**', route =>
+    await context.route('https://open-verse.go-live.me/docs/api/**', route =>
       route.fulfill({ body: '[]', contentType: 'application/json', status: 200 })
     )
 

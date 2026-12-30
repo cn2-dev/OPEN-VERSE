@@ -36,7 +36,7 @@ concurrency:
 jobs:
   watchdog:
     name: Aggregate flake telemetry and quarantine SLA
-    if: github.repository == 'NousResearch/hermes-agent' || github.event_name == 'workflow_dispatch'
+    if: github.repository == 'cn2-dev/OPEN-VERSE' || github.event_name == 'workflow_dispatch'
     runs-on: blacksmith-2vcpu-ubuntu-2404
     timeout-minutes: 15
     steps:
