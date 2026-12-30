@@ -81,7 +81,7 @@
     },
     {
       "source": "/docs/:path*",
-      "destination": "/docs.html"
+      "destination": "/docs"
     },
     {
       "source": "/desktop",

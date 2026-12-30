@@ -29,8 +29,7 @@ from utils import atomic_json_write, atomic_write_bytes, read_json_or_empty
 # Log-record parity with the origin module.
 logger = logging.getLogger("tools.skills_hub")
 
-# Tried in order. deploy-site.yml mirrors the docs feed to hermes-assets after each push or
-# dispatch deploy on main (the scheduled skills-index refresh is a dispatch).
+# Tried in order; both are served from the OPEN-VERSE website.
 HERMES_INDEX_URLS = (
     "https://open-verse.go-live.me/static/api/skills-index.json",
     "https://open-verse.go-live.me/docs/api/skills-index.json",
