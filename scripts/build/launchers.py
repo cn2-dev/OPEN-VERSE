@@ -105,6 +105,12 @@ def write_launchers(root: Path, entries: dict[str, str], *, python: str,
                        "HERMES_MINT_SPECS": json.dumps([{"name": name, "module": module, "func": func}]),
                        "HERMES_MINT_WRAPPER": str(wrapper),
                        "HERMES_MINT_PYTHON": "<launcher_dir>\\..\\" + python.replace("/", "\\")}
+                # The staged payload interpreter must import its OWN standard
+                # library: PYTHONPATH/PYTHONHOME inherited from stage_native's
+                # isolation point at the host interpreter's site-packages, which
+                # shadows the staged stdlib (SRE module mismatch, python#...).
+                env.pop("PYTHONPATH", None)
+                env.pop("PYTHONHOME", None)
                 run([str(root / python), str(Path(__file__).with_name("mint_launchers.py"))], env=env, check=True)
         else:
             script = posix_launcher(name, entry, python=python, repo=repo, site=site, target=target)

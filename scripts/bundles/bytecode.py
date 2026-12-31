@@ -128,15 +128,27 @@ def _import_roots(root: Path, python: Path) -> list[Path]:
     return roots
 
 
+def _interpreter_cache_tag(python: Path) -> str:
+    """The bytecode cache tag (e.g. ``cpython-314``) of *python*: pyc lookups must
+    use the same magic tag that *python*'s compileall wrote, not the caller
+    interpreter's tag (bake_bytecode is often invoked under HERMES_PYTHON while
+    compileall runs the payload's own staged interpreter)."""
+    proc = subprocess.run(
+        [str(python), "-I", "-B", "-c", "import sys; print(sys.implementation.cache_tag, end='')"],
+        capture_output=True, text=True, check=True)
+    return proc.stdout.strip()
+
+
 def _uncovered(root: Path, python: Path) -> tuple[list[Path], int]:
     """Parseable .py files without a pyc (loose files and ``*.hpkg`` archives), plus unparseable skips."""
-    from importlib.util import cache_from_source
+    cache_tag = _interpreter_cache_tag(python)
     missing: list[Path] = []
     unparseable = 0
     for path in root.rglob("*.py"):
         if "__pycache__" in path.parts:
             continue
-        if Path(cache_from_source(path)).exists():
+        pyc = path.parent / "__pycache__" / f"{path.stem}.{cache_tag}.pyc"
+        if pyc.exists():
             continue
         try:
             compile(path.read_bytes(), str(path), "exec")
@@ -163,9 +175,11 @@ def _compileall_command(
     is_windows: bool,
 ) -> list[str]:
     cmd = [str(python), "-I", "-B", "-m", "compileall", "-q", "-f"]
-    # Spawned Windows compileall workers open Lib/__pycache__/*.pyc during startup while
-    # peers os.replace() them, causing WinError 5 when compiling the interpreter's own stdlib.
-    if not (is_windows and is_stdlib):
+    # Spawned compileall workers on Windows silently fail to write most pycs for a
+    # large source tree yet still report success, so stage bytecode serially there.
+    # The stdlib already opted out of parallelism on Windows (WinError 5 on shared
+    # __pycache__); extend that to every payload root on Windows.
+    if not is_windows:
         cmd.extend(["-j", "0"])
     cmd.extend(["--invalidation-mode", "unchecked-hash", str(source_root)])
     return cmd

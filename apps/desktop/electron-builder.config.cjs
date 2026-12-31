@@ -129,7 +129,10 @@ module.exports = {
   // var (local, or a fork without the R2 vars) keep the github provider, which
   // is exactly today's behavior. The store build has no feed at all (the Store
   // owns its distribution and updates).
-  publish: channelRequest ? null : !channel
+  // HERMES_DESKTOP_NO_PUBLISH forces publish: null so the release adapter can
+  // upload artifacts directly to the target release repo (e.g. open-verse-releases)
+  // instead of electron-builder auto-publishing to GITHUB_REPOSITORY.
+  publish: process.env.HERMES_DESKTOP_NO_PUBLISH ? null : channelRequest ? null : !channel
     ? null
     : [
         publicUrl

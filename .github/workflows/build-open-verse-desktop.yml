@@ -1,12 +1,17 @@
-name: Build OPEN-VERSE Desktop (Unsigned)
+name: Build OPEN-VERSE Desktop (Bundled)
 
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag to publish installers to (e.g. v1.0.6)'
+        description: 'Release tag to publish installers to (e.g. v1.0.7)'
         required: true
-        default: 'v1.0.6'
+        default: 'v1.0.7'
+        type: string
+      version:
+        description: 'Application version baked into the installers (e.g. 1.0.7)'
+        required: true
+        default: '1.0.7'
         type: string
 
 permissions:
@@ -16,10 +21,14 @@ concurrency:
   group: build-open-verse-desktop-${{ inputs.tag }}
   cancel-in-progress: false
 
+env:
+  RELEASE_REPO: "cn2-dev/open-verse-releases"
+
 jobs:
   build:
-    name: Build (${{ matrix.platform }})
+    name: Build bundled (${{ matrix.platform }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 360
     strategy:
       fail-fast: false
       matrix:
@@ -28,14 +37,23 @@ jobs:
             os: ubuntu-latest
             builder_args: --linux AppImage --publish never
             artifact_glob: apps/desktop/release/*.AppImage
+            asset_suffix: linux-x86_64.AppImage
           - platform: macos
             os: macos-15
             builder_args: --mac dmg --publish never
             artifact_glob: apps/desktop/release/*.dmg
+            asset_suffix: mac-arm64.dmg
           - platform: windows
             os: windows-latest
             builder_args: --win nsis --publish never
             artifact_glob: apps/desktop/release/*.exe
+            asset_suffix: win-x64.exe
+
+    env:
+      APP_VERSION: ${{ inputs.version }}
+      RELEASE_TAG: ${{ inputs.tag }}
+      HERMES_DESKTOP_VARIANT: bundled
+      HERMES_PAYLOAD_VERSION: ${{ inputs.version }}
 
     steps:
       - name: Checkout repository
@@ -58,50 +76,192 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Free disk space (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $paths = @(
+            'C:\Program Files\Android',
+            'C:\Program Files (x86)\Android',
+            'C:\Program Files\dotnet',
+            'C:\Program Files\Google\Chrome',
+            'C:\Program Files (x86)\Google\Chrome',
+            'C:\Program Files\Mozilla Firefox',
+            'C:\hostedtoolcache\windows\Java_17'
+          )
+          foreach ($p in $paths) {
+            if (Test-Path $p) {
+              Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $p
+            }
+          }
+          Get-PSDrive C | Select-Object Used,Free
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Stage bundled agent payload
+        env:
+          HERMES_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: pnpm --dir apps/desktop run payload
+
       - name: Build desktop renderer and electron main
+        env:
+          HERMES_PYTHON: ${{ steps.python.outputs.python-path }}
         run: pnpm --dir apps/desktop run build
 
-      - name: Package desktop installer (unsigned)
+      - name: Package bundled desktop installer (unsigned)
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
           GH_TOKEN: ${{ github.token }}
+          HERMES_DESKTOP_NO_PUBLISH: '1'
           HERMES_PYTHON: ${{ steps.python.outputs.python-path }}
         run: pnpm --dir apps/desktop run builder ${{ matrix.builder_args }}
 
-      - name: Upload installer artifact
+      - name: Prepare release asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$(ls ${{ matrix.artifact_glob }} | head -n 1)"
+          dest="OPEN-VERSE-${APP_VERSION}-${{ matrix.asset_suffix }}"
+          mv "$src" "$dest"
+          node -e "
+            const fs = require('fs'), crypto = require('crypto'), path = require('path');
+            const file = process.argv[1], out = process.argv[2];
+            const size = fs.statSync(file).size;
+            if (size >= 2147483648) {
+              console.error('::error::' + file + ' exceeds the 2 GiB GitHub release asset limit (' + size + ' bytes)');
+              process.exit(1);
+            }
+            const hash = crypto.createHash('sha256');
+            fs.createReadStream(file).on('data', chunk => hash.update(chunk)).on('end', () => {
+              const line = hash.digest('hex') + '  ' + path.basename(file) + '\n';
+              fs.writeFileSync(out, line);
+              process.stdout.write(line);
+            });
+          " "$dest" "checksums-${{ matrix.platform }}.sha256"
+
+      - name: Publish installer to open-verse-releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if ! gh release view "$RELEASE_TAG" --repo "$RELEASE_REPO" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --repo "$RELEASE_REPO" --target main \
+              --title "OPEN-VERSE $RELEASE_TAG" \
+              --notes "OPEN-VERSE $RELEASE_TAG - bundled desktop installers and mobile apps." || true
+          fi
+          gh release upload "$RELEASE_TAG" "OPEN-VERSE-${APP_VERSION}-${{ matrix.asset_suffix }}" --clobber --repo "$RELEASE_REPO"
+
+      - name: Upload checksum artifact
         uses: actions/upload-artifact@v4
         with:
-          name: open-verse-desktop-${{ matrix.platform }}
-          path: ${{ matrix.artifact_glob }}
+          name: checksum-${{ matrix.platform }}
+          path: checksums-${{ matrix.platform }}.sha256
           if-no-files-found: error
 
-  release:
-    name: Publish GitHub Release
+  publish:
+    name: Publish checksums and update website manifest
     needs: build
     if: needs.build.result == 'success'
     runs-on: ubuntu-latest
     steps:
-      - name: Download all artifacts
+      - name: Download checksum artifacts
         uses: actions/download-artifact@v4
         with:
-          path: dist-artifacts
+          path: checksums
+          pattern: checksum-*
           merge-multiple: true
 
-      - name: Create SHA256SUMS.txt
+      - name: Update SHA256SUMS.txt and website/latest.json
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
+          APP_VERSION: ${{ inputs.version }}
+          RELEASE_TAG: ${{ inputs.tag }}
         run: |
-          cd dist-artifacts
-          sha256sum * > SHA256SUMS.txt
-          cat SHA256SUMS.txt
+          set -euo pipefail
+          curl -fsSL "https://github.com/$RELEASE_REPO/releases/download/$RELEASE_TAG/SHA256SUMS.txt" -o SHA256SUMS.txt || true
+          [ -f SHA256SUMS.txt ] || : > SHA256SUMS.txt
+          python3 - <<'PY'
+          import os
+          import pathlib
 
-      - name: Publish Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ inputs.tag }}
-          name: OPEN-VERSE ${{ inputs.tag }}
-          draft: false
-          prerelease: false
-          generate_release_notes: true
-          files: dist-artifacts/*
+          app = os.environ["APP_VERSION"]
+          names = [
+              f"OPEN-VERSE-{app}-win-x64.exe",
+              f"OPEN-VERSE-{app}-mac-arm64.dmg",
+              f"OPEN-VERSE-{app}-linux-x86_64.AppImage",
+          ]
+          digests = {}
+          for path in pathlib.Path("checksums").glob("*.sha256"):
+              for raw in path.read_text(encoding="utf-8").splitlines():
+                  parts = raw.split(None, 1)
+                  if len(parts) == 2:
+                      name = parts[1].strip().lstrip("*")
+                      if name in names:
+                          digests[name] = parts[0].strip()
+          missing = [name for name in names if name not in digests]
+          if missing:
+              raise SystemExit(f"missing checksums for {missing}")
+
+          kept = []
+          seen = set()
+          for raw in pathlib.Path("SHA256SUMS.txt").read_text(encoding="utf-8").splitlines():
+              if not raw.strip():
+                  continue
+              parts = raw.split(None, 1)
+              if len(parts) == 2:
+                  name = parts[1].strip().lstrip("*")
+                  if name in digests:
+                      if name not in seen:
+                          kept.append(f"{digests[name]}  {name}")
+                          seen.add(name)
+                      continue
+              kept.append(raw.rstrip())
+          for name in names:
+              if name not in seen:
+                  kept.append(f"{digests[name]}  {name}")
+          pathlib.Path("SHA256SUMS.txt").write_text("\n".join(kept) + "\n", encoding="utf-8", newline="\n")
+          PY
+          gh release upload "$RELEASE_TAG" SHA256SUMS.txt --clobber --repo "$RELEASE_REPO"
+
+          gh api "repos/$GITHUB_REPOSITORY/contents/website/latest.json" --jq .content \
+            | tr -d '\n' | base64 -d > site-latest.json
+          SITE_SHA="$(gh api "repos/$GITHUB_REPOSITORY/contents/website/latest.json" --jq .sha)"
+          python3 - <<'PY'
+          import json
+          import os
+          import pathlib
+
+          app = os.environ["APP_VERSION"]
+          tag = os.environ["RELEASE_TAG"]
+          digests = {}
+          for raw in pathlib.Path("SHA256SUMS.txt").read_text(encoding="utf-8").splitlines():
+              parts = raw.split(None, 1)
+              if len(parts) == 2:
+                  digests[parts[1].strip().lstrip("*")] = parts[0].strip()
+          manifest = json.loads(pathlib.Path("site-latest.json").read_text(encoding="utf-8-sig"))
+          platforms = manifest.setdefault("platforms", {})
+          base = f"https://github.com/cn2-dev/open-verse-releases/releases/download/{tag}"
+          mapping = {
+              "windows": f"OPEN-VERSE-{app}-win-x64.exe",
+              "macos": f"OPEN-VERSE-{app}-mac-arm64.dmg",
+              "linux": f"OPEN-VERSE-{app}-linux-x86_64.AppImage",
+          }
+          for key, name in mapping.items():
+              platforms[key] = {
+                  "url": f"{base}/{name}",
+                  "sha256": digests[name],
+                  "version": app,
+              }
+          manifest["version"] = app
+          manifest.setdefault("checksums", {})["url"] = f"{base}/SHA256SUMS.txt"
+          pathlib.Path("site-latest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+          PY
+          CONTENT="$(base64 -w0 site-latest.json)"
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/website/latest.json" \
+            -f message="website: publish bundled desktop v${APP_VERSION} downloads" \
+            -f content="$CONTENT" \
+            -f sha="$SITE_SHA" \
+            -f branch="main" > /dev/null
+          echo "Published bundled desktop v${APP_VERSION} assets and updated website/latest.json."
