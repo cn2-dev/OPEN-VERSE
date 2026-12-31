@@ -127,12 +127,14 @@ export function GoogleAccountGate() {
     $googleSignInPhase.set('idle')
   }, [])
 
-  // Signed in: the gate is open and must not paint over the workspace.
-  if (status.signedIn) {
+  // Signed in (or explicitly in local mode): the gate is open and must not
+  // paint over the workspace.
+  if (status.signedIn || status.localMode) {
     return null
   }
 
-  if (step === 'welcome') {    return (
+  if (step === 'welcome') {
+    return (
       <div className="ovg-gate ovg-gate--welcome" data-testid="google-account-gate">
         <OpenVerseWelcomeScreen onGetStarted={() => setStep('signIn')} />
       </div>

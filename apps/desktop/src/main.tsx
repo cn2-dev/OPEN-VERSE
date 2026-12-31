@@ -150,8 +150,11 @@ if (isTransparentWindow()) {
 // user goes straight to the workspace without a flash of the welcome screen.
 function GoogleAccountRoot({ children }: { children: ReactNode }) {
   const status = useStore($googleAccount)
+  // Browser-hosted Webapp has no main-process Google bridge: never hold it at
+  // a gate it cannot complete. Native Desktop always exposes the bridge.
+  const hasBridge = typeof window !== 'undefined' && Boolean(window.hermesDesktop?.googleAccount)
 
-  if (!status.signedIn && !status.localMode) {
+  if (hasBridge && !status.signedIn && !status.localMode) {
     return <GoogleAccountGate />
   }
 
