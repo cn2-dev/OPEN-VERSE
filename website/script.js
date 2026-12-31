@@ -169,8 +169,10 @@ if (revealItems.length) {
       dot.classList.add('is-live');
       text.textContent = `v${version} is live — Windows, macOS, Linux, Android and iOS installers are published.`;
     } else {
+      const names = { windows: 'Windows', macos: 'macOS', linux: 'Linux', android: 'Android', ios: 'iOS' };
+      const available = ready.map((k) => names[k]).join(', ');
       dot.classList.add('is-building');
-      text.textContent = `v${version} is live for Windows, macOS and Linux — Android and iOS builds coming soon.`;
+      text.textContent = `v${version} is live for ${available}.`;
       // A platform with no published asset must not look clickable.
       ['windows', 'macos', 'linux', 'android', 'ios'].forEach((key) => {
         if (!platforms[key]?.url) {
