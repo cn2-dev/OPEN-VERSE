@@ -1,0 +1,41 @@
+# OPEN-VERSE Mobile Local Agent Configuration
+# This file configures the embedded agent runtime on mobile.
+# It is intentionally separate from hermes-agent/ config files.
+
+app:
+  name: "OPEN-VERSE"
+  package_id: "dev.cn2.openverse"
+  version: "1.0.7"
+  build: 1007
+
+runtime:
+  # Embedded CPython for mobile. Downloaded as a platform-specific AAR / framework,
+  # never compiled from source on the device.
+  python:
+    android_abi: "arm64-v8a"
+    ios_arch: "arm64"
+    version: "3.11"
+  # llama.cpp runs locally for model inference.
+  llama_cpp:
+    android_abi: "arm64-v8a"
+    ios_arch: "arm64"
+    threads: 4
+    context_size: 2048
+
+models:
+  # Models are NOT committed to git. They are downloaded on first launch after
+  # Google sign-in completes, stored in the app's private external files dir.
+  default_model: "openverse-llama-3.2-3b-instruct.Q4_K_M.gguf"
+  model_dir: "${ANDROID_EXTERNAL_FILES}/openverse/models"
+  auto_download: true
+
+gateway:
+  # Mobile can run as a local gateway owner (no desktop required for local agents).
+  mode: "local_owner"
+  # Optional sync to desktop when both are online.
+  sync_to_desktop: false
+
+branding:
+  display_name: "OPEN-VERSE"
+  short_name: "Openverse"
+  provider_text: "Sign in with Openverse"

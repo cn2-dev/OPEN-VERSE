@@ -1,0 +1,19 @@
+pluginManagement {
+  includeBuild("../node_modules/@react-native/gradle-plugin")
+  repositories {
+    // Google's Maven Central mirror. repo.maven.apache.org rate-limits the
+    // shared IPs of hosted CI runners with HTTP 429, which otherwise fails
+    // plugin/classpath resolution before the build even starts.
+    maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }
+    google()
+    mavenCentral()
+    gradlePluginPortal()
+  }
+}
+
+plugins { id("com.facebook.react.settings") }
+extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autolinkLibrariesFromCommand() }
+rootProject.name = 'OPEN-VERSE'
+include ':app'
+include ':hermes'
+project(':hermes').projectDir = new File(rootProject.projectDir, 'hermes')

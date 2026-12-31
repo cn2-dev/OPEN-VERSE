@@ -1,0 +1,48 @@
+diff --git a/node_modules/react-native-gesture-handler/apple/RNGestureHandler.mm b/node_modules/react-native-gesture-handler/apple/RNGestureHandler.mm
+index b79554f..9d242e1 100644
+--- a/node_modules/react-native-gesture-handler/apple/RNGestureHandler.mm
++++ b/node_modules/react-native-gesture-handler/apple/RNGestureHandler.mm
+@@ -491,9 +491,15 @@ static NSHashTable<RNGestureHandler *> *allGestureHandlers;
+       }
+     }
+ 
++#ifdef RCT_NEW_ARCH_ENABLED
++    // RCTViewComponentView only exists in the New Architecture - React-Core
++    // excludes React/Fabric from its sources, so in the old architecture the
++    // class and its header are not shipped at all. Compile the check out
++    // there instead of importing a header that cannot be resolved.
+     if ([view isKindOfClass:[RCTViewComponentView class]]) {
+       return nil;
+     }
++#endif
+ 
+     view = view.superview;
+   }
+diff --git a/node_modules/react-native-gesture-handler/apple/RNGestureHandlerManager.mm b/node_modules/react-native-gesture-handler/apple/RNGestureHandlerManager.mm
+index d9799b3..2773ae1 100644
+--- a/node_modules/react-native-gesture-handler/apple/RNGestureHandlerManager.mm
++++ b/node_modules/react-native-gesture-handler/apple/RNGestureHandlerManager.mm
+@@ -429,7 +429,13 @@ constexpr int NEW_ARCH_NUMBER_OF_ATTACH_RETRIES = 25;
+ #else
+   // In the old architecture, Reanimated overwrites RCTEventDispatcher
+   // with REAEventDispatcher and intercepts all direct events.
+-  [self sendEventForDirectEvent:event];
++  //
++  // 2.32.0 removed the sendEventForDirectEvent: helper but left the
++  // old-architecture call sites behind, so the old architecture no longer
++  // compiles ("no visible @interface declares the selector"). Send the
++  // event through the event dispatcher directly, which is exactly what the
++  // removed helper did.
++  [_eventDispatcher sendEvent:event];
+ #endif // RCT_NEW_ARCH_ENABLED
+ }
+ 
+@@ -448,7 +454,7 @@ constexpr int NEW_ARCH_NUMBER_OF_ATTACH_RETRIES = 25;
+ #ifdef RCT_NEW_ARCH_ENABLED
+   [self sendEventForDeviceEvent:event];
+ #else
+-  [self sendEventForDirectEvent:event];
++  [_eventDispatcher sendEvent:event];
+ #endif // RCT_NEW_ARCH_ENABLED
+ }
+ 

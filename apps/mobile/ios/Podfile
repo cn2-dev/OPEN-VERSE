@@ -1,0 +1,126 @@
+# Resolve react_native_pods.rb with node to allow for hoisting
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "react-native/scripts/react_native_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
+
+platform :ios, min_ios_version_supported
+prepare_react_native_project!
+
+linkage = ENV['USE_FRAMEWORKS']
+if linkage != nil
+  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+  use_frameworks! :linkage => linkage.to_sym
+end
+
+ENV['RCT_NEW_ARCH_ENABLED'] = '0'
+
+target 'AnythingLLM' do
+  config = use_native_modules!
+
+  # Firebase ships Swift pods that cannot be integrated into a static
+  # library build unless they expose Clang modules, so they need modular
+  # headers. A blanket `use_modular_headers!` would also turn on modular
+  # headers for every React Native pod, and RN's own pods share header
+  # directories (React-jsitooling and React-RuntimeCore both use
+  # "react/runtime"), which makes CocoaPods emit two module maps declaring
+  # `module react_runtime`. Clang then rejects the build with
+  # "Redefinition of module 'react_runtime'" or "Umbrella for module
+  # 'react_runtime' already covers this directory".
+  # See facebook/react-native#44502 and expo/expo#29004.
+  # Scoping modular headers to the Firebase / GoogleUtilities chain keeps
+  # Swift happy without touching React Native's own pods.
+  pod 'FirebaseCore', :modular_headers => true
+  pod 'FirebaseCoreExtension', :modular_headers => true
+  pod 'FirebaseCoreInternal', :modular_headers => true
+  pod 'FirebaseCrashlytics', :modular_headers => true
+  pod 'FirebaseInstallations', :modular_headers => true
+  pod 'FirebaseRemoteConfigInterop', :modular_headers => true
+  pod 'FirebaseSessions', :modular_headers => true
+  pod 'GoogleDataTransport', :modular_headers => true
+  pod 'GoogleUtilities', :modular_headers => true
+  pod 'nanopb', :modular_headers => true
+  pod 'PromisesSwift', :modular_headers => true
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  target 'AnythingLLMTests' do
+    inherit! :complete
+    # Pods for testing
+  end
+
+  # Uncomment this line if you're not using auto-linking or if auto-linking causes trouble
+  # pod 'WatermelonDB', path: '../node_modules/@nozbe/watermelondb'
+  
+  # WatermelonDB dependency, should not be needed on modern React Native
+  # (please file an issue if this causes issues for you)
+  # pod 'React-jsi', path: '../node_modules/react-native/ReactCommon/jsi', modular_headers: true
+  
+  # WatermelonDB dependency
+  pod 'simdjson', path: '../node_modules/@nozbe/simdjson', modular_headers: true
+
+  post_install do |installer|
+    # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false,
+      # :ccache_enabled => true
+    )
+
+    # fmt 9.1.0 (vendored by RCT-Folly) fails to compile with Xcode 16+ because
+    # its consteval format-string checks are rejected by the newer Clang.
+    # fmt 9.1.0 has no FMT_USE_CONSTEVAL switch, but it does honour a
+    # pre-defined FMT_CONSTEVAL, so define it as empty to force the runtime
+    # path for every pod.
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |build_config|
+        definitions = build_config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] || ['$(inherited)']
+        definitions = [definitions] if definitions.is_a?(String)
+        definitions << 'FMT_CONSTEVAL=' unless definitions.include?('FMT_CONSTEVAL=')
+        build_config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = definitions
+
+        # The app target and the pods must agree on the deployment target.
+        # React Native 0.81 requires iOS 15.1 and raises every pod to it,
+        # but a target that still says 14.0 makes the linker ask for the
+        # Swift 5.6 back-deployment library - a library Xcode 26 no longer
+        # ships, so the app fails to link with
+        # "Undefined symbols ... __swift_FORCE_LOAD_$_swiftCompatibility56".
+        # Pin every pod to the same version the app is built for.
+        build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
+      end
+    end
+
+    # Belt and braces for pods whose xcconfig drops the definition above: patch
+    # the vendored headers so FMT_CONSTEVAL expands to nothing and the
+    # compile-time checking branch is disabled. Word boundaries keep feature
+    # test macros such as __cpp_consteval intact.
+    fmt_headers = Dir.glob(File.join(installer.sandbox.root, 'fmt', 'include', 'fmt', '*.h'))
+    fmt_headers.each do |header|
+      contents = File.read(header)
+      patched = contents.gsub(/^(\s*#\s*define\s+FMT_CONSTEVAL\s+)consteval\s*$/, '\1')
+      patched = patched.gsub(/^(\s*#\s*define\s+)FMT_HAS_CONSTEVAL\s*$/, '\1FMT_HAS_CONSTEVAL_DISABLED')
+      patched = patched.gsub(/\bconsteval\b/, 'constexpr')
+      next if patched == contents
+      File.write(header, patched)
+    end
+
+    # Xcode 16 fix: add UninstalledProducts to LIBRARY_SEARCH_PATHS for all targets
+    # Xcode 16 places static libraries in UninstalledProducts/ instead of BuildProductsPath/
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |build_config|
+        lib_search_paths = build_config.build_settings['LIBRARY_SEARCH_PATHS'] || ['$(inherited)']
+        lib_search_paths = [lib_search_paths] if lib_search_paths.is_a?(String)
+        uninstalled_path = '$(PODS_CONFIGURATION_BUILD_DIR)/../UninstalledProducts/$(PLATFORM_NAME)'
+        lib_search_paths << uninstalled_path unless lib_search_paths.include?(uninstalled_path)
+        build_config.build_settings['LIBRARY_SEARCH_PATHS'] = lib_search_paths
+      end
+    end
+
+  end
+end

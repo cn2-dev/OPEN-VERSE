@@ -1,0 +1,37 @@
+// Build configuration for OPEN-VERSE Android app
+// Plugin management is handled in settings.gradle via @react-native/gradle-plugin
+// The com.facebook.react.rootproject plugin (applied below) sets up all necessary classpaths
+
+// Configure buildscript classpath for ALL projects (including :app)
+// This must be at the root level so it's available when :app is evaluated
+buildscript {
+    repositories {
+        maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath("io.objectbox:objectbox-gradle-plugin:4.3.0")
+        // Google services and Firebase Crashlytics removed for OPEN-VERSE build (no Firebase project configured)
+        // classpath 'com.google.gms:google-services:4.4.3'
+        // classpath 'com.google.firebase:firebase-crashlytics-gradle:3.0.8'
+    }
+}
+
+plugins {
+    id("com.facebook.react.rootproject")
+}
+
+// Google services, Firebase, and ObjectBox removed for OPEN-VERSE build (no Firebase project configured)
+// ObjectBox is applied at app level only (requires Android/Kotlin/Java plugin)
+
+// Project-wide constants (hardcoded for now - gradle.properties not loaded early enough)
+ext {
+    buildToolsVersion = "36.0.0"
+    minSdkVersion = 24
+    compileSdkVersion = 36
+    targetSdkVersion = 36
+    ndkVersion = "27.1.12297006"
+    kotlinVersion = "2.1.20"
+    objectboxVersion = "4.3.0"
+}

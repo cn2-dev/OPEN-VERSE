@@ -1,0 +1,322 @@
+name: Build OPEN-VERSE Mobile (Android & iOS)
+
+on:
+  # Manual runs only. The mobile apps are built on demand so normal pushes do
+  # not burn CI minutes on a release that is not wanted yet.
+  workflow_dispatch:
+
+concurrency:
+  group: build-open-verse-mobile-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  APP_VERSION: "1.0.7"
+  RELEASE_TAG: "v1.0.7"
+  RELEASE_REPO: "cn2-dev/open-verse-releases"
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install JS Dependencies
+        working-directory: apps/mobile
+        run: |
+          npm install --legacy-peer-deps || yarn install
+
+      - name: Build Android Release APK
+        working-directory: apps/mobile
+        run: |
+          chmod +x android/gradlew
+          # Hosted runners share IPs and Maven Central answers them with HTTP
+          # 429, which fails classpath resolution before the build starts. Add
+          # Google's official Maven Central mirror to every repository list,
+          # including the included React Native plugin build.
+          mkdir -p "$HOME/.gradle/init.d"
+          cat > "$HOME/.gradle/init.d/openverse-mirror.gradle" <<'GRADLE'
+          def MIRROR = "https://maven-central.storage-download.googleapis.com/maven2/"
+          def addMirror = { repos ->
+            repos.maven { url MIRROR; name "openverseGoogleMavenCentral" }
+          }
+          beforeSettings { settings ->
+            addMirror(settings.pluginManagement.repositories)
+          }
+          gradle.beforeProject { project ->
+            addMirror(project.buildscript.repositories)
+            addMirror(project.repositories)
+          }
+          GRADLE
+          # Ship the build with the debug signing key so it installs on any device.
+          sed -i "s/signingConfig signingConfigs.release/signingConfig signingConfigs.debug/g" android/app/build.gradle
+          cd android
+          built=0
+          for attempt in 1 2 3; do
+            if ./gradlew assembleRelease --no-daemon -Porg.gradle.jvmargs='-Xmx2g'; then
+              built=1
+              break
+            fi
+            echo "::warning::Gradle attempt $attempt failed"
+            if [ "$attempt" -lt 3 ]; then
+              sleep $((attempt * 90))
+            fi
+          done
+          if [ "$built" != "1" ]; then
+            echo "::error::Gradle assembleRelease failed after 3 attempts"
+            exit 1
+          fi
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/OPEN-VERSE-${APP_VERSION}.apk"
+
+      - name: Verify OPEN-VERSE branding in APK
+        run: |
+          set -e
+          APK="OPEN-VERSE-${APP_VERSION}.apk"
+          echo "Checking app label and version in resources.arsc..."
+          if ! unzip -p "$APK" resources.arsc | grep -a -q "OPEN-VERSE"; then
+            echo "::error::APK is not branded OPEN-VERSE"
+            exit 1
+          fi
+          if unzip -p "$APK" resources.arsc | grep -a -q "AnythingLLM"; then
+            echo "::error::APK still contains AnythingLLM branding"
+            exit 1
+          fi
+          echo "Branding OK"
+
+      - name: Upload Android APK as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OPEN-VERSE-${{ env.APP_VERSION }}-apk
+          path: OPEN-VERSE-${{ env.APP_VERSION }}.apk
+
+  build-ios:
+    # Unsigned IPA for sideloading / re-signing. Runs independently of Android.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Detect Xcode scheme
+        working-directory: apps/mobile/ios
+        run: |
+          xcodebuild -version
+          echo "Active developer directory: $(xcode-select -p)"
+          echo "=== Available schemes ==="
+          xcodebuild -workspace AnythingLLM.xcworkspace -list
+          echo "=== Available schemes (JSON) ==="
+          xcodebuild -workspace AnythingLLM.xcworkspace -list -json
+
+      - name: Install JS & CocoaPods Dependencies
+        working-directory: apps/mobile
+        run: |
+          npm install --legacy-peer-deps || yarn install
+          cd ios
+          rm -f Podfile.lock
+          # Remove React Native deps that require the New Architecture (unsupported without extra config)
+          node -e "
+            const fs = require('fs');
+            const p = '../package.json';
+            let pkg = JSON.parse(fs.readFileSync(p, 'utf8'));
+            if (pkg.dependencies) {
+              delete pkg.dependencies['react-native-reanimated'];
+              delete pkg.dependencies['react-native-worklets'];
+              fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + '\n');
+            }
+          "
+          # use_native_modules!() without arguments; RN 0.81.6 needs iOS 15.1+
+          sed -i '' 's/use_native_modules!.*/use_native_modules!()/' Podfile
+          sed -i '' 's/platform :ios, .*/platform :ios, '"'"'15.1'"'"'/' Podfile
+          pod install --repo-update
+
+      - name: Build Unsigned iOS Archive & Package IPA
+        working-directory: apps/mobile/ios
+        run: |
+          # Detect scheme name from the workspace
+          SCHEME=$(xcodebuild -workspace AnythingLLM.xcworkspace -list -json | jq -r '.workspace.schemes[0]')
+          echo "Using scheme: $SCHEME"
+          # Xcode 16+ places static libraries in UninstalledProducts during archive.
+          # The path is deterministic based on DerivedData location.
+          UNINSTALLED_PATH="build/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/AnythingLLM/IntermediateBuildFilesPath/UninstalledProducts/iphoneos"
+          BUILD_PRODUCTS_PATH="build/DerivedData/Build/Intermediates.noindex/ArchiveIntermediates/AnythingLLM/BuildProductsPath/Release-iphoneos"
+          # Use the ACTIVE Xcode toolchain instead of a hard-coded version: the
+          # runner's default Xcode moves, and a stale path leaves the linker
+          # unable to find libswiftCompatibility56 / libswiftCompatibilityPacks
+          # that Firebase and other prebuilt pods auto-link.
+          SWIFT_TOOLCHAIN="$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos"
+          echo "Expected UninstalledProducts path: $UNINSTALLED_PATH"
+          echo "Expected BuildProductsPath: $BUILD_PRODUCTS_PATH"
+          echo "Swift toolchain path: $SWIFT_TOOLCHAIN"
+          ls "$SWIFT_TOOLCHAIN" 2>/dev/null | grep -i compatibility || echo "No Swift compatibility libraries in the active toolchain"
+          EXTRA_LIBRARY_PATHS=""
+          if [ ! -f "$SWIFT_TOOLCHAIN/libswiftCompatibility56.a" ] || [ ! -f "$SWIFT_TOOLCHAIN/libswiftCompatibilityPacks.a" ]; then
+            # Xcode 26 dropped these pre-iOS-15 compatibility archives, but
+            # prebuilt Swift pods still auto-link their force-load markers.
+            # The app targets iOS 15.1, where the compatibility shims are not
+            # needed at runtime, so define empty marker symbols in local stub
+            # archives named after the libraries the linker is looking for.
+            STUB_DIR="$(mktemp -d)"
+            cat > "$STUB_DIR/swiftcompat.c" <<'EOF'
+          __attribute__((used)) char openverse_swift_compat_56 = 0;
+          __attribute__((used)) char openverse_swift_compat_packs = 0;
+          __asm__(
+            ".globl __swift_FORCE_LOAD_$_swiftCompatibility56\n"
+            "__swift_FORCE_LOAD_$_swiftCompatibility56 = _openverse_swift_compat_56\n"
+            ".globl __swift_FORCE_LOAD_$_swiftCompatibilityPacks\n"
+            "__swift_FORCE_LOAD_$_swiftCompatibilityPacks = _openverse_swift_compat_packs\n"
+          );
+          EOF
+            xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=15.1 -c "$STUB_DIR/swiftcompat.c" -o "$STUB_DIR/swiftcompat.o"
+            /usr/bin/libtool -static -o "$STUB_DIR/libswiftCompatibility56.a" "$STUB_DIR/swiftcompat.o"
+            cp "$STUB_DIR/libswiftCompatibility56.a" "$STUB_DIR/libswiftCompatibilityPacks.a"
+            EXTRA_LIBRARY_PATHS="$STUB_DIR"
+            echo "Created Swift compatibility stubs in $STUB_DIR"
+          fi
+          # Use -Onone to avoid Swift preview issues and include Swift runtime libraries.
+          xcodebuild -workspace AnythingLLM.xcworkspace -scheme "$SCHEME" -configuration Release \
+            -sdk iphoneos CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
+            -derivedDataPath build/DerivedData \
+            LIBRARY_SEARCH_PATHS="${UNINSTALLED_PATH} ${BUILD_PRODUCTS_PATH} ${SWIFT_TOOLCHAIN} ${EXTRA_LIBRARY_PATHS} $(inherited)" \
+            LD_RUNPATH_SEARCH_PATHS="@executable_path/Frameworks @loader_path/Frameworks $(inherited)" \
+            SWIFT_OPTIMIZATION_LEVEL="-Onone" \
+            -archivePath build/OPEN-VERSE.xcarchive archive
+          mkdir -p build/Payload
+          cp -R build/OPEN-VERSE.xcarchive/Products/Applications/*.app build/Payload/
+          cd build && zip -r "$GITHUB_WORKSPACE/OPEN-VERSE-${APP_VERSION}-ios-unsigned.ipa" Payload
+
+      - name: Upload iOS IPA as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OPEN-VERSE-${{ env.APP_VERSION }}-ios-ipa
+          path: OPEN-VERSE-${{ env.APP_VERSION }}-ios-unsigned.ipa
+
+  publish:
+    name: Publish v${{ env.APP_VERSION }} mobile assets
+    needs: [build-android, build-ios]
+    if: always() && (needs.build-android.result == 'success' || needs.build-ios.result == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Publish APK/IPA to open-verse-releases and update website manifest
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          REPO="$RELEASE_REPO"
+          TAG="$RELEASE_TAG"
+          files=()
+          for name in "OPEN-VERSE-${APP_VERSION}.apk" "OPEN-VERSE-${APP_VERSION}-ios-unsigned.ipa"; do
+            if [ -f "dist/$name" ]; then
+              cp "dist/$name" "./$name"
+              files+=("$name")
+            fi
+          done
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "::error::No mobile artifacts were produced"
+            exit 1
+          fi
+
+          if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "$REPO" --target main \
+              --title "OPEN-VERSE $TAG" \
+              --notes "OPEN-VERSE $TAG - all platforms on the same version." \
+              || echo "::warning::Release $TAG already exists (created by a parallel run)"
+          fi
+          gh release upload "$TAG" "${files[@]}" --clobber --repo "$REPO"
+
+          curl -fsSL "https://github.com/$REPO/releases/download/$TAG/SHA256SUMS.txt" -o SHA256SUMS.txt || true
+          [ -f SHA256SUMS.txt ] || : > SHA256SUMS.txt
+          python3 - <<'PY'
+          import hashlib
+          import os
+
+          app = os.environ["APP_VERSION"]
+          candidates = [
+              f"OPEN-VERSE-{app}.apk",
+              f"OPEN-VERSE-{app}-ios-unsigned.ipa",
+          ]
+          digests = {}
+          for name in candidates:
+              if os.path.exists(name):
+                  with open(name, "rb") as handle:
+                      digests[name] = hashlib.sha256(handle.read()).hexdigest()
+
+          lines = []
+          with open("SHA256SUMS.txt", encoding="utf-8") as handle:
+              for raw in handle:
+                  if raw.strip():
+                      lines.append(raw.rstrip("\n"))
+
+          kept = []
+          seen = set()
+          for line in lines:
+              parts = line.split(None, 1)
+              if len(parts) == 2:
+                  name = parts[1].strip().lstrip("*")
+                  if name in digests:
+                      if name not in seen:
+                          kept.append(f"{digests[name]}  {name}")
+                          seen.add(name)
+                      continue
+              kept.append(line)
+          for name, digest in digests.items():
+              if name not in seen:
+                  kept.append(f"{digest}  {name}")
+          with open("SHA256SUMS.txt", "w", encoding="utf-8", newline="\n") as handle:
+              handle.write("\n".join(kept) + "\n")
+          PY
+          gh release upload "$TAG" SHA256SUMS.txt --clobber --repo "$REPO"
+
+          gh api "repos/$GITHUB_REPOSITORY/contents/website/latest.json" --jq .content \
+            | tr -d '\n' | base64 -d > site-latest.json
+          SITE_SHA="$(gh api "repos/$GITHUB_REPOSITORY/contents/website/latest.json" --jq .sha)"
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+
+          app = os.environ["APP_VERSION"]
+          tag = os.environ["RELEASE_TAG"]
+          with open("site-latest.json", encoding="utf-8-sig") as handle:
+              manifest = json.load(handle)
+          platforms = manifest.setdefault("platforms", {})
+          base = f"https://github.com/cn2-dev/open-verse-releases/releases/download/{tag}"
+          for key, suffix in (("android", ".apk"), ("ios", "-ios-unsigned.ipa")):
+              name = f"OPEN-VERSE-{app}{suffix}"
+              if os.path.exists(name):
+                  with open(name, "rb") as handle:
+                      digest = hashlib.sha256(handle.read()).hexdigest()
+                  platforms[key] = {
+                      "url": f"{base}/{name}",
+                      "sha256": digest,
+                      "version": app,
+                  }
+          with open("site-latest.json", "w", encoding="utf-8") as handle:
+              json.dump(manifest, handle, indent=2)
+              handle.write("\n")
+          PY
+          CONTENT="$(base64 -w0 site-latest.json)"
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/website/latest.json" \
+            -f message="website: publish mobile v${APP_VERSION} Android/iOS downloads" \
+            -f content="$CONTENT" \
+            -f sha="$SITE_SHA" \
+            -f branch="main" > /dev/null
+          echo "Published mobile v${APP_VERSION} assets and updated website/latest.json."
