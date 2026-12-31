@@ -97,7 +97,7 @@ jobs:
           echo "Branding OK"
 
       - name: Upload Android APK as artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: OPEN-VERSE-${{ env.APP_VERSION }}-apk
           path: OPEN-VERSE-${{ env.APP_VERSION }}.apk
@@ -199,7 +199,7 @@ jobs:
           cd build && zip -r "$GITHUB_WORKSPACE/OPEN-VERSE-${APP_VERSION}-ios-unsigned.ipa" Payload
 
       - name: Upload iOS IPA as artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: OPEN-VERSE-${{ env.APP_VERSION }}-ios-ipa
           path: OPEN-VERSE-${{ env.APP_VERSION }}-ios-unsigned.ipa
