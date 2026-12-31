@@ -931,13 +931,16 @@ button { font: inherit; }
 .download-head p { color: var(--muted); font-size: 1rem; }
 
 .dl-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 16px;
 }
 
 .dl-card {
   position: relative;
+  flex: 1 1 280px;
+  max-width: 340px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -991,12 +994,12 @@ button { font: inherit; }
 /* Download buttons wait for the matching release to be published. */
 .btn.is-pending,
 .btn[aria-disabled='true'] {
-  opacity: 0.5;
+  opacity: 0.6;
   pointer-events: none;
-  filter: saturate(0.55);
+  filter: saturate(0.4);
+  white-space: normal;
+  text-align: center;
 }
-
-.btn.is-pending::after { content: ' \2022 Building'; opacity: 0.85; }
 
 .release-note {
   margin-top: 16px;
@@ -1554,6 +1557,7 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
   .hero { margin: 0 -18px; padding: 56px 18px 64px; }
   .nav-inner { padding: 12px 18px; }
   .feature-grid, .dl-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .dl-card { flex-basis: 100%; max-width: none; }
   .download-panel { padding: 34px 20px 32px; border-radius: 20px; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .btn { width: 100%; }

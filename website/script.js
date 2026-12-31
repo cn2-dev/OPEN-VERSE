@@ -170,7 +170,7 @@ if (revealItems.length) {
       text.textContent = `v${version} is live — Windows, macOS, Linux, Android and iOS installers are published.`;
     } else {
       dot.classList.add('is-building');
-      text.textContent = `v${version} is building — ${ready.length} of 5 installers published so far.`;
+      text.textContent = `v${version} is live for Windows, macOS and Linux — Android and iOS builds coming soon.`;
       // A platform with no published asset must not look clickable.
       ['windows', 'macos', 'linux', 'android', 'ios'].forEach((key) => {
         if (!platforms[key]?.url) {
