@@ -158,27 +158,20 @@ if (revealItems.length) {
     const manifest = await res.json();
     const version = (manifest.version || '').replace(/^v/, '');
     const platforms = manifest.platforms || {};
-    const ready = ['windows', 'macos', 'linux', 'android', 'ios'].filter((k) => platforms[k]?.url);
-
     if (!version) {
       text.textContent = 'Release information unavailable.';
       return;
     }
 
-    if (ready.length === 5) {
+    if (platforms.windows?.url) {
       dot.classList.add('is-live');
-      text.textContent = `v${version} is live — Windows, macOS, Linux, Android and iOS installers are published.`;
+      text.textContent = `v${version} is live — Windows installer is published.`;
     } else {
       dot.classList.add('is-building');
-      text.textContent = `v${version} is building — ${ready.length} of 5 installers published so far.`;
-      // A platform with no published asset must not look clickable.
-      ['windows', 'macos', 'linux', 'android', 'ios'].forEach((key) => {
-        if (!platforms[key]?.url) {
-          const btn = document.querySelector(`[data-download="${key}"]`);
-          btn?.classList.add('is-pending');
-          btn?.setAttribute('aria-disabled', 'true');
-        }
-      });
+      text.textContent = `v${version} is building — Windows installer coming soon.`;
+      const btn = document.querySelector('[data-download="windows"]');
+      btn?.classList.add('is-pending');
+      btn?.setAttribute('aria-disabled', 'true');
     }
   } catch {
     text.textContent = 'Release information unavailable — check back shortly.';
