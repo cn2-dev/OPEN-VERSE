@@ -4,18 +4,18 @@
   "releaseNotes": "OPEN-VERSE v1.0.7 - desktop release\n\n- Windows, macOS and Linux desktop installers carry the bundled agent payload\n- Google Sign-In: desktop exchanges the authorization code through the\n  OPEN-VERSE serverless endpoint, which adds the client secret server-side\n- Welcome to OPEN-VERSE: premium cosmic hero and onboarding screen\n- Automatic updates served from cn2-dev/open-verse-releases\n- Android and iOS mobile builds pending v1.0.7 release\n\nSHA256: see SHA256SUMS.txt",
   "platforms": {
     "windows": {
-      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.7/OPEN-VERSE-1.0.7-win64-setup.exe",
-      "sha256": "",
+      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.7/OPEN-VERSE-1.0.7-win-x64.exe",
+      "sha256": "10e3c6b5a21ebb2ad7dbac5d0aa71eb851f319b719f9b16ef8d6315165a14dcf",
       "version": "1.0.7"
     },
     "macos": {
-      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.7/OPEN-VERSE-1.0.7-arm64.dmg",
-      "sha256": "",
+      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.7/OPEN-VERSE-1.0.7-mac-arm64.dmg",
+      "sha256": "ed53df0954819a8789eac3c348fc502b52b10f2e847a0112e4dbb1deaf6fabdd",
       "version": "1.0.7"
     },
     "linux": {
-      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.7/OPEN-VERSE-1.0.7.AppImage",
-      "sha256": "",
+      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.7/OPEN-VERSE-1.0.7-linux-x86_64.AppImage",
+      "sha256": "607caf8bbfd124daae0cafc3ade11ded809486b2fad4541187eccf29afc58d08",
       "version": "1.0.7"
     },
     "android": {
