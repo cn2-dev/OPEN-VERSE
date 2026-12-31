@@ -1,22 +1,3 @@
-/**
- * OPEN-VERSE Google Account Gate — the first-launch flow.
- *
- * An install that has never signed in is held HERE, in TWO steps:
- *
- *   1. the Welcome screen — the coded, full-viewport introduction with the
- *      infinity emblem drawn in SVG and one control;
- *   2. the Google sign-in — the real sign-in, alone on a centered screen.
- *
- * The Google button is never painted beside the Welcome screen. There is one
- * screen, one step at a time, and exactly one live control per screen.
- *
- * The TASKS workspace stays out of reach until a Google account has been
- * chosen in the user's own browser.
- *
- * A returning install has an account, so this screen is not rendered at all —
- * it goes straight to the loading screen and then the workspace.
- */
-
 import { useStore } from '@nanostores/react'
 import { useCallback, useEffect, useState } from 'react'
 
@@ -26,9 +7,7 @@ import {
   $googleAccount,
   $googleSignInError,
   $googleSignInPhase,
-  applyGoogleAccountStatus,
-  signInWithGoogle,
-  signOutOfGoogle,
+  applyGoogleAccountStatus
 } from '@/store/google-account'
 
 import './google-account-gate.css'
@@ -39,19 +18,32 @@ type GateStep = 'welcome' | 'signIn'
 /**
  * The first-launch gate.
  *
- * Rendered only by the shell when there is no signed-in Google account.
- * Main owns the account; the renderer mirrors it. The preload's snapshot
- * arrives before the first paint, and main broadcasts every change after.
+ * An install that has never signed in is held HERE, in TWO steps:
+ *
+ *   1. the Welcome screen — the coded, full-viewport introduction, with the
+ *      infinity emblem drawn in SVG and one control;
+ *   2. the Google sign-in — the real sign-in, alone on a centered screen.
+ *
+ * The Google button is never painted beside the Welcome screen: the old gate
+ * put a baked welcome IMAGE to the left of the sign-in card, which put a fake
+ * "Get Started" button right next to the real one. There is one screen, one
+ * step at a time, and exactly one live control per screen.
+ *
+ * The TASKS workspace stays out of reach until a Google account has been
+ * chosen in the user's own browser.
+ *
+ * A returning install has an account, so this screen is not rendered at all —
+ * it goes straight to the loading screen and then the workspace.
  */
 export function GoogleAccountGate() {
   const status = useStore($googleAccount)
   const phase = useStore($googleSignInPhase)
   const error = useStore($googleSignInError)
+  const [instruction, setInstruction] = useState('')
   const [step, setStep] = useState<GateStep>('welcome')
 
-  const isSignedIn = status?.isAuthenticated === true
-
-  // Main owns the account; the renderer mirrors it.
+  // Main owns the account; the renderer mirrors it. The preload's snapshot
+  // arrives before the first paint, and main broadcasts every change after.
   useEffect(() => {
     let cancelled = false
 
@@ -64,62 +56,103 @@ export function GoogleAccountGate() {
       })
       .catch(() => undefined)
 
+    const unsubscribe = window.hermesDesktop?.googleAccount?.onChanged?.(next => {
+      applyGoogleAccountStatus(next)
+    })
+
+    return () => {
+      cancelled = true
+      unsubscribe?.()
+    }
+  }, [])
+
+  // The operator-facing configuration line, straight from the main process
+  // (it knows the exact key it looked for).
+  useEffect(() => {
+    let cancelled = false
+
+    void window.hermesDesktop?.googleAccount
+      ?.clientIdInstruction?.()
+      .then(text => {
+        if (!cancelled) {
+          setInstruction(text || '')
+        }
+      })
+      .catch(() => undefined)
+
     return () => {
       cancelled = true
     }
   }, [])
 
-  // If an account exists (e.g. sign-in completed in another window), leave the gate.
-  if (isSignedIn) {
-    return null
-  }
+  const signIn = useCallback(async () => {
+    const bridge = window.hermesDesktop?.googleAccount
 
-  const clientIdConfigured = Boolean(
-    window.hermesDesktop?.googleAccount
-      ? true // client ID is checked server-side / by main process at sign-in time
-      : false
-  )
+    if (!bridge) {
+      return
+    }
 
-  const handleGetStarted = useCallback(() => {
-    setStep('signIn')
-  }, [])
+    $googleSignInError.set(null)
+    $googleSignInPhase.set('opening')
 
-  const handleContinueWithGoogle = useCallback(async () => {
-    $googleSignInPhase.set('waiting')
     try {
-      await signInWithGoogle()
-      // On success, the gate should unmount (isSignedIn becomes true).
-    } catch {
-      // signInWithGoogle already sets the error phase; the card renders it.
+      const result = await bridge.signIn()
+
+      if (result?.cancelled) {
+        $googleSignInPhase.set('idle')
+
+        return
+      }
+
+      if (result?.error) {
+        $googleSignInError.set(result.error)
+        $googleSignInPhase.set('error')
+
+        return
+      }
+
+      $googleSignInPhase.set('waiting')
+    } catch (err) {
+      $googleSignInError.set(err instanceof Error ? err.message : String(err))
+      $googleSignInPhase.set('error')
     }
   }, [])
 
-  const handleReopenBrowser = useCallback(() => {
-    // Re-open the browser at the same authorize URL: handled by main process.
-    void window.hermesDesktop.googleAccount.signIn().catch(() => undefined)
+  const reopenBrowser = useCallback(() => {
+    void window.hermesDesktop?.googleAccount?.reopen().catch(() => undefined)
   }, [])
 
-  const handleCancel = useCallback(() => {
-    setStep('welcome')
+  const cancel = useCallback(() => {
+    void window.hermesDesktop?.googleAccount?.cancel().catch(() => undefined)
     $googleSignInPhase.set('idle')
-    $googleSignInError.set(null)
   }, [])
+
+  // Signed in: the gate is open and must not paint over the workspace.
+  if (status.signedIn) {
+    return null
+  }
+
+  if (step === 'welcome') {    return (
+      <div className="ovg-gate ovg-gate--welcome" data-testid="google-account-gate">
+        <OpenVerseWelcomeScreen onGetStarted={() => setStep('signIn')} />
+      </div>
+    )
+  }
 
   return (
-    <section className="ovag-gate" data-testid="google-account-gate">
-      {step === 'welcome' ? (
-        <OpenVerseWelcomeScreen onGetStarted={handleGetStarted} />
-      ) : (
+    <div className="ovg-gate ovg-gate--signin" data-testid="google-account-gate">
+      <div className="ovg-gate-panel">
         <GoogleSignInCard
-          waiting={phase === 'waiting'}
-          opening={phase === 'waiting'}
+          clientIdConfigured={status.clientIdConfigured}
+          clientIdInstruction={instruction}
           error={error}
-          clientIdConfigured={clientIdConfigured}
-          onContinueWithGoogle={handleContinueWithGoogle}
-          onReopenBrowser={handleReopenBrowser}
-          onCancel={handleCancel}
+          onCancel={cancel}
+          onContinueWithGoogle={() => void signIn()}
+          onReopenBrowser={reopenBrowser}
+          opening={phase === 'opening'}
+          waiting={phase === 'waiting'}
         />
-      )}
-    </section>
+      </div>
+    </div>
   )
 }

@@ -6,6 +6,28 @@ export const enBoot = {
     ready: 'Hermes Desktop is ready',
     loadingDesktopHeadline: 'Loading the desktop app...',
     loadingSubtitle: 'It opens here as soon as your agent is ready. This can take a moment.',
+    // The brand splash's Get Started control and the first-run Welcome screen.
+    getStarted: 'Get Started',
+    // The mandatory first-launch Google sign-in.
+    googleSignInTitle: 'Sign in to OPEN-VERSE',
+    googleSignInBody:
+      "Use your Google account. Your browser opens Google's own account chooser — pick any account signed in on this device, or add another one.",
+    googleSignInContinue: 'Sign in with Google',
+    googleSignInOpening: 'Opening Google sign-in in your browser...',
+    googleSignInWaiting: 'Waiting for Google Sign-In in your browser...',
+    googleSignInReopen: 'Re-open browser',
+    googleSignInCancel: 'Cancel',
+    googleSignInConfigTitle: 'Google sign-in is not configured yet',
+    googleSignInConfigBody:
+      'An operator has to set the OAuth Desktop Client ID once for this install:',
+    googleSignInFootnote:
+      "OPEN-VERSE never asks for your Google password. The sign-in happens on Google's own page, in your browser.",
+    googleSignOut: 'Sign out',
+    // The first-run Welcome screen.
+    welcome: {
+      headline: 'One AI Assistant. Infinite Possibilities.',
+      body: 'Chat with documents, search the web, and execute across your devices.'
+    },
     desktopBootFailedWithMessage: message => `Desktop boot failed: ${message}`,
     steps: {
       connectingGateway: 'Connecting live desktop gateway',

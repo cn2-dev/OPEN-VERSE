@@ -5,6 +5,38 @@ export interface BootTranslations {
   loadingDesktopHeadline: string
   /** The quiet line under the loading screen's headline, native Desktop and Webapp alike. */
   loadingSubtitle: string
+  /** The brand splash's Get Started control over the artwork. */
+  getStarted: string
+  /** The first-launch Google sign-in card's heading. */
+  googleSignInTitle: string
+  /** The first-launch Google sign-in card's explanation. */
+  googleSignInBody: string
+  /** The one control that starts the Google sign-in. */
+  googleSignInContinue: string
+  /** The sign-in card's line while the browser is being opened. */
+  googleSignInOpening: string
+  /** The sign-in card's line while the browser round trip is in flight. */
+  googleSignInWaiting: string
+  /** The sign-in card's "open the browser again" control. */
+  googleSignInReopen: string
+  /** The sign-in card's "give up on this attempt" control. */
+  googleSignInCancel: string
+  /** The sign-in card's heading when no OAuth client id is configured. */
+  googleSignInConfigTitle: string
+  /** The sign-in card's explanation of the missing configuration. */
+  googleSignInConfigBody: string
+  /** The sign-in card's footnote (the password never reaches OPEN-VERSE). */
+  googleSignInFootnote: string
+  /** The settings account control. */
+  googleSignOut: string
+  /**
+   * The first-run Welcome screen (step 1 of the first-launch gate): the
+   * promise under the infinity emblem.
+   */
+  welcome: {
+    headline: string
+    body: string
+  }
   desktopBootFailedWithMessage: (message: string) => string
   steps: {
     connectingGateway: string

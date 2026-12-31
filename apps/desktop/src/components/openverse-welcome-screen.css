@@ -1,8 +1,9 @@
 /* The coded first-run Welcome screen.
  *
- * Everything here is drawn: the infinity emblem is SVG, the field is CSS.
- * The screen owns the whole viewport so the first thing a new install shows
- * is the Welcome screen and nothing else.
+ * Everything here is drawn: the infinity emblem is SVG, the field is CSS. The
+ * screen owns the whole viewport (100vw x 100vh) so the first thing a new
+ * install shows is the Welcome screen and nothing else — no side-by-side sign-in
+ * card, no baked screenshot.
  */
 
 .ovw-welcome {
@@ -61,82 +62,102 @@
 
 .ovw-tagline {
   margin: 0;
-  font-size: clamp(0.85rem, 1.4vw, 1.1rem);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(232, 244, 253, 0.6);
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: clamp(0.62rem, 1.2vw, 0.82rem);
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  color: rgba(202, 224, 246, 0.72);
 }
 
-/* The emblem: infinity mark drawn in SVG, scaled with the window. */
+/* The emblem: orbital rings around the infinity mark. */
 
 .ovw-emblem {
-  width: clamp(180px, 34vw, 320px);
-  height: clamp(150px, 28vw, 260px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+  width: min(25rem, 56vw, 44vh);
+  aspect-ratio: 6 / 5;
+  display: grid;
+  place-items: center;
+}
+
+.ovw-emblem::before {
+  content: '';
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(47, 129, 255, 0.26), rgba(255, 77, 109, 0.1) 48%, transparent 70%);
+  filter: blur(16px);
 }
 
 .ovw-emblem-svg {
+  position: relative;
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
 
 .ovw-emblem-ring {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.08);
+  stroke: rgba(150, 200, 255, 0.26);
   stroke-width: 1;
 }
 
-/* The copy: headline + body. */
+.ovw-emblem-mark {
+  filter: drop-shadow(0 0 9px rgba(47, 129, 255, 0.7)) drop-shadow(0 0 26px rgba(255, 77, 109, 0.45));
+}
+
+/* The promise under the emblem. */
 
 .ovw-copy {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
   max-width: 42rem;
 }
 
 .ovw-headline {
   margin: 0;
-  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #ffffff;
+  font-size: clamp(1.25rem, 3.2vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #f2f8ff;
 }
 
 .ovw-body {
   margin: 0;
-  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
   line-height: 1.6;
-  color: rgba(232, 244, 253, 0.85);
+  color: rgba(206, 226, 246, 0.78);
 }
 
-/* The primary CTA: Get Started → Google sign-in. */
+/* The one control: a blue-to-red gradient border. */
 
 .ovw-cta {
-  margin-top: 0.5rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.85rem 1.75rem;
-  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
-  font-weight: 600;
-  color: #05070d;
-  background: #ffffff;
-  border: none;
+  margin-top: 0.35rem;
+  padding: 0.8rem 2.6rem;
+  border: 2px solid transparent;
   border-radius: 999px;
+  background:
+    linear-gradient(#060a14, #060a14) padding-box,
+    linear-gradient(100deg, #2f81ff 0%, #7b5cff 45%, #ff4d6d 100%) border-box;
+  color: #eaf3ff;
+  font-family: inherit;
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
   cursor: pointer;
-  text-decoration: none;
-  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.12);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
 .ovw-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 38px rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 34px rgba(47, 129, 255, 0.32), 0 0 26px rgba(255, 77, 109, 0.2);
+}
+
+.ovw-cta:focus-visible {
+  outline: 2px solid rgba(160, 210, 255, 0.9);
+  outline-offset: 4px;
 }
 
 .ovw-cta:active {

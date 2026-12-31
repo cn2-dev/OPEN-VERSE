@@ -26,15 +26,16 @@ import './store/keep-awake'
 // counters nor bippy reach a shipped renderer.
 import '@/debug/dev-only'
 
+import { useStore } from '@nanostores/react'
 import { QueryClientProvider } from '@tanstack/react-query'
-import { StrictMode } from 'react'
+import { StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { HashRouter } from 'react-router'
 
 import App from './app'
 import { reopenLastChatBeforeRender } from './app/contrib/hooks/use-remembered-navigation'
 import { GoogleAccountGate } from './components/google-account-gate'
-import { initGoogleAccountStore } from './store/google-account'
+import { $googleAccount } from './store/google-account'
 import { scheduleTerminalWorkspacePreload } from './app/right-sidebar/terminal/persistent'
 import { startTerminalFontPrewarm } from './app/right-sidebar/terminal/terminal-font'
 import { installTitlebarBandProperty } from './app/shell/use-touch-titlebar'
@@ -144,41 +145,17 @@ if (isTransparentWindow()) {
 }
 
 // OPEN-VERSE Google Account Gate wrapper: blocks the workspace until a
-// Google account is signed in. Renders the gate when unsigned-in,
-// otherwise the wrapped app.
-function GoogleAccountRoot({ children }: { children: React.ReactNode }) {
-  const [gate, setGate] = React.useState(true)
-  const [ready, setReady] = React.useState(false)
+// Google account is signed in (or the install explicitly chose local mode).
+// The preload snapshot seeds the store before first paint, so a returning
+// user goes straight to the workspace without a flash of the welcome screen.
+function GoogleAccountRoot({ children }: { children: ReactNode }) {
+  const status = useStore($googleAccount)
 
-  React.useEffect(() => {
-    let cancelled = false
-
-    void (async () => {
-      initGoogleAccountStore()
-      try {
-        const status = await window.hermesDesktop?.googleAccount?.status()
-        if (!cancelled) {
-          setReady(true)
-          setGate(!(status?.isAuthenticated === true))
-        }
-      } catch {
-        if (!cancelled) {
-          setReady(true)
-          setGate(true)
-        }
-      }
-    })()
-
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
-  if (!ready) {
-    return null
+  if (!status.signedIn && !status.localMode) {
+    return <GoogleAccountGate />
   }
 
-  return gate ? <GoogleAccountGate /> : children
+  return <>{children}</>
 }
 
 if (winParam === 'overlay') {

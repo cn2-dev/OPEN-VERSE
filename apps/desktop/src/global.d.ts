@@ -340,11 +340,20 @@ declare global {
         // same client through cloudMachinesBridge() (src/app/settings/cloud-machines-state.ts).
         machines?: CloudMachinesBridge
       }
-      // OPEN-VERSE Google Account: system-browser + loopback OAuth + token exchange.
-      googleAccount: {
-        status: () => Promise<{ isAuthenticated: boolean; user: unknown }>
-        signIn: () => Promise<{ accessToken: string; idToken: string; user: unknown }>
-        signOut: () => Promise<void>
+      // The mandatory first-launch Google sign-in. Main owns the account file,
+      // the browser flow and the loopback listener; the renderer only asks and
+      // watches. `snapshot` is main's verdict at preload time, so a returning
+      // user never sees the sign-in card flash before the workspace.
+      googleAccount?: {
+        snapshot: DesktopGoogleAccountStatus | null
+        status: () => Promise<DesktopGoogleAccountStatus>
+        signIn: () => Promise<{ started: boolean; error?: string; cancelled?: boolean }>
+        reopen: () => Promise<{ opened: boolean; error?: string }>
+        cancel: () => Promise<{ cancelled: boolean }>
+        signOut: () => Promise<DesktopGoogleAccountStatus>
+        localMode: () => Promise<DesktopGoogleAccountStatus>
+        clientIdInstruction: () => Promise<string>
+        onChanged: (callback: (status: DesktopGoogleAccountStatus) => void) => () => void
       }
       profile: {
         getDefault: () => Promise<DesktopProfileRoute | null>
@@ -2199,4 +2208,32 @@ export interface HermesSelectPathsOptions {
 export interface BackendExit {
   code: number | null
   signal: string | null
+}
+
+/** The Google identity this install is signed in as (electron/google-account.ts). */
+export interface DesktopGoogleAccount {
+  /** Google's stable account id. */
+  sub: string
+  email: string
+  name: string
+  /** The avatar URL Google serves for this account. */
+  picture: string
+}
+
+/** What the main process knows about the signed-in person. */
+export interface DesktopGoogleAccountStatus {
+  /** Whether this install has a signed-in person. */
+  signedIn: boolean
+  account: DesktopGoogleAccount | null
+  /** Whether this install chose to run WITHOUT an account (local mode). The
+   *  gate opens for either flag; only a real identity clears this one. */
+  localMode: boolean
+  /** Whether an OAuth Desktop Client ID is configured at all. */
+  clientIdConfigured: boolean
+  /** Whether a browser round trip is in flight. */
+  pending: boolean
+  /** The authorize URL of the pending flow ("browser didn't open?" fallback). */
+  authorizeUrl: string | null
+  /** The last failure of the pending (or last) flow, if any. */
+  lastError: string | null
 }

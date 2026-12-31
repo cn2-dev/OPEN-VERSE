@@ -6,6 +6,21 @@ export const deBoot = {
     ready: 'Hermes Desktop ist bereit',
     loadingDesktopHeadline: 'Desktop-App wird geladen…',
     loadingSubtitle: 'Sie öffnet sich hier, sobald Ihr Agent bereit ist. Das kann einen Moment dauern.',
+    getStarted: 'Loslegen',
+    googleSignInTitle: 'Bei OPEN-VERSE anmelden',
+    googleSignInBody:
+      'Verwenden Sie Ihr Google-Konto. Ihr Browser öffnet Googles eigene Kontoauswahl — wählen Sie ein beliebiges auf diesem Gerät angemeldetes Konto oder fügen Sie ein weiteres hinzu.',
+    googleSignInContinue: 'Mit Google fortfahren',
+    googleSignInOpening: 'Google-Anmeldung wird im Browser geöffnet...',
+    googleSignInWaiting: 'Warten auf die Google-Anmeldung im Browser...',
+    googleSignInReopen: 'Browser erneut öffnen',
+    googleSignInCancel: 'Abbrechen',
+    googleSignInConfigTitle: 'Die Google-Anmeldung ist noch nicht konfiguriert',
+    googleSignInConfigBody:
+      'Eine Administratorin oder ein Administrator muss die OAuth-Desktop-Client-ID einmal für diese Installation setzen:',
+    googleSignInFootnote:
+      'OPEN-VERSE fragt nie nach Ihrem Google-Passwort. Die Anmeldung findet auf Googles eigener Seite in Ihrem Browser statt.',
+    googleSignOut: 'Abmelden',
     desktopBootFailedWithMessage: message => `Desktop-Start fehlgeschlagen: ${message}`,
     steps: {
       connectingGateway: 'Live-Desktop-Gateway wird verbunden',

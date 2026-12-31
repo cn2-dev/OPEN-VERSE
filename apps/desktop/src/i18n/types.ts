@@ -1088,6 +1088,9 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
       prestageTitle: string
       prestageDesc: string
       prestageFailed: string
+      googleAccountTitle?: string
+      googleAccount?: string
+      signOut?: string
     }
     config: {
       minimizeToTrayTitle: string

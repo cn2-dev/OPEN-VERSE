@@ -6,6 +6,21 @@ export const ruBoot = {
     ready: 'Hermes Desktop готов',
     loadingDesktopHeadline: 'Загрузка десктопного приложения…',
     loadingSubtitle: 'Оно откроется здесь, как только ваш агент будет готов. Это может занять некоторое время.',
+    getStarted: 'Начать',
+    googleSignInTitle: 'Войдите в OPEN-VERSE',
+    googleSignInBody:
+      'Используйте учётную запись Google. Браузер откроет собственный выбор аккаунтов Google — выберите любой аккаунт, уже выполнивший вход на этом устройстве, или добавьте другой.',
+    googleSignInContinue: 'Продолжить с Google',
+    googleSignInOpening: 'Открываем вход через Google в браузере...',
+    googleSignInWaiting: 'Ожидание входа через Google в браузере...',
+    googleSignInReopen: 'Открыть браузер снова',
+    googleSignInCancel: 'Отмена',
+    googleSignInConfigTitle: 'Вход через Google ещё не настроен',
+    googleSignInConfigBody:
+      'Администратор должен один раз задать OAuth Desktop Client ID для этой установки:',
+    googleSignInFootnote:
+      'OPEN-VERSE никогда не запрашивает пароль Google. Вход выполняется на странице Google в вашем браузере.',
+    googleSignOut: 'Выйти',
     desktopBootFailedWithMessage: message => `Не удалось запустить приложение: ${message}`,
     steps: {
       connectingGateway: 'Подключение к шлюзу',

@@ -426,7 +426,20 @@ import {
   waitForManagedUpdateOperations
 } from './managed-ssh-update'
 import { registerMcpOauthCallbackIpc } from './mcp-oauth-callback-ipc'
+import {
+  clearLocalMode,
+  clearStoredGoogleAccount,
+  googleClientIdInstruction,
+  readLocalMode,
+  readStoredGoogleAccount,
+  resolveGoogleClientId,
+  resolveGoogleClientSecret,
+  resolveGoogleTokenExchangeUrl,
+  writeLocalMode,
+  writeStoredGoogleAccount
+} from './google-account'
 import { registerGoogleAccountIpc } from './google-account-ipc'
+import { createGoogleSignIn } from './google-sign-in'
 import { isMediaCapturePermission } from './media-capture-permission'
 import { createMediaProtocolHandler, MEDIA_PROTOCOL, mediaProtocolDownloadName } from './media-protocol'
 import { fetchLocalMedia } from './media-range'
@@ -15713,8 +15726,62 @@ registerGitIpc({ primaryProfileKey, resolveGhBinary, resolveGitBinary, root: HER
 // Client-side loopback callback for MCP OAuth against remote backends.
 registerMcpOauthCallbackIpc()
 
-// OPEN-VERSE Google Account: system-browser + loopback OAuth + token exchange.
-registerGoogleAccountIpc(ipcMain)
+// The mandatory first-launch Google sign-in (google-account.ts,
+// google-sign-in.ts, google-account-ipc.ts).
+//
+// Main owns the account file, the browser round trip and the loopback
+// listener; the renderer only asks and watches. The account is stored in
+// `<hermes home>/account.json` and holds the PROFILE only - never a token.
+let broadcastGoogleAccount: () => void = () => undefined
+
+const googleSignIn = createGoogleSignIn({
+  openExternal: url => shell.openExternal(url),
+  clientId: () => resolveGoogleClientId({ hermesHome: HERMES_HOME }),
+  // OPTIONAL. Sent alongside the PKCE verifier only when this install
+  // configured one for a direct exchange. Google rejects a secret-less
+  // exchange with "client_secret is missing", so the default path goes
+  // through the server-side exchange below.
+  clientSecret: () => resolveGoogleClientSecret({ hermesHome: HERMES_HOME }),
+  // OPTIONAL. When set, the auth code is exchanged through this serverless
+  // endpoint instead of directly with Google - the secret lives server-side.
+  tokenExchangeUrl: () => resolveGoogleTokenExchangeUrl({ hermesHome: HERMES_HOME }),
+  storeAccount: account => {
+    writeStoredGoogleAccount(HERMES_HOME, account)
+    // A real identity supersedes the local-mode flag, so a later sign-out
+    // returns this install to the gate instead of leaving it half-identified.
+    clearLocalMode(HERMES_HOME)
+    rememberLog(`[google] signed in as ${account.email}`)
+  },
+  clearAccount: () => {
+    clearStoredGoogleAccount(HERMES_HOME)
+    rememberLog('[google] signed out')
+  },
+  readAccount: () => readStoredGoogleAccount(HERMES_HOME),
+  localMode: () => readLocalMode(HERMES_HOME),
+  enterLocalMode: () => {
+    writeLocalMode(HERMES_HOME)
+    rememberLog('[google] continuing locally, without a Google account')
+  },
+  rememberLog,
+  onChanged: () => {
+    broadcastGoogleAccount()
+  }
+})
+
+const googleAccountIpc = registerGoogleAccountIpc(ipcMain, {
+  signIn: googleSignIn,
+  windows: () => BrowserWindow.getAllWindows(),
+  clientIdInstruction: googleClientIdInstruction
+})
+
+broadcastGoogleAccount = googleAccountIpc.broadcast
+
+// The preload reads the account's verdict SYNCHRONOUSLY, before the first
+// paint: a returning user must never see the sign-in card flash before the
+// workspace. No reply means "not signed in", which the gate holds on.
+ipcMain.on('hermes:google-account:status-sync', event => {
+  event.returnValue = googleSignIn.status()
+})
 
 // Embedded terminal PTY host (hermes:terminal:*) — see terminal-ipc.ts.
 const terminalIpc = registerTerminalIpc({

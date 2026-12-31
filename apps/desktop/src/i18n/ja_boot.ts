@@ -6,6 +6,21 @@ export const jaBoot = {
     ready: 'Hermes Desktop の準備ができました',
     loadingDesktopHeadline: 'デスクトップアプリを読み込み中…',
     loadingSubtitle: 'エージェントの準備ができ次第、ここに表示されます。少し時間がかかることがあります。',
+    getStarted: 'はじめる',
+    googleSignInTitle: 'OPEN-VERSE にサインイン',
+    googleSignInBody:
+      'Google アカウントを使用します。ブラウザーが Google のアカウント選択画面を開きます。この端末でサインイン済みのアカウントを選ぶか、別のアカウントを追加してください。',
+    googleSignInContinue: 'Google で続行',
+    googleSignInOpening: 'ブラウザーで Google サインインを開いています...',
+    googleSignInWaiting: 'ブラウザーでの Google サインインを待っています...',
+    googleSignInReopen: 'ブラウザーをもう一度開く',
+    googleSignInCancel: 'キャンセル',
+    googleSignInConfigTitle: 'Google サインインはまだ設定されていません',
+    googleSignInConfigBody:
+      'このインストール用に OAuth デスクトップクライアント ID を一度設定する必要があります:',
+    googleSignInFootnote:
+      'OPEN-VERSE が Google のパスワードを尋ねることは決してありません。サインインはブラウザーの Google のページで行われます。',
+    googleSignOut: 'サインアウト',
     desktopBootFailedWithMessage: message => `デスクトップの起動に失敗しました: ${message}`,
     steps: {
       connectingGateway: 'ライブデスクトップゲートウェイに接続中',

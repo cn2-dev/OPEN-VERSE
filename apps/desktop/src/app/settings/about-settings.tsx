@@ -1,6 +1,7 @@
 import { useStore } from '@nanostores/react'
 import { type ReactElement, useEffect, useState } from 'react'
 
+import { GoogleAccountRow } from '@/components/google-account-row'
 import { UpdateStatusCard, VersionBundleNotice, VersionHero } from '@/components/update-status'
 import { hasVersionDetailRows, VersionDetails } from '@/components/version-details'
 import type { DesktopVersionInfo } from '@/global'
@@ -25,8 +26,6 @@ import { packagedUpdateChannel, sourceUpdateChannel, sourceUpdateTrack } from '@
 
 import { MachineVersionList } from './machine-version-rows'
 import { SectionHeading, SettingsContent, ToggleRow } from './primitives'
-import { $googleAccount, signInWithGoogle, signOutOfGoogle } from '@/store/google-account'
-import { GoogleSignInCard } from '@/components/google-sign-in-card'
 import {
   SettingsCard,
   SettingsDisclosure,
@@ -171,7 +170,7 @@ function RedesignAbout({ clientOwned, includeUninstall, remote, showBackend, ver
         />
         <SettingsGroup title={t.settings.about.googleAccountTitle}>
           <SettingsCard>
-            <GoogleAccountSettingsRow />
+            <GoogleAccountRow />
           </SettingsCard>
         </SettingsGroup>
         {(hasClientChannel || hasBackendChannel || hasPrestage) && (
@@ -232,61 +231,5 @@ function PrestageUpdatesRow(): ReactElement | null {
   )
 }
 
-/** Google Account row in Settings: shows the signed-in profile or a sign-in card. */
-function GoogleAccountSettingsRow(): ReactElement {
-  const { t } = useI18n()
-  const account = useStore($googleAccount)
-
-  const isSignedIn = account?.isAuthenticated === true
-  const user = account?.user as { name?: string; email?: string; picture?: string } | undefined
-
-  const handleSignIn = async () => {
-    try {
-      await signInWithGoogle()
-    } catch {
-      // signInWithGoogle sets the error phase; the card renders it if needed.
-    }
-  }
-
-  const handleSignOut = async () => {
-    try {
-      await signOutOfGoogle()
-    } catch {
-      // sign-out errors are non-fatal
-    }
-  }
-
-  if (isSignedIn) {
-    return (
-      <div className="flex items-center gap-3">
-        {user?.picture && (
-          <img
-            src={user.picture}
-            alt={user.name ?? 'Account avatar'}
-            className="w-8 h-8 rounded-full"
-            loading="lazy"
-          />
-        )}
-        <div>
-          <div className="font-medium">{user?.name ?? t.settings.about.googleAccount}</div>
-          <div className="text-xs text-muted-foreground">{user?.email ?? ''}</div>
-        </div>
-        <button
-          className="btn btn-sm btn-destructive"
-          onClick={handleSignOut}
-          type="button"
-        >
-          {t.settings.about.signOut}
-        </button>
-      </div>
-    )
-  }
-
-  return (
-    <GoogleSignInCard
-      waiting={false}
-      clientIdConfigured={true}
-      onContinueWithGoogle={handleSignIn}
-    />
-  )
-}
+// Google Account row lives in `@/components/google-account-row`; it mirrors
+// the account owned by the main process and offers sign-out.

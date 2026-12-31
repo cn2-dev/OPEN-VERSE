@@ -1,15 +1,3 @@
-/**
- * OPEN-VERSE Google Sign-In Card — mandatory first-launch sign-in.
- *
- * The account is chosen in the USER'S OWN browser: the button opens Google's
- * own account chooser (prompt=select_account), so every Google account already
- * signed into that browser is offered, plus "Use another account". Nothing
- * here is a hardcoded identity, and no email or name is ever guessed.
- *
- * While the browser round trip is in flight the card says so plainly and
- * offers the two honest ways forward: open the browser again, or cancel.
- */
-
 import { useI18n } from '@/i18n'
 import { cn } from '@/lib/utils'
 
@@ -34,7 +22,7 @@ export interface GoogleSignInCardProps {
   onCancel?: () => void
 }
 
-/** Google's own mark — four colours, drawn in SVG so no brand asset is fetched. */
+/** Google's own mark — four colours, drawn here so no brand asset is fetched. */
 function GoogleMark() {
   return (
     <svg aria-hidden="true" className="ovg-google-mark" viewBox="0 0 48 48">
@@ -58,6 +46,17 @@ function GoogleMark() {
   )
 }
 
+/**
+ * The mandatory first-launch Google sign-in.
+ *
+ * The account is chosen in the USER'S OWN browser: the button opens Google's
+ * own account chooser (`prompt=select_account`), so every Google account
+ * already signed into that browser is offered, plus "Use another account".
+ * Nothing here is a hardcoded identity, and no email or name is ever guessed.
+ *
+ * While the browser round trip is in flight the card says so plainly and
+ * offers the two honest ways forward: open the browser again, or cancel.
+ */
 export function GoogleSignInCard({
   waiting = false,
   opening = false,
@@ -70,55 +69,61 @@ export function GoogleSignInCard({
 }: GoogleSignInCardProps) {
   const { t } = useI18n()
 
+  const busy = waiting || opening
+
   return (
-    <section className={cn('ovg-card', waiting && 'ovg-waiting', error && 'ovg-error')}>
-      <div className="ovg-header">
-        <GoogleMark />
-        <span className="ovg-wordmark">Sign in with Google</span>
-      </div>
+    <section className="ovg-card" data-testid="google-sign-in-card">
+      <h2 className="ovg-title">{t.boot.googleSignInTitle}</h2>
+      <p className="ovg-body">{t.boot.googleSignInBody}</p>
 
-      {clientIdConfigured === false && (
-        <div className="ovg-config-notice">
-          <p>Google OAuth client ID is not configured on this install.</p>
-          {clientIdInstruction && <code className="ovg-config-code">{clientIdInstruction}</code>}
+      {clientIdConfigured ? null : (
+        <div className="ovg-config" data-testid="google-sign-in-config">
+          <p className="ovg-config-title">{t.boot.googleSignInConfigTitle}</p>
+          <p className="ovg-config-body">{t.boot.googleSignInConfigBody}</p>
+          {clientIdInstruction ? <code className="ovg-config-code">{clientIdInstruction}</code> : null}
         </div>
       )}
 
-      {error && (
-        <div className="ovg-error-banner">
-          <span className="ovg-error-icon">⚠</span>
-          <span className="ovg-error-message">{error}</span>
+      {busy ? (
+        <div className="ovg-waiting" role="status">
+          <span aria-hidden="true" className="ovg-spinner" />
+          <span>
+            {opening ? t.boot.googleSignInOpening : t.boot.googleSignInWaiting}
+          </span>
         </div>
-      )}
+      ) : null}
+
+      {error ? (
+        <p className="ovg-error" role="alert">
+          {error}
+        </p>
+      ) : null}
 
       <div className="ovg-actions">
-        {!waiting && !opening ? (
-          <button className="ovg-btn ovg-btn-google" onClick={onContinueWithGoogle} type="button" disabled={!clientIdConfigured}>
-            {opening ? 'Opening browser…' : 'Continue with Google'}
-          </button>
-        ) : (
-          <button className="ovg-btn ovg-btn-google ovg-btn-loading" disabled>
-            {opening ? 'Opening browser…' : 'Signing in…'}
-          </button>
-        )}
+        <button
+          className="ovg-google-button"
+          disabled={busy || !clientIdConfigured}
+          onClick={onContinueWithGoogle}
+          type="button"
+        >
+          <GoogleMark />
+          <span>{t.boot.googleSignInContinue}</span>
+        </button>
 
-        {waiting && onReopenBrowser && (
-          <button className="ovg-btn ovg-btn-outline" onClick={onReopenBrowser} type="button">
-            Open browser again
+        {busy && onReopenBrowser ? (
+          <button className="ovg-secondary-button" onClick={onReopenBrowser} type="button">
+            {t.boot.googleSignInReopen}
           </button>
-        )}
+        ) : null}
 
-        {waiting && onCancel && (
-          <button className="ovg-btn ovg-btn-outline" onClick={onCancel} type="button">
-            Cancel
+        {busy && onCancel ? (
+          <button className="ovg-secondary-button" onClick={onCancel} type="button">
+            {t.boot.googleSignInCancel}
           </button>
-        )}
+        ) : null}
       </div>
 
-      <p className="ovg-footer">
-        Your Google profile (name, email, picture) is stored on this machine
-        only. Chats may sync to your private Google Drive appDataFolder.
-      </p>
+      <p className={cn('ovg-footnote', busy && 'ovg-footnote--busy')}>{t.boot.googleSignInFootnote}</p>
     </section>
   )
 }

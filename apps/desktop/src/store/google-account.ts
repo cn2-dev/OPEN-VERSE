@@ -1,114 +1,104 @@
-/**
- * OPEN-VERSE Google Account store (nanostore).
- *
- * Mirrors the Google account state from the main process into the renderer.
- * The desktop adapter (account/desktop.js) calls setSession() after the main
- * process returns tokens; this store re-broadcasts that state to components.
- */
-
+import type { DesktopGoogleAccountStatus } from '@/global'
 import { atom } from 'nanostores'
 
-import {
-  setSession,
-  signOut as coreSignOut,
-  switchAccount as coreSwitchAccount,
-  isAuthenticated,
-  getCurrentUser,
-  getAccessToken,
-  getIdToken,
-  onAuthChange,
-} from '../../../../account/auth-core.js'
+/**
+ * The Google identity this install is signed in as.
+ *
+ * The account is owned by the MAIN process (it reads `<hermes home>/account.json`
+ * and runs the browser sign-in); the renderer keeps a mirror so the gate can
+ * render without a round trip on every frame. The mirror is refreshed from
+ * main's broadcast and from the preload's synchronous snapshot, so a returning
+ * user never sees the sign-in card flash before the workspace.
+ */
+export type GoogleAccount = NonNullable<DesktopGoogleAccountStatus['account']>
 
-export const $googleAccount = atom<{ isAuthenticated: boolean; user: unknown } | null>(null)
-export const $googleSignInPhase = atom<'idle' | 'waiting' | 'error'>('idle')
+/** The state the sign-in card shows. */
+export type GoogleSignInPhase = 'idle' | 'opening' | 'waiting' | 'error'
+
+export const EMPTY_GOOGLE_ACCOUNT_STATUS: DesktopGoogleAccountStatus = {
+  signedIn: false,
+  account: null,
+  localMode: false,
+  clientIdConfigured: false,
+  pending: false,
+  authorizeUrl: null,
+  lastError: null
+}
+
+export const $googleAccount = atom<DesktopGoogleAccountStatus>(EMPTY_GOOGLE_ACCOUNT_STATUS)
+
+/**
+ * Main's verdict BEFORE the first paint.
+ *
+ * The preload reads it synchronously (the same pattern as the local skin and
+ * the machine's UI preferences), so seeding the atom here is what keeps a
+ * returning user from seeing the sign-in card flash before the workspace.
+ */
+const preloadSnapshot: DesktopGoogleAccountStatus | null =
+  typeof window === 'undefined' ? null : (window.hermesDesktop?.googleAccount?.snapshot ?? null)
+
+if (preloadSnapshot) {
+  $googleAccount.set(preloadSnapshot)
+}
+
+/** What the sign-in card is doing right now. */
+export const $googleSignInPhase = atom<GoogleSignInPhase>('idle')
+
+/** The last sign-in failure, shown in the card. */
 export const $googleSignInError = atom<string | null>(null)
 
 /**
- * Apply a status update from the main process.
+ * Adopt main's truth.
+ *
+ * A signed-in account always clears the error. A flow that ended in a failure
+ * carries the reason in `lastError`; that reason is shown once and then the
+ * card returns to its idle state, so a stale failure never sticks around after
+ * the user retries.
  */
-export function applyGoogleAccountStatus(status: { isAuthenticated: boolean; user: unknown }) {
-  $googleAccount.set(status)
-}
+export function applyGoogleAccountStatus(status: Partial<DesktopGoogleAccountStatus> | null | undefined): void {
+  if (!status) {
+    return
+  }
 
-/**
- * Set the authenticated session (called by the desktop adapter after token exchange).
- */
-export function setGoogleSession({ user, accessToken, idToken }: { user: unknown; accessToken: string; idToken?: string }) {
-  setSession({ user, accessToken, idToken: idToken ?? '' })
-  $googleAccount.set({ isAuthenticated: true, user })
-  $googleSignInPhase.set('idle')
-  $googleSignInError.set(null)
-}
+  $googleAccount.set({
+    ...$googleAccount.get(),
+    ...status
+  })
 
-/**
- * Clear the signed-in session.
- */
-export function clearGoogleSession() {
-  coreSignOut()
-  $googleAccount.set({ isAuthenticated: false, user: null })
-  $googleSignInPhase.set('idle')
-  $googleSignInError.set(null)
-}
+  if (status.signedIn) {
+    $googleSignInError.set(null)
 
-/**
- * Sign in with Google via the main process IPC.
- */
-export async function signInWithGoogle() {
-  $googleSignInPhase.set('waiting')
-  $googleSignInError.set(null)
+    if ($googleSignInPhase.get() !== 'idle') {
+      $googleSignInPhase.set('idle')
+    }
 
-  try {
-    const result = await window.hermesDesktop.googleAccount.signIn()
-    setGoogleSession({
-      user: result.user ?? null,
-      accessToken: result.accessToken,
-      idToken: result.idToken,
-    })
-    return result
-  } catch (err) {
-    const message = err instanceof Error ? err.message : String(err)
-    $googleSignInPhase.set('error')
-    $googleSignInError.set(message)
-    throw err
+    return
+  }
+
+  if (status.lastError) {
+    $googleSignInError.set(status.lastError)
+
+    if ($googleSignInPhase.get() !== 'error') {
+      $googleSignInPhase.set('error')
+    }
   }
 }
 
-/**
- * Sign out of Google.
- */
-export async function signOutOfGoogle() {
-  try {
-    await window.hermesDesktop.googleAccount.signOut()
-  } catch {
-    // ignore revocation errors; local clear still happens
-  }
-  clearGoogleSession()
+/** The account, or null when this install has never signed in. */
+export function googleAccount(): GoogleAccount | null {
+  return $googleAccount.get().account
 }
 
 /**
- * Re-auth / switch Google account.
+ * Whether the TASKS workspace may open.
+ *
+ * The gate is deliberately narrow: an install that has an account is free to
+ * work, and so is an install that explicitly chose local mode — either flag
+ * is a decision this machine made. An install that has neither is held at the
+ * welcome screen: that is the product rule, not a loading state.
  */
-export async function switchGoogleAccount({ user, accessToken, idToken }: { user: unknown; accessToken: string; idToken?: string }) {
-  coreSwitchAccount({ user, accessToken: accessToken ?? '', idToken: idToken ?? '' })
-  $googleAccount.set({ isAuthenticated: true, user })
-  $googleSignInPhase.set('idle')
-  $googleSignInError.set(null)
-}
+export function googleSignInRequired(): boolean {
+  const status = $googleAccount.get()
 
-// Expose core read-only helpers for components.
-export {
-  isAuthenticated,
-  getCurrentUser,
-  getAccessToken,
-  getIdToken,
-  onAuthChange,
-}
-
-// Initialize: mirror main-process status on mount.
-export function initGoogleAccountStore() {
-  if (typeof window !== 'undefined' && window.hermesDesktop?.googleAccount) {
-    void window.hermesDesktop.googleAccount.status().then(status => {
-      applyGoogleAccountStatus(status)
-    }).catch(() => undefined)
-  }
+  return !status.signedIn && !status.localMode
 }

@@ -1,20 +1,28 @@
-/**
- * OPEN-VERSE Welcome Screen — first-run hero.
- *
- * CODE, not a picture of one. Every mark is live HTML/CSS/SVG: the copy is
- * the app's own copy, the emblem scales with the window, and there is
- * exactly ONE control (Get Started → Google sign-in).
- *
- * Step 1 of the first-run flow. Step 2 is the Google sign-in gate, which
- * is never painted beside this screen.
- */
+import { useI18n } from '@/i18n'
+
+import './openverse-welcome-screen.css'
 
 export interface OpenVerseWelcomeScreenProps {
-  /** The primary control: begin the first-run flow (leads to Google sign-in). */
+  /** The primary control: begin the first-run flow. */
   onGetStarted: () => void
 }
 
+/**
+ * The first-run Welcome screen — CODE, not a picture of one.
+ *
+ * The old gate put a baked PNG (a screenshot of a welcome screen, complete with
+ * its own painted "Get Started" button) beside the Google sign-in card. The
+ * image could not be translated, it could not be re-laid-out for a narrow
+ * window, and it put a second, fake button next to the real one. This screen
+ * replaces it: every mark is live HTML/CSS/SVG, so the copy is the app's own
+ * copy, the emblem scales with the window, and there is exactly ONE control.
+ *
+ * Step 1 of the first-run flow. Step 2 is the Google sign-in, and the Google
+ * button is never painted beside this screen.
+ */
 export function OpenVerseWelcomeScreen({ onGetStarted }: OpenVerseWelcomeScreenProps) {
+  const { t } = useI18n()
+
   return (
     <section className="ovw-welcome" data-testid="openverse-welcome-screen">
       <header className="ovw-header">
@@ -39,12 +47,15 @@ export function OpenVerseWelcomeScreen({ onGetStarted }: OpenVerseWelcomeScreenP
             </radialGradient>
           </defs>
 
+          {/* The core glow the emblem sits in. */}
           <circle cx="120" cy="100" fill="url(#ovw-emblem-core)" r="96" />
 
+          {/* The orbital rings. */}
           <ellipse className="ovw-emblem-ring" cx="120" cy="100" rx="96" ry="34" />
           <ellipse className="ovw-emblem-ring" cx="120" cy="100" rx="96" ry="34" transform="rotate(60 120 100)" />
           <ellipse className="ovw-emblem-ring" cx="120" cy="100" rx="96" ry="34" transform="rotate(-60 120 100)" />
 
+          {/* The infinity mark: the left loop blue, the right loop red, a silver finish. */}
           <path
             className="ovw-emblem-mark"
             d="M78,100 C78,68 108,68 120,100 C132,132 162,132 162,100 C162,68 132,68 120,100 C108,132 78,132 78,100"
@@ -58,15 +69,12 @@ export function OpenVerseWelcomeScreen({ onGetStarted }: OpenVerseWelcomeScreenP
       </div>
 
       <div className="ovw-copy">
-        <h2 className="ovw-headline">Welcome to OPEN-VERSE</h2>
-        <p className="ovw-body">
-          Your personal AI universe. Desktop host on Windows, macOS and Linux —
-          sign in with your Google account and pick up anywhere.
-        </p>
+        <h2 className="ovw-headline">{t.boot.welcome.headline}</h2>
+        <p className="ovw-body">{t.boot.welcome.body}</p>
       </div>
 
       <button className="ovw-cta" onClick={onGetStarted} type="button">
-        Get Started
+        {t.boot.getStarted}
       </button>
     </section>
   )

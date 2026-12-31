@@ -48,7 +48,7 @@ describe('ToolServiceLogo', () => {
     expect(screen.getByTestId('fallback-glyph')).toBeTruthy()
   })
 
-  it('renders the Nous BrandMark (light + dark) for Hermes-native session and agent tools', () => {
+  it('renders the OPEN-VERSE BrandMark (light + dark) for Hermes-native session and agent tools', () => {
     const { container } = render(
       <ToolServiceLogo fallback={fallback} subject={{ hermes: true, name: 'hermes', title: 'Hermes' }} />
     )
@@ -57,8 +57,8 @@ describe('ToolServiceLogo', () => {
     expect(wrap?.getAttribute('data-service-logo')).toBe('hermes')
     const imgs = [...(wrap?.querySelectorAll('img') ?? [])]
     expect(imgs).toHaveLength(2)
-    expect(imgs[0]?.getAttribute('src')).toContain('nous-girl.png')
-    expect(imgs[1]?.getAttribute('src')).toContain('nous-girl-dark.png')
+    expect(imgs[0]?.getAttribute('src')).toContain('openverse-mark.png')
+    expect(imgs[1]?.getAttribute('src')).toContain('openverse-mark-dark.png')
     expect(screen.queryByTestId('fallback-glyph')).toBeNull()
   })
 

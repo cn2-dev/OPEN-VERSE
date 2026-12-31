@@ -6,6 +6,21 @@ export const frBoot = {
     ready: 'Hermes Desktop est prêt',
     loadingDesktopHeadline: 'Chargement de l’app de bureau…',
     loadingSubtitle: 'Elle s’ouvre ici dès que votre agent est prêt. Cela peut prendre un moment.',
+    getStarted: 'Commencer',
+    googleSignInTitle: 'Connectez-vous à OPEN-VERSE',
+    googleSignInBody:
+      'Utilisez votre compte Google. Votre navigateur ouvre le sélecteur de comptes de Google : choisissez un compte déjà connecté sur cet appareil, ou ajoutez-en un autre.',
+    googleSignInContinue: 'Continuer avec Google',
+    googleSignInOpening: 'Ouverture de la connexion Google dans votre navigateur...',
+    googleSignInWaiting: 'En attente de la connexion Google dans votre navigateur...',
+    googleSignInReopen: 'Rouvrir le navigateur',
+    googleSignInCancel: 'Annuler',
+    googleSignInConfigTitle: 'La connexion Google n’est pas encore configurée',
+    googleSignInConfigBody:
+      'Un administrateur doit définir une fois l’identifiant client OAuth Desktop pour cette installation :',
+    googleSignInFootnote:
+      'OPEN-VERSE ne demande jamais votre mot de passe Google. La connexion a lieu sur la page de Google, dans votre navigateur.',
+    googleSignOut: 'Se déconnecter',
     desktopBootFailedWithMessage: message => `Échec du démarrage : ${message}`,
     steps: {
       connectingGateway: 'Connexion au gateway desktop',

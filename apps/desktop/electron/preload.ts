@@ -60,6 +60,11 @@ const localSkin = ipcRenderer.sendSync('hermes:skin:local')
 // a preference set in another window or in this machine's Webapp paints at once.
 const uiPreferencesSnapshot = ipcRenderer.sendSync('hermes:ui-preferences:snapshot')
 
+// The Google account, read before the first paint: a returning user must not
+// see the sign-in card flash before the workspace. Main owns the account file;
+// this is only a snapshot of its verdict at preload time.
+const googleAccountSnapshot = ipcRenderer.sendSync('hermes:google-account:status-sync')
+
 // Remember notifications even while the renderer is still booting with an old descriptor.
 const endedLogins = new Set<string>()
 const logoutListeners = new Set<(id: string) => void>()
@@ -416,10 +421,26 @@ contextBridge.exposeInMainWorld('hermesDesktop', {
     discover: () => ipcRenderer.invoke('hermes:cloud:discover'),
     agentSignIn: (dashboardUrl, agentId) => ipcRenderer.invoke('hermes:cloud:agent-sign-in', dashboardUrl, agentId)
   },
+  // The mandatory first-launch Google sign-in. Main owns the account file, the
+  // browser round trip and the loopback listener; the renderer only asks and
+  // watches. `snapshot` is main's verdict at preload time, so a returning user
+  // never sees the sign-in card flash before the workspace.
   googleAccount: {
+    snapshot: googleAccountSnapshot && typeof googleAccountSnapshot === 'object' ? googleAccountSnapshot : null,
     status: () => ipcRenderer.invoke('hermes:google-account:status'),
     signIn: () => ipcRenderer.invoke('hermes:google-account:sign-in'),
-    signOut: () => ipcRenderer.invoke('hermes:google-account:sign-out')
+    reopen: () => ipcRenderer.invoke('hermes:google-account:reopen'),
+    cancel: () => ipcRenderer.invoke('hermes:google-account:cancel'),
+    signOut: () => ipcRenderer.invoke('hermes:google-account:sign-out'),
+    // "Continue without signing in": enter local mode (main persists the choice).
+    localMode: () => ipcRenderer.invoke('hermes:google-account:local-mode'),
+    clientIdInstruction: () => ipcRenderer.invoke('hermes:google-account:client-id-instruction'),
+    onChanged: (callback: (status: unknown) => void) => {
+      const listener = (_event: Electron.IpcRendererEvent, status: unknown) => callback(status)
+      ipcRenderer.on('hermes:google-account:changed', listener)
+
+      return () => ipcRenderer.removeListener('hermes:google-account:changed', listener)
+    }
   },
   profile: {
     getDefault: () => ipcRenderer.invoke('hermes:profile:default:get'),

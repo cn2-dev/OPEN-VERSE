@@ -6,6 +6,21 @@ export const esBoot = {
     ready: 'Hermes Desktop está listo',
     loadingDesktopHeadline: 'Cargando la app de escritorio…',
     loadingSubtitle: 'Se abrirá aquí en cuanto tu agente esté listo. Esto puede tardar un momento.',
+    getStarted: 'Empezar',
+    googleSignInTitle: 'Inicia sesión en OPEN-VERSE',
+    googleSignInBody:
+      'Usa tu cuenta de Google. El navegador abre el selector de cuentas de Google: elige cualquiera de las cuentas que ya están conectadas en este dispositivo o añade otra.',
+    googleSignInContinue: 'Continuar con Google',
+    googleSignInOpening: 'Abriendo el inicio de sesión de Google en el navegador...',
+    googleSignInWaiting: 'Esperando el inicio de sesión de Google en el navegador...',
+    googleSignInReopen: 'Volver a abrir el navegador',
+    googleSignInCancel: 'Cancelar',
+    googleSignInConfigTitle: 'El inicio de sesión de Google aún no está configurado',
+    googleSignInConfigBody:
+      'Un administrador debe definir una vez el Client ID de OAuth de escritorio para esta instalación:',
+    googleSignInFootnote:
+      'OPEN-VERSE nunca pide tu contraseña de Google. El inicio de sesión ocurre en la página de Google, dentro de tu navegador.',
+    googleSignOut: 'Cerrar sesión',
     desktopBootFailedWithMessage: message => `Falló el arranque del escritorio: ${message}`,
     steps: {
       connectingGateway: 'Conectando el gateway de escritorio en vivo',

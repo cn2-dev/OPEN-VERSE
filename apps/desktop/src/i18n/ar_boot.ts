@@ -8,6 +8,21 @@ export const arBoot = {
     ready: 'Hermes Desktop جاهز',
     loadingDesktopHeadline: 'جارٍ تحميل تطبيق سطح المكتب...',
     loadingSubtitle: 'سيُفتح هنا بمجرد أن يصبح وكيلك جاهزًا. قد يستغرق هذا لحظة.',
+    getStarted: 'ابدأ',
+    googleSignInTitle: 'سجّل الدخول إلى OPEN-VERSE',
+    googleSignInBody:
+      'استخدم حساب Google الخاص بك. يفتح متصفحك قائمة اختيار حسابات Google — اختر أي حساب مسجّل الدخول على هذا الجهاز، أو أضف حسابًا آخر.',
+    googleSignInContinue: 'المتابعة باستخدام Google',
+    googleSignInOpening: 'جارٍ فتح تسجيل الدخول عبر Google في المتصفح...',
+    googleSignInWaiting: 'في انتظار تسجيل الدخول عبر Google في المتصفح...',
+    googleSignInReopen: 'إعادة فتح المتصفح',
+    googleSignInCancel: 'إلغاء',
+    googleSignInConfigTitle: 'لم يتم إعداد تسجيل الدخول عبر Google بعد',
+    googleSignInConfigBody:
+      'يجب على المسؤول ضبط معرّف عميل OAuth لسطح المكتب مرة واحدة لهذا التثبيت:',
+    googleSignInFootnote:
+      'لا يطلب OPEN-VERSE كلمة مرور Google أبدًا. يتم تسجيل الدخول في صفحة Google نفسها داخل متصفحك.',
+    googleSignOut: 'تسجيل الخروج',
     desktopBootFailedWithMessage: message => `فشل تشغيل سطح المكتب: ${message}`,
     steps: {
       connectingGateway: 'جار الاتصال ببوابة سطح المكتب',

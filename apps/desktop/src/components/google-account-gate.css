@@ -1,13 +1,41 @@
-/* OPEN-VERSE Google Account Gate container. */
+/* The first-launch gate: the two-step first-run flow.
+ *
+ * Step 1 is the coded Welcome screen (openverse-welcome-screen.css owns its
+ * layout); step 2 is the Google sign-in card alone, centered. The old gate put
+ * the welcome artwork beside the card in a two-column grid, which is what put a
+ * fake "Get Started" button next to the real sign-in. There is no split here.
+ */
 
-.ovag-gate {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  width: 100vw;
-  background: #05070d;
+.ovg-gate {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-connecting, 1200) + 10);
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 3vh 4vw;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 42%, rgba(76, 194, 255, 0.07), transparent 70%),
+    #060a14;
   color: #e8f4fd;
   font-family: var(--dt-font-sans, system-ui, sans-serif);
+}
+
+/* Step 1: the Welcome screen owns the whole viewport. */
+.ovg-gate--welcome {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Step 2: the sign-in card, alone and centered. */
+.ovg-gate--signin {
+  overflow: auto;
+}
+
+.ovg-gate-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  justify-self: center;
+  width: min(27rem, 92vw);
 }
