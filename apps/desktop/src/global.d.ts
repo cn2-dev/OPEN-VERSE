@@ -340,6 +340,12 @@ declare global {
         // same client through cloudMachinesBridge() (src/app/settings/cloud-machines-state.ts).
         machines?: CloudMachinesBridge
       }
+      // OPEN-VERSE Google Account: system-browser + loopback OAuth + token exchange.
+      googleAccount: {
+        status: () => Promise<{ isAuthenticated: boolean; user: unknown }>
+        signIn: () => Promise<{ accessToken: string; idToken: string; user: unknown }>
+        signOut: () => Promise<void>
+      }
       profile: {
         getDefault: () => Promise<DesktopProfileRoute | null>
         setDefault: (route: DesktopProfileRoute) => Promise<DesktopProfileRoute>

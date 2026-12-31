@@ -1,0 +1,13 @@
+/* OPEN-VERSE Google Account Gate container. */
+
+.ovag-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100vw;
+  background: #05070d;
+  color: #e8f4fd;
+  font-family: var(--dt-font-sans, system-ui, sans-serif);
+}

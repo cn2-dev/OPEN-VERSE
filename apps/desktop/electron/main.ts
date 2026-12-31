@@ -426,6 +426,7 @@ import {
   waitForManagedUpdateOperations
 } from './managed-ssh-update'
 import { registerMcpOauthCallbackIpc } from './mcp-oauth-callback-ipc'
+import { registerGoogleAccountIpc } from './google-account-ipc'
 import { isMediaCapturePermission } from './media-capture-permission'
 import { createMediaProtocolHandler, MEDIA_PROTOCOL, mediaProtocolDownloadName } from './media-protocol'
 import { fetchLocalMedia } from './media-range'
@@ -15711,6 +15712,9 @@ registerGitIpc({ primaryProfileKey, resolveGhBinary, resolveGitBinary, root: HER
 
 // Client-side loopback callback for MCP OAuth against remote backends.
 registerMcpOauthCallbackIpc()
+
+// OPEN-VERSE Google Account: system-browser + loopback OAuth + token exchange.
+registerGoogleAccountIpc(ipcMain)
 
 // Embedded terminal PTY host (hermes:terminal:*) — see terminal-ipc.ts.
 const terminalIpc = registerTerminalIpc({

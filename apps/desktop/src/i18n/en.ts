@@ -1286,7 +1286,10 @@ export const en: Translations = {
       channel: enUpdateChannel,
       prestageTitle: 'Prepare updates in the background',
       prestageDesc: 'Download and stage app updates while Hermes runs so restarting takes seconds.',
-      prestageFailed: 'Could not save background update setting'
+      prestageFailed: 'Could not save background update setting',
+      googleAccountTitle: 'Google Account',
+      googleAccount: 'Google Account',
+      signOut: 'Sign out'
     },
     config: {
       minimizeToTrayTitle: 'Minimize to tray',

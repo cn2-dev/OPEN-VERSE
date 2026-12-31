@@ -134,10 +134,10 @@ export interface FirstTimeCopy {
 
 const en: FirstTimeCopy = {
   splash: {
-    eyebrow: 'Hermes Agent',
-    title: 'Welcome to Hermes',
+    eyebrow: 'OPEN-VERSE',
+    title: 'Welcome to OPEN-VERSE',
     subtitle: 'Give it a task. It learns how you work and keeps going while you’re away.',
-    listLabel: 'What Hermes does',
+    listLabel: 'What OPEN-VERSE does',
     placeNames: { connections: 'Connections' },
     lines: {
       chats: {
@@ -149,7 +149,7 @@ const en: FirstTimeCopy = {
         example: 'e.g. a research agent that knows your industry'
       },
       routines: {
-        line: 'Set it once. Hermes keeps checking.',
+        line: 'Set it once. OPEN-VERSE keeps checking.',
         example: 'e.g. a table for 2 opening up, a sold-out item back in stock'
       },
       connections: {
@@ -159,11 +159,11 @@ const en: FirstTimeCopy = {
     },
     style: {
       title: 'Select your style',
-      line: 'Theme and choose your Hermes artwork.',
+      line: 'Theme and choose your OPEN-VERSE artwork.',
       action: 'Make it yours'
     },
     theme: {
-      eyebrow: 'Your Hermes',
+      eyebrow: 'Your OPEN-VERSE',
       title: 'Make it yours',
       subtitle: 'Give it a task. It learns how you work and keeps going while you’re away.',
       back: 'Back',
@@ -197,11 +197,11 @@ const en: FirstTimeCopy = {
     },
     ready: 'Ready to get started?',
     footnote: 'Click anywhere in the nav to close. Find this again in notifications.',
-    signUp: 'Sign up',
+    signUp: 'Sign in with Google',
     lookAround: 'Look around',
     start: 'Let’s get to work',
     webApp: {
-      title: 'Hermes works in your browser too',
+      title: 'OPEN-VERSE works in your browser too',
       body: 'Open your cloud machine’s agents from any browser, even your phone.',
       open: 'Open in browser',
       dismiss: 'Dismiss'
@@ -210,25 +210,25 @@ const en: FirstTimeCopy = {
   tray: {
     signUp: {
       title: 'Ready to get started?',
-      description: 'Your own Hermes, set up in about a minute.',
-      action: 'Sign up to start'
+      description: 'Your own OPEN-VERSE, set up in about a minute.',
+      action: 'Sign in with Google to start'
     },
     meet: {
-      title: 'Meet Hermes',
+      title: 'Meet OPEN-VERSE',
       description: 'See what your agent can do.',
       action: 'Open'
     },
     checkIn: {
-      title: 'How’s Hermes going so far?',
+      title: 'How’s OPEN-VERSE going so far?',
       description: 'Keep going with what works, or try something new.',
       action: 'Open'
     }
   },
   landing: {
-    title: 'Welcome to Hermes Agent',
-    titlePortal: 'Welcome to Hermes Portal',
-    signUp: 'Sign up to start',
-    placeholderIdeas: 'Give Hermes a task',
+    title: 'Welcome to OPEN-VERSE',
+    titlePortal: 'Welcome to OPEN-VERSE',
+    signUp: 'Sign in with Google to start',
+    placeholderIdeas: 'Ask OPEN-VERSE anything',
     placeholderRetired: 'Give your agent a task',
     back: 'Welcome back.',
     subtitleRetired: 'What would you like your agent to work on?',
@@ -236,16 +236,16 @@ const en: FirstTimeCopy = {
     awayLine: 'Your chats and Library are here whenever you need them.',
   },
   account: {
-    title: 'Create an Account',
-    body: 'Access 200+ cutting-edge models and built-in tools.'
+    title: 'Google Account',
+    body: 'Sign in with your Google account to sync chats and memory across devices.'
   },
   held: {
     you: 'You',
-    hermes: 'Hermes',
+    hermes: 'OPEN-VERSE',
     justNow: 'Just now',
     title: 'I can do that',
-    body: 'Sign up and I’ll start on it right away. Your own agent will be ready in about a minute.',
-    signUp: 'Sign up to start'
+    body: 'Sign in with Google and I’ll start on it right away. Your own agent will be ready in about a minute.',
+    signUp: 'Sign in with Google'
   },
   recovery: {
     eyebrow: 'Sign in / Recovery',
@@ -254,11 +254,11 @@ const en: FirstTimeCopy = {
     subtitle: 'The sign-in window closed before we could finish.',
     listLabel: 'Where signing in stands',
     account: 'Your account',
-    accountLine: 'One account for Hermes and Nous',
+    accountLine: 'One Google account for OPEN-VERSE',
     unverified: 'Unverified',
     request: 'Your request',
     saved: 'Saved',
-    opening: 'Opening Hermes',
+    opening: 'Opening OPEN-VERSE',
     openingLine: 'This should only take a moment',
     waiting: 'Waiting',
     tryAgain: 'Try again',
@@ -268,7 +268,7 @@ const en: FirstTimeCopy = {
   },
   checkIn: {
     eyebrow: 'Return visit / Check in',
-    title: 'How’s Hermes going so far?',
+    title: 'How\'s OPEN-VERSE going so far?',
     subtitle: 'Keep going with what works, or try something new.',
     listLabel: 'Things to try',
     video: 'Turn a video into a page',

@@ -1,5 +1,5 @@
 /* ============================================================================
-   OPEN-VERSE theme bootstrap (v2.0.8)
+   OPEN-VERSE theme bootstrap (v1.0.7)
    Runs synchronously in <head> before the stylesheet paints so the saved
    theme (cosmic = default, slate) is applied on the very first frame.
    Shared key with the in-app theme selector: `openverse-theme` (kept in

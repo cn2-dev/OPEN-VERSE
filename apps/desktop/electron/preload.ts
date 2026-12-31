@@ -416,6 +416,11 @@ contextBridge.exposeInMainWorld('hermesDesktop', {
     discover: () => ipcRenderer.invoke('hermes:cloud:discover'),
     agentSignIn: (dashboardUrl, agentId) => ipcRenderer.invoke('hermes:cloud:agent-sign-in', dashboardUrl, agentId)
   },
+  googleAccount: {
+    status: () => ipcRenderer.invoke('hermes:google-account:status'),
+    signIn: () => ipcRenderer.invoke('hermes:google-account:sign-in'),
+    signOut: () => ipcRenderer.invoke('hermes:google-account:sign-out')
+  },
   profile: {
     getDefault: () => ipcRenderer.invoke('hermes:profile:default:get'),
     setDefault: (route: DesktopProfileRoute) => ipcRenderer.invoke('hermes:profile:default:set', route),

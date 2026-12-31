@@ -33,6 +33,8 @@ import { HashRouter } from 'react-router'
 
 import App from './app'
 import { reopenLastChatBeforeRender } from './app/contrib/hooks/use-remembered-navigation'
+import { GoogleAccountGate } from './components/google-account-gate'
+import { initGoogleAccountStore } from './store/google-account'
 import { scheduleTerminalWorkspacePreload } from './app/right-sidebar/terminal/persistent'
 import { startTerminalFontPrewarm } from './app/right-sidebar/terminal/terminal-font'
 import { installTitlebarBandProperty } from './app/shell/use-touch-titlebar'
@@ -141,6 +143,44 @@ if (isTransparentWindow()) {
   document.head.appendChild(transparent)
 }
 
+// OPEN-VERSE Google Account Gate wrapper: blocks the workspace until a
+// Google account is signed in. Renders the gate when unsigned-in,
+// otherwise the wrapped app.
+function GoogleAccountRoot({ children }: { children: React.ReactNode }) {
+  const [gate, setGate] = React.useState(true)
+  const [ready, setReady] = React.useState(false)
+
+  React.useEffect(() => {
+    let cancelled = false
+
+    void (async () => {
+      initGoogleAccountStore()
+      try {
+        const status = await window.hermesDesktop?.googleAccount?.status()
+        if (!cancelled) {
+          setReady(true)
+          setGate(!(status?.isAuthenticated === true))
+        }
+      } catch {
+        if (!cancelled) {
+          setReady(true)
+          setGate(true)
+        }
+      }
+    })()
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  if (!ready) {
+    return null
+  }
+
+  return gate ? <GoogleAccountGate /> : children
+}
+
 if (winParam === 'overlay') {
   void import('./app/pet-overlay/overlay-root').then(({ mountPetOverlay }) => mountPetOverlay())
 } else if (winParam === 'quick') {
@@ -179,7 +219,9 @@ if (winParam === 'overlay') {
                     both freeze for seconds despite the main thread being free.
                     Disabling transitions makes navigate() commit at default priority. */}
                   <HashRouter useTransitions={false}>
-                    <App />
+                    <GoogleAccountRoot>
+                      <App />
+                    </GoogleAccountRoot>
                   </HashRouter>
                 </RootTooltipProvider>
               </HapticsProvider>

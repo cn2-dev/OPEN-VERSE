@@ -1,0 +1,144 @@
+/* The coded first-run Welcome screen.
+ *
+ * Everything here is drawn: the infinity emblem is SVG, the field is CSS.
+ * The screen owns the whole viewport so the first thing a new install shows
+ * is the Welcome screen and nothing else.
+ */
+
+.ovw-welcome {
+  width: 100vw;
+  height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.4vh, 1.75rem);
+  padding: clamp(1.5rem, 5vh, 3.5rem) clamp(1.25rem, 6vw, 4rem);
+  text-align: center;
+  color: #e8f4fd;
+  font-family: var(--dt-font-sans, system-ui, sans-serif);
+  background:
+    radial-gradient(ellipse 52% 42% at 50% 44%, rgba(47, 129, 255, 0.15), transparent 70%),
+    radial-gradient(ellipse 38% 30% at 50% 46%, rgba(255, 77, 109, 0.09), transparent 72%),
+    #060a14;
+  overflow: hidden;
+}
+
+/* The header: WELCOME TO / OPEN-VERSE / THINK • SEARCH • EXECUTE. */
+
+.ovw-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ovw-eyebrow {
+  margin: 0;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: clamp(0.6rem, 1.05vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-transform: uppercase;
+  color: rgba(122, 200, 255, 0.9);
+}
+
+.ovw-brand {
+  margin: 0;
+  font-size: clamp(2.1rem, 7.4vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  background: linear-gradient(100deg, #eaf4ff 0%, #ffffff 38%, #b9d4ff 70%, #ffd7de 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 46px rgba(120, 180, 255, 0.28);
+}
+
+.ovw-tagline {
+  margin: 0;
+  font-size: clamp(0.85rem, 1.4vw, 1.1rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(232, 244, 253, 0.6);
+}
+
+/* The emblem: infinity mark drawn in SVG, scaled with the window. */
+
+.ovw-emblem {
+  width: clamp(180px, 34vw, 320px);
+  height: clamp(150px, 28vw, 260px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ovw-emblem-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ovw-emblem-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1;
+}
+
+/* The copy: headline + body. */
+
+.ovw-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 42rem;
+}
+
+.ovw-headline {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.ovw-body {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  line-height: 1.6;
+  color: rgba(232, 244, 253, 0.85);
+}
+
+/* The primary CTA: Get Started → Google sign-in. */
+
+.ovw-cta {
+  margin-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  font-weight: 600;
+  color: #05070d;
+  background: #ffffff;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ovw-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 38px rgba(255, 255, 255, 0.18);
+}
+
+.ovw-cta:active {
+  transform: translateY(0);
+}

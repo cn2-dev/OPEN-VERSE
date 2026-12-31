@@ -1,0 +1,185 @@
+/* OPEN-VERSE Google Sign-In Card. */
+
+.ovg-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+  color: #e8f4fd;
+  font-family: var(--dt-font-sans, system-ui, sans-serif);
+  background:
+    radial-gradient(ellipse 52% 42% at 50% 40%, rgba(47, 129, 255, 0.12), transparent 70%),
+    radial-gradient(ellipse 38% 30% at 50% 48%, rgba(255, 77, 109, 0.08), transparent 72%),
+    #060a14;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.ovg-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ovg-google-mark {
+  width: 32px;
+  height: 32px;
+}
+
+.ovg-wordmark {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+/* Configuration notice (when client ID is not set). */
+
+.ovg-config-notice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: rgba(255, 77, 109, 0.1);
+  border: 1px solid rgba(255, 77, 109, 0.25);
+  color: #ffb8b8;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.ovg-config-code {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.8rem;
+  color: #ffd7de;
+  overflow-wrap: break-word;
+}
+
+/* Error banner. */
+
+.ovg-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: rgba(255, 77, 109, 0.1);
+  border: 1px solid rgba(255, 77, 109, 0.25);
+  color: #ffb8b8;
+  font-size: 0.9rem;
+}
+
+.ovg-error-icon {
+  font-size: 1.1rem;
+}
+
+.ovg-error-message {
+  flex: 1;
+}
+
+/* Action buttons. */
+
+.ovg-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.ovg-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+.ovg-btn-google {
+  background: #ffffff;
+  color: #05070d;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.ovg-btn-google:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.ovg-btn-google:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.ovg-btn-google:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ovg-btn-outline {
+  background: transparent;
+  color: #e8f4fd;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ovg-btn-outline:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ovg-btn-outline:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ovg-btn-loading {
+  color: transparent !important;
+}
+
+.ovg-btn-loading::after {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(5, 7, 13, 0.3);
+  border-top-color: #05070d;
+  border-radius: 50%;
+  animation: ovg-spin 0.8s linear infinite;
+}
+
+@keyframes ovg-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Footer copy. */
+
+.ovg-footer {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: rgba(232, 244, 253, 0.55);
+  line-height: 1.5;
+}
+
+.ovg-footer code {
+  color: #b9d4ff;
+}
+
+/* Waiting state: slightly dim non-loading controls. */
+
+.ovg-waiting .ovg-btn-google:not(.ovg-btn-loading) {
+  opacity: 0.6;
+}
+
+.ovg-error .ovg-btn-google {
+  opacity: 0.9;
+}
