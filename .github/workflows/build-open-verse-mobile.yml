@@ -205,7 +205,7 @@ jobs:
           path: OPEN-VERSE-${{ env.APP_VERSION }}-ios-unsigned.ipa
 
   publish:
-    name: Publish v${{ env.APP_VERSION }} mobile assets
+    name: Publish v1.0.7 mobile assets
     needs: [build-android, build-ios]
     if: always() && (needs.build-android.result == 'success' || needs.build-ios.result == 'success')
     runs-on: ubuntu-latest
