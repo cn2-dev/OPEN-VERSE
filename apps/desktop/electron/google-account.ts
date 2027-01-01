@@ -364,6 +364,15 @@ export function localModePath(hermesHome: string): string {
 }
 
 /**
+ * Schema version of the local-mode marker.
+ *
+ * v1.0.7 makes Welcome -> Google sign-in mandatory on every desktop launch.
+ * Markers written before that gate existed (unversioned `{"localMode": true}`)
+ * are stale state from an older build and must NOT open the gate silently.
+ */
+const LOCAL_MODE_SCHEMA_VERSION = 2
+
+/**
  * Whether this install chose to run WITHOUT a Google account.
  *
  * The choice is the "$0 local-first" promise's escape hatch: an offline or
@@ -377,7 +386,13 @@ export function readLocalMode(hermesHome: string): boolean {
   try {
     const raw: unknown = JSON.parse(fs.readFileSync(localModePath(hermesHome), 'utf8'))
 
-    return Boolean(raw && typeof raw === 'object' && !Array.isArray(raw) && (raw as Record<string, unknown>).localMode === true)
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      return false
+    }
+
+    const record = raw as Record<string, unknown>
+
+    return record.localMode === true && record.version === LOCAL_MODE_SCHEMA_VERSION
   } catch {
     return false
   }
@@ -392,7 +407,11 @@ export function writeLocalMode(hermesHome: string): void {
   const temp = `${file}.tmp`
 
   fs.mkdirSync(path.dirname(file), { recursive: true })
-  fs.writeFileSync(temp, `${JSON.stringify({ localMode: true, chosenAt: Date.now() }, null, 2)}\n`, { mode: 0o600 })
+  fs.writeFileSync(
+    temp,
+    `${JSON.stringify({ localMode: true, version: LOCAL_MODE_SCHEMA_VERSION, chosenAt: Date.now() }, null, 2)}\n`,
+    { mode: 0o600 }
+  )
   fs.renameSync(temp, file)
 
   try {

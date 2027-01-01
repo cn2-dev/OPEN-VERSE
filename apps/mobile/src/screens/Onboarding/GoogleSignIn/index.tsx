@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Image,
   Linking,
   StyleSheet,
   Text,
@@ -134,6 +135,16 @@ export default function GoogleSignInScreen() {
     return (
       <SafeView scrollable={false} containerClassNames="flex-1 bg-[#060a14]" safeAreaStyle={{ backgroundColor: '#060a14' }}>
         <View style={styles.signInContainer}>
+          <View style={styles.brandBlock} testID="google-sign-in-brand">
+            <Image
+              source={require('@/assets/openverse-infinity-icon.png')}
+              style={styles.brandMark}
+              resizeMode="contain"
+            />
+            <Text style={styles.brandWordmark}>
+              OPEN-<Text style={styles.brandAccent}>VERSE</Text>
+            </Text>
+          </View>
           <View style={styles.signInHeader}>
             <Text style={styles.signInTitle}>{t('onboarding.google_signin.title')}</Text>
             <Text style={styles.signInSubtitle}>
@@ -205,6 +216,24 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 24,
+  },
+  brandBlock: {
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  brandMark: {
+    width: 190,
+    height: 130,
+  },
+  brandWordmark: {
+    color: '#FAFAFA',
+    fontSize: 22,
+    fontWeight: '800',
+    letterSpacing: 3,
+    marginTop: -8,
+  },
+  brandAccent: {
+    color: '#EF4444',
   },
   signInHeader: {
     alignItems: 'center',

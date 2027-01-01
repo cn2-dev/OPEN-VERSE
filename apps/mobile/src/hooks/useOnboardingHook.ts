@@ -15,8 +15,8 @@ export const ONBOARDING_GATE_KEY = 'onboarding_gate_v107';
  *
  * Onboarding is two steps now (welcome -> Google sign-in), so the flags the retired
  * Survey / DataHandling screens used to write are recorded here too. Five live features still gate on
- * `onboarding_data_handling_completed` - deep links, the assistant, quick context, the share target and
- * highlights - and with their screen gone nothing else would ever set it, leaving those features off for good.
+ * `onboarding_data_handling_completed` - deep links, the assistant, quick context and the share
+ * target - and with their screen gone nothing else would ever set it, leaving those features off for good.
  */
 export function repairPartialOnboarding(): Promise<void> {
     if (!repairing) repairing = (async () => {

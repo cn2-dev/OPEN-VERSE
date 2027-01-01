@@ -435,6 +435,15 @@ describe('the local-mode choice', () => {
     assert.equal(readLocalMode(home), false)
   })
 
+  it('ignores legacy unversioned markers so the v1.0.7 gate still holds', () => {
+    // Exact shape left behind by older builds on Windows/Linux/macOS.
+    fs.writeFileSync(localModePath(home), JSON.stringify({ localMode: true, chosenAt: 1798160485263 }))
+    assert.equal(readLocalMode(home), false)
+
+    fs.writeFileSync(localModePath(home), JSON.stringify({ localMode: true, version: 1 }))
+    assert.equal(readLocalMode(home), false)
+  })
+
   it('is forgotten when a real identity lands', () => {
     writeLocalMode(home)
     clearLocalMode(home)

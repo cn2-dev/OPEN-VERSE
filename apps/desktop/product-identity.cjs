@@ -16,7 +16,7 @@ const variants = {
     pascal: 'HermesLight'
   },
   bundled: {
-    display: 'OPEN-VERSE Agent',
+    display: 'OPEN-VERSE',
     kebab: 'hermes-bundled',
     pascal: 'HermesBundled'
   }

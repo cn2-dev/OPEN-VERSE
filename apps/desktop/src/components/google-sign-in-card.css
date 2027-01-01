@@ -23,6 +23,23 @@
   font-family: var(--dt-font-sans, system-ui, sans-serif);
 }
 
+.ovg-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.ovg-brand-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+}
+
+.ovg-brand-accent {
+  color: #ff4d6d;
+}
+
 .ovg-title {
   margin: 0;
   font-size: 1.0625rem;

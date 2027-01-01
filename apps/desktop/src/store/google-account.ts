@@ -92,13 +92,10 @@ export function googleAccount(): GoogleAccount | null {
 /**
  * Whether the TASKS workspace may open.
  *
- * The gate is deliberately narrow: an install that has an account is free to
- * work, and so is an install that explicitly chose local mode — either flag
- * is a decision this machine made. An install that has neither is held at the
- * welcome screen: that is the product rule, not a loading state.
+ * The gate is deliberately narrow: only a signed-in Google account opens the
+ * workspace. A stale local-mode marker from an older build is not an identity
+ * and must never let the v1.0.7 Welcome -> Google sign-in gate be skipped.
  */
 export function googleSignInRequired(): boolean {
-  const status = $googleAccount.get()
-
-  return !status.signedIn && !status.localMode
+  return !$googleAccount.get().signedIn
 }

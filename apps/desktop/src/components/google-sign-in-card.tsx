@@ -1,3 +1,4 @@
+import { BrandMark } from '@/components/brand-mark'
 import { useI18n } from '@/i18n'
 import { cn } from '@/lib/utils'
 
@@ -73,6 +74,12 @@ export function GoogleSignInCard({
 
   return (
     <section className="ovg-card" data-testid="google-sign-in-card">
+      <div className="ovg-brand" data-testid="google-sign-in-brand">
+        <BrandMark className="size-12" />
+        <span className="ovg-brand-name">
+          OPEN-<span className="ovg-brand-accent">VERSE</span>
+        </span>
+      </div>
       <h2 className="ovg-title">{t.boot.googleSignInTitle}</h2>
       <p className="ovg-body">{t.boot.googleSignInBody}</p>
 

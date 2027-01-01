@@ -145,16 +145,16 @@ if (isTransparentWindow()) {
 }
 
 // OPEN-VERSE Google Account Gate wrapper: blocks the workspace until a
-// Google account is signed in (or the install explicitly chose local mode).
-// The preload snapshot seeds the store before first paint, so a returning
-// user goes straight to the workspace without a flash of the welcome screen.
+// Google account is signed in. The preload snapshot seeds the store before
+// first paint, so a returning user goes straight to the workspace without a
+// flash of the welcome screen.
 function GoogleAccountRoot({ children }: { children: ReactNode }) {
   const status = useStore($googleAccount)
   // Browser-hosted Webapp has no main-process Google bridge: never hold it at
   // a gate it cannot complete. Native Desktop always exposes the bridge.
   const hasBridge = typeof window !== 'undefined' && Boolean(window.hermesDesktop?.googleAccount)
 
-  if (hasBridge && !status.signedIn && !status.localMode) {
+  if (hasBridge && !status.signedIn) {
     return <GoogleAccountGate />
   }
 

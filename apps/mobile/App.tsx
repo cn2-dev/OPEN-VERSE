@@ -30,7 +30,6 @@ import { purgeOrphanedFiles } from '@/utils/fs/cleanup';
 import { useScheduledJobsTicker } from '@/utils/ScheduledJobs/scheduler';
 import { useSharedContentNavigation } from '@/utils/SharedContent';
 import { useDeepLinkNavigation } from '@/utils/DeepLinks';
-import HighlightsHost from '@/components/Highlights/HighlightsHost';
 import ErrorBoundary, { RootErrorFallback } from '@/components/ErrorBoundary';
 import { hydrateLanguage } from '@/i18n';
 import { checkForOpenVerseUpdate } from '@/services/openVerseUpdater';
@@ -162,7 +161,6 @@ const AppContent = observer(() => {
                         />
                       </WorkspaceDrawer>
                     </NavigationContainer>
-                    <HighlightsHost />
                   </BottomSheetModalProvider>
                 </LLMPreferenceProvider>
               </PaperProvider>

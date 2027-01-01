@@ -176,7 +176,7 @@ test('nonstable runtime pins userData before the app name can change', async ():
 
 test.each([
   [undefined, 'OPEN-VERSE', 'hermes', 'latest', 'canary'],
-  ['bundled', 'OPEN-VERSE Agent', 'hermes', 'latest', 'canary'],
+  ['bundled', 'OPEN-VERSE', 'hermes', 'latest', 'canary'],
   ['light', 'OPEN-VERSE Light', 'hermes-light', 'light', 'light-canary']
 ] as const)(
   '%s separates stable, canary and independent commits',
@@ -244,11 +244,15 @@ test('light and bundled retain distinct OS markers from the full client', async 
   for (const variant of ['bundled', 'light']) {
     const other: ProductIdentity = await identityForVariant(variant)
 
-    for (const field of ['displayName', 'appId', 'appNamePascal'] as const) {
+    for (const field of ['appId', 'appNamePascal'] as const) {
       assert.notEqual(other[field], full[field])
     }
 
-    if (variant === 'light') {
+    if (variant === 'bundled') {
+      // The bundled app ships to people as plain OPEN-VERSE, like the full client.
+      assert.equal(other.displayName, full.displayName)
+    } else {
+      assert.notEqual(other.displayName, full.displayName)
       assert.notEqual(other.msixAppIdWithOrg, full.msixAppIdWithOrg)
       assert.notEqual(other.channel, full.channel)
     }

@@ -127,9 +127,10 @@ export function GoogleAccountGate() {
     $googleSignInPhase.set('idle')
   }, [])
 
-  // Signed in (or explicitly in local mode): the gate is open and must not
-  // paint over the workspace.
-  if (status.signedIn || status.localMode) {
+  // Signed in: the gate is open and must not paint over the workspace.
+  // A leftover local-mode marker (older builds wrote one) is not a Google
+  // identity, so it never opens the v1.0.7 Welcome -> Google sign-in gate.
+  if (status.signedIn) {
     return null
   }
 

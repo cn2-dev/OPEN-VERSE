@@ -101,6 +101,28 @@ describe('GoogleAccountGate', () => {
     await waitFor(() => expect(bridge.status).toHaveBeenCalled())
   })
 
+  it('keeps the welcome gate when only a stale local-mode marker exists', async () => {
+    mocks.status.mockResolvedValue(status({ clientIdConfigured: true, localMode: true }))
+
+    render(<GoogleAccountGate />)
+
+    await waitFor(() => expect(bridge.status).toHaveBeenCalled())
+
+    // A marker from an older build must not skip Welcome -> Google sign-in.
+    expect(screen.getByTestId('google-account-gate')).toBeTruthy()
+    expect(screen.getByTestId('openverse-welcome-screen')).toBeTruthy()
+  })
+
+  it('brands the sign-in screen as OPEN-VERSE', async () => {
+    render(<GoogleAccountGate />)
+    await goToSignIn()
+
+    const brand = card().getByTestId('google-sign-in-brand')
+
+    expect(brand.textContent?.replace(/\s+/g, '')).toBe('OPEN-VERSE')
+    expect(brand.querySelector('img')).toBeTruthy()
+  })
+
   it('starts the browser sign-in when the person asks for it', async () => {
     render(<GoogleAccountGate />)
     await goToSignIn()
