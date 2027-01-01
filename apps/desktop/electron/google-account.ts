@@ -99,14 +99,13 @@ export const GOOGLE_CLIENT_ID_ALIAS_ENV = 'GOOGLE_CLIENT_ID'
  * client id existed; then the ladder still ends at null and the UI shows the
  * "set this key" instruction.
  *
- * This is the Desktop OAuth client whose credential pair is published by the
- * Hermes Portal `desktop-config` endpoint and consumed by
- * `website/api/auth/google/token.js`; the serverless exchange adds the
- * matching secret server-side. Deployments with their own Google Cloud OAuth
- * client set `OPENVERSE_GOOGLE_CLIENT_ID` here and `GOOGLE_CLIENT_ID` +
+ * This is the OPEN-VERSE Google OAuth Desktop client (its consent screen shows
+ * OPEN-VERSE); `website/api/auth/google/token.js` adds the matching secret
+ * server-side. Deployments with their own Google Cloud OAuth client set
+ * `OPENVERSE_GOOGLE_CLIENT_ID` here and `GOOGLE_CLIENT_ID` +
  * `GOOGLE_CLIENT_SECRET` on the proxy instead.
  */
-export const BAKED_GOOGLE_CLIENT_ID = '362107531596-6im69aj88ts1deig50d8gqr3b5k3664j.apps.googleusercontent.com'
+export const BAKED_GOOGLE_CLIENT_ID = '646897782650-qq4g9ennbcj6849tcpuaqo5pmrh8oouj.apps.googleusercontent.com'
 
 /**
  * The environment key the OAuth Desktop Client SECRET is read from:

@@ -7,11 +7,12 @@
  * endpoint.
  *
  * Credentials are resolved per request:
- *   1. GOOGLE_CLIENT_ID + GOOGLE_CLIENT_SECRET env vars, when both are set and
- *      the client id matches the request (a deployment's own OAuth client);
+ *   1. the deployment's own OAuth client: GOOGLE_CLIENT_SECRET paired with
+ *      GOOGLE_CLIENT_ID (or OPENVERSE_GOOGLE_CLIENT_ID), defaulting to the
+ *      OPEN-VERSE client compiled into current desktop and mobile builds;
  *   2. otherwise the public Desktop OAuth client config served by the Hermes
- *      Portal (`desktop-config`), the same endpoint the upstream Hermes Google
- *      plugin uses to ship desktop sign-in without baking a secret into apps.
+ *      Portal (`desktop-config`), kept so installs from before the OPEN-VERSE
+ *      client switch can still sign in.
  *
  * The endpoint only accepts loopback redirect URIs and the authorization-code
  * grant, and it only forwards credentials for a client id it actually knows.
@@ -24,12 +25,13 @@ const REMOTE_CONFIG_TTL_MS = 5 * 60 * 1000
 const REMOTE_CONFIG_TIMEOUT_MS = 5000
 
 // Public Desktop OAuth clients this endpoint can serve. The first is the
-// client compiled into OPEN-VERSE desktop builds; the second is the legacy
-// client id from earlier builds (still accepted when env vars configure it).
+// OPEN-VERSE OAuth client (Google's consent screen shows OPEN-VERSE) compiled
+// into current desktop and mobile builds; the second is the legacy Hermes
+// Agent-branded client id from earlier builds.
 const DEFAULT_CLIENT_ID =
-  '362107531596-6im69aj88ts1deig50d8gqr3b5k3664j.apps.googleusercontent.com'
-const LEGACY_CLIENT_ID =
   '646897782650-qq4g9ennbcj6849tcpuaqo5pmrh8oouj.apps.googleusercontent.com'
+const LEGACY_CLIENT_ID =
+  '362107531596-6im69aj88ts1deig50d8gqr3b5k3664j.apps.googleusercontent.com'
 
 let remoteConfigCache = null
 
@@ -47,7 +49,7 @@ function envClientId() {
   return (
     cleanEnvValue(process.env.GOOGLE_CLIENT_ID) ||
     cleanEnvValue(process.env.OPENVERSE_GOOGLE_CLIENT_ID) ||
-    LEGACY_CLIENT_ID
+    DEFAULT_CLIENT_ID
   )
 }
 

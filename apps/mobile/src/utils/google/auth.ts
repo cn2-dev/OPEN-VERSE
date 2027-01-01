@@ -23,7 +23,7 @@ export const GOOGLE_USERINFO_ENDPOINT = 'https://openidconnect.googleapis.com/v1
 export const GOOGLE_REVOKE_ENDPOINT = 'https://oauth2.googleapis.com/revoke';
 export const GOOGLE_MANAGE_ACCOUNT_URL = 'https://myaccount.google.com';
 
-export const GOOGLE_CLIENT_ID = '362107531596-6im69aj88ts1deig50d8gqr3b5k3664j.apps.googleusercontent.com';
+export const GOOGLE_CLIENT_ID = '646897782650-qq4g9ennbcj6849tcpuaqo5pmrh8oouj.apps.googleusercontent.com';
 const GOOGLE_SCOPES = 'openid email profile';
 const PORT_PLACEHOLDER = '__LOOPBACK_PORT__';
 const CALLBACK_PATH = '/oauth/callback';
