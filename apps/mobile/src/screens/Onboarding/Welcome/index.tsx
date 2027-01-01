@@ -3,12 +3,14 @@ import SafeView from "@/components/SafeView";
 import { useNavigation } from "@react-navigation/native";
 import { PATHS } from "@/utils/paths";
 import WelcomeScreen from "@/screens/WelcomeScreen";
+import uiStore from "@/store/UIStore";
 import React from "react";
 
 export default function OnboardingWelcome() {
   const navigation = useNavigation();
 
-  const handleGetStarted = () => {
+  const handleGetStarted = async () => {
+    await uiStore.setToStorage('onboarding_welcome_completed', true);
     navigation.navigate(PATHS.google_sign_in as never);
   };
 

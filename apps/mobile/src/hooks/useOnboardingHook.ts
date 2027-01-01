@@ -1,14 +1,16 @@
 import uiStore from "@/store/UIStore";
-import Workspace from "@/database/models/Workspace";
 import { useEffect, useState } from "react";
 
 let repairing: Promise<void> | null = null;
 
+/** One-time marker for the v1.0.7 Welcome -> Google sign-in onboarding gate. */
+export const ONBOARDING_GATE_KEY = 'onboarding_gate_v107';
+
 /**
  * The navigator used to treat onboarding as done once its first step was, so quitting partway through dropped the
  * user into the app with the last step never recorded - and the assistant, Quick Actions, sharing and deep links
- * kept asking them to finish setup. Google sign-in (the last step) creates the first workspace, so anyone who has one
- * without the flag got in that way: record the remaining steps as done. Everyone else resumes onboarding.
+ * kept asking them to finish setup. Google sign-in (the last step) creates the first workspace, so anyone who has
+ * one without the flag got in that way: record the remaining steps as done. Everyone else resumes onboarding.
  * Runs once per launch; both launch hooks await it before reading the onboarding flags.
  *
  * Onboarding is two steps now (welcome -> Google sign-in), so the flags the retired
@@ -18,14 +20,20 @@ let repairing: Promise<void> | null = null;
  */
 export function repairPartialOnboarding(): Promise<void> {
     if (!repairing) repairing = (async () => {
-        const welcomeCompleted = await uiStore.getFromStorage('onboarding_welcome_completed', false);
-        const googleSignInCompleted = await uiStore.getFromStorage('onboarding_google_signin_completed', false);
-        if (!welcomeCompleted) return;
-        if (!googleSignInCompleted) {
-            if (!(await Workspace.first())) return;
-            await uiStore.setToStorage('onboarding_google_signin_completed', true);
+        const gateApplied = await uiStore.getFromStorage(ONBOARDING_GATE_KEY, false);
+        if (!gateApplied) {
+            // First launch of the v1.0.7 gate (fresh install, upgrade from an older mobile build, or restored
+            // backup): clear any legacy onboarding flags once so every device sees Welcome and Google sign-in.
+            await uiStore.setToStorage('onboarding_welcome_completed', false);
+            await uiStore.setToStorage('onboarding_google_signin_completed', false);
+            await uiStore.setToStorage('onboarding_completed', false);
+            await uiStore.setToStorage('onboarding_data_handling_completed', false);
+            await uiStore.setToStorage(ONBOARDING_GATE_KEY, true);
+            return;
         }
-        await uiStore.setToStorage('onboarding_data_handling_completed', true);
+        const googleSignInCompleted = await uiStore.getFromStorage('onboarding_google_signin_completed', false);
+        // The gate requires Google sign-in, so never auto-complete it from a pre-existing workspace.
+        await uiStore.setToStorage('onboarding_data_handling_completed', googleSignInCompleted);
     })().catch((e) => console.error('[Onboarding] could not repair partial onboarding', e));
     return repairing;
 }

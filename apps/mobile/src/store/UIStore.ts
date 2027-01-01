@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { NativeEventEmitter } from 'react-native';
 
 export type StorageKeys =
+  'onboarding_gate_v107' |
   'onboarding_welcome_completed' |
   'onboarding_google_signin_completed' |
   'onboarding_completed' |
@@ -59,6 +60,7 @@ export class UIStore {
     AVAILABLE_TO_DOWNLOAD: 'available_to_download',
   } as const;
   static readonly STORAGE_KEYS: StorageKeys[] = [
+    'onboarding_gate_v107',
     'onboarding_welcome_completed',
     'onboarding_google_signin_completed',
     'onboarding_completed',

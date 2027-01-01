@@ -17,6 +17,7 @@ import { PATHS } from '@/utils/paths';
 import GoogleG from '@/assets/google-g.svg';
 import { openverseAgentService } from '@/hermes/agent-service';
 import { openverseModelDownload } from '@/hermes/model-download';
+import { ONBOARDING_GATE_KEY } from '@/hooks/useOnboardingHook';
 
 /** The user closed the browser - never shown. A Cancel on Google's consent screen (`denied`) is surfaced cleanly. */
 const SILENT_ERRORS = ['cancelled'];
@@ -63,6 +64,7 @@ export default function GoogleSignInScreen() {
   }, []);
 
   const finishOnboarding = async () => {
+    await uiStore.setToStorage(ONBOARDING_GATE_KEY, true);
     await uiStore.setToStorage('onboarding_welcome_completed', true);
     await uiStore.setToStorage('onboarding_google_signin_completed', true);
     await uiStore.setToStorage('onboarding_completed', true);
