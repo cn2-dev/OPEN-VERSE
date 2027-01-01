@@ -72,13 +72,19 @@ def _expand_hermes_home(path: str) -> Path:
 
 
 def _platform_default_hermes_home(environ: Mapping[str, str], user_home: Callable[[], Path]) -> Path:
-    """The platform default that *environ* names, with the literal data-directory suffix."""
+    """The platform default that *environ* names, with the literal data-directory suffix.
+
+    OPEN-VERSE's own default, deliberately NOT upstream's ``hermes`` / ``.hermes``:
+    an upstream Hermes Agent install resolves to that same directory, and the two
+    products would share config, credentials, session history and the installed
+    runtime tree. An explicit ``HERMES_HOME`` always wins over this default.
+    """
     suffix = environ.get("HERMES_DATA_DIR_SUFFIX", "")
     if sys.platform == "win32":
         local_appdata = environ.get("LOCALAPPDATA", "").strip()
         base = Path(local_appdata) if local_appdata else user_home() / "AppData" / "Local"
-        return base / ("hermes" + suffix)
-    return user_home() / (".hermes" + suffix)
+        return base / ("openverse" + suffix)
+    return user_home() / (".openverse" + suffix)
 
 
 def _get_platform_default_hermes_home() -> Path:
@@ -198,7 +204,7 @@ def hermes_root_for_environment(environ: Mapping[str, str]) -> Path | None:
 
 
 def sudo_invoker_default_home() -> Path | None:
-    """The invoking user's native ``~/.hermes`` when this process is root under ``sudo``, else None.
+    """The invoking user's native ``~/.openverse`` when this process is root under ``sudo``, else None.
 
     sudo strips HERMES_HOME and sets HOME=/root, so the process's own default is root's; the profile
     store and the system service being operated on belong to SUDO_USER.
@@ -211,7 +217,7 @@ def sudo_invoker_default_home() -> Path | None:
     import pwd
 
     try:
-        return Path(pwd.getpwnam(sudo_user).pw_dir) / ".hermes"
+        return Path(pwd.getpwnam(sudo_user).pw_dir) / ".openverse"
     except KeyError:  # SUDO_USER not in passwd (chroot/container)
         return None
 
@@ -386,7 +392,7 @@ def _is_hermes_profiles_root(profiles_dir: Path) -> bool:
     ``profiles/.deleted`` tombstone dir (only ``profile delete`` creates it), or the default root.
     """
     root = profiles_dir.parent
-    if root.name == ".hermes":
+    if root.name in (".hermes", ".openverse"):
         return True
     try:
         # Markers first: a real root carries config.yaml, so the usual answer costs one stat.
@@ -415,7 +421,7 @@ def named_profile_home(path: str | Path) -> Path | None:
         if (candidate.parent.name == "profiles" and not candidate.name.startswith(".")
                 and _is_hermes_profiles_root(candidate.parent)):
             return candidate
-        if candidate.name == ".hermes":  # default home: a coincidental profiles/ ancestor is not a root
+        if candidate.name in (".hermes", ".openverse"):  # default home: a coincidental profiles/ ancestor is not a root
             return None
     return None
 
@@ -436,8 +442,8 @@ def _may_be_one_dir(left: Path, right: Path) -> bool:
 def profile_name_for_home(path: str | Path | None) -> str | None:
     """Return the canonical profile id owning *path*, or ``None`` when it is not a profile home.
 
-    The default home is the Hermes root itself, so its basename is an installation detail (``.hermes``
-    on POSIX and commonly ``hermes`` on Windows), not the profile id ``default``.
+    The default home is the Hermes root itself, so its basename is an installation detail (``.openverse``
+    on POSIX and commonly ``openverse`` on Windows), not the profile id ``default``.
     """
     if path is None or not str(path).strip():
         return None
@@ -883,14 +889,14 @@ def _legacy_path_has_content(path: Path) -> bool:
 
 
 def display_hermes_home(home: Path | None = None) -> str:
-    """User-facing ``~/`` display string for HERMES_HOME (``~/.hermes/profiles/coder``).
+    """User-facing ``~/`` display string for HERMES_HOME (``~/.openverse/profiles/coder``).
 
     ``home`` overrides the lookup for callers that run before the CLI has applied the sticky
     ``active_profile`` (``get_hermes_home()`` would emit the wrong-profile fallback warning there).
     """
     if home is None:
         home = get_hermes_home()
-    try:  # as_posix(): str() on Windows yields chimeras like ~/AppData\Local\hermes/skills/
+    try:  # as_posix(): str() on Windows yields chimeras like ~/AppData\Local\openverse/skills/
         return "~/" + home.relative_to(Path.home()).as_posix()
     except ValueError:
         return str(home)

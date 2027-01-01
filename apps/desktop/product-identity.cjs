@@ -1,6 +1,6 @@
 // The desktop product identity — THE single source for every name-shaped
-// value a variant owns. HERMES_DESKTOP_VARIANT=light builds "Hermes
-// Light", the remote-only client; everything else is full "Hermes".
+// value a variant owns. HERMES_DESKTOP_VARIANT=light builds "OPEN-VERSE
+// Light", the remote-only client; everything else is full "OPEN-VERSE".
 //
 // Consumed at build time by electron-builder.config.cjs (packaging
 // identity). electron/product-identity.ts is the typed runtime accessor.
@@ -8,17 +8,27 @@
 /// <reference types="node" />
 'use strict'
 
+// OPEN-VERSE's own reverse-DNS namespace and kebab family. Upstream Hermes
+// Agent's `com.nousresearch.*` ids are never reused: sharing an appId or a
+// protocol scheme collides on the Windows uninstall registry key, the
+// notification AUMID, macOS LaunchServices and the Linux .desktop file, so
+// both products could not sit side by side on one machine.
+const APP_ID_BASE = 'dev.cn2.openverse'
+const KEBAB_BASE = 'openverse'
+
 const variants = {
-  '': { display: 'OPEN-VERSE', kebab: 'hermes', pascal: 'OPEN-VERSE' },
+  // Pascal names stay alphanumeric: the channel-build validator (and MSIX)
+  // reject anything else, so the display's hyphen never leaks into them.
+  '': { display: 'OPEN-VERSE', kebab: 'openverse', pascal: 'OpenVerse' },
   light: {
     display: 'OPEN-VERSE Light',
-    kebab: 'hermes-light',
-    pascal: 'HermesLight'
+    kebab: 'openverse-light',
+    pascal: 'OpenVerseLight'
   },
   bundled: {
     display: 'OPEN-VERSE',
-    kebab: 'hermes-bundled',
-    pascal: 'HermesBundled'
+    kebab: 'openverse-bundled',
+    pascal: 'OpenVerseBundled'
   }
 }
 
@@ -59,7 +69,11 @@ const displayName = buildCommit
 
 const kebabSuffix = buildCommit ? `-${buildCommit}` : canary ? '-canary' : ''
 const pascalSuffix = buildCommit ? `Commit${buildCommit}` : canary ? 'Canary' : ''
-const cliName = `${light ? 'hermes-light' : 'hermes'}${kebabSuffix}`
+// The published CLI alias. The payload's internal launcher files keep their
+// canonical `hermes` names (the agent's own terminal and gateway identity
+// checks match them); only the published alias is renamed so a side-by-side
+// upstream Hermes Agent install keeps the `hermes` command for itself.
+const cliName = `${light ? 'openverse-light' : 'openverse'}${kebabSuffix}`
 // A canary builds the Store package too (the canary runs every stable lane), but only stable
 // releases ever submit one: canary publication never reaches the Store job.
 if (store && buildCommit) {
@@ -73,14 +87,16 @@ const identity = {
   store,
   light,
   displayName,
-  appId: `com.nousresearch.${name.kebab}${kebabSuffix}`,
+  // Full client -> base, light -> .light, bundled -> .bundled; the channel
+  // suffix (canary/commit) applies on top, as before.
+  appId: `${APP_ID_BASE}${name.kebab === KEBAB_BASE ? '' : name.kebab.slice(KEBAB_BASE.length).replace(/^-/, '.')}${kebabSuffix}`,
   // Store and commit builds do not publish a release feed.
   channel: store || buildCommit ? null : light ? (canary ? 'light-canary' : 'light') : (canary ? 'canary' : 'latest'),
   appNamePascal: `${name.pascal}${pascalSuffix}`,
   artifactNamePascal: name.pascal,
   windowsExecutableName: kebabSuffix ? cliName : displayName,
   cliName,
-  msixAppIdWithOrg: `NousResearch.${name.pascal}${pascalSuffix}`,
+  msixAppIdWithOrg: `OpenVerse.${name.pascal}${pascalSuffix}`,
   ...(store
     ? {
         storeMsix: {

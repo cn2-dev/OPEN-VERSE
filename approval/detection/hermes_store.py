@@ -10,7 +10,9 @@ from hermes_cli.home_data_layout import HERMES_PROTECTED_SUBPATHS
 # The Hermes home itself and the application-owned stores the file tools refuse to write
 # (HERMES_PROTECTED_SUBPATHS: state.db, sessions/, vault/, ...). Destroying them is recoverable only
 # from backup, so destructive shell verbs on these targets prompt; reads and copies OUT stay clean.
-_HERMES_HOME_ROOT = r'(?:~/\.hermes|(?:\$home|\$\{home\})/\.hermes|(?:\$hermes_home|\$\{hermes_home\}))'
+# OPEN-VERSE's default home spellings plus the legacy `.hermes` ones (an upstream
+# Hermes Agent home on the same machine is still a destructive target), plus $HERMES_HOME.
+_HERMES_HOME_ROOT = r'(?:~/\.(?:openverse|hermes)|(?:\$home|\$\{home\})/\.(?:openverse|hermes)|(?:\$hermes_home|\$\{hermes_home\}))'
 _PATH_WORD_END = r'["\']?(?=[\s"\'`;|&<>()]|$)'
 # A store, its SQLite sidecars (state.db-wal) or a path inside a directory store (sessions/x.jsonl).
 # Neighbours such as state.db.bak or sessions-old.tar are not stores (agent.file_safety agrees).

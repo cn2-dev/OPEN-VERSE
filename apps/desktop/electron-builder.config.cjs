@@ -113,8 +113,10 @@ module.exports = {
   executableName: displayName,
   protocols: [
     {
+      // OPEN-VERSE's own scheme: upstream Hermes Agent registers `hermes`, and
+      // two products rewriting the same OS handler means the last launch wins.
       name: `${displayName} Protocol`,
-      schemes: ['hermes']
+      schemes: ['openverse']
     }
   ],
   // A store build is archived, never served to a feed — prefix its artifact

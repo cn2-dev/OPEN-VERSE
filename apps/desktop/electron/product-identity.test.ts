@@ -111,7 +111,7 @@ test('Light pins its own lock directory while stable full and Store keep sharing
 
     const light: ProductIdentity = await identityForVariant('light')
     const displayName: string | null = applyDesktopIdentity(app, light)
-    assert.equal(userData, path.join(root, 'HermesLight'))
+    assert.equal(userData, path.join(root, 'OpenVerseLight'))
     assert.equal(name, light.displayName)
     assert.equal(displayName, light.displayName)
   } finally {
@@ -175,9 +175,9 @@ test('nonstable runtime pins userData before the app name can change', async ():
 })
 
 test.each([
-  [undefined, 'OPEN-VERSE', 'hermes', 'latest', 'canary'],
-  ['bundled', 'OPEN-VERSE', 'hermes', 'latest', 'canary'],
-  ['light', 'OPEN-VERSE Light', 'hermes-light', 'light', 'light-canary']
+  [undefined, 'OPEN-VERSE', 'openverse', 'latest', 'canary'],
+  ['bundled', 'OPEN-VERSE', 'openverse', 'latest', 'canary'],
+  ['light', 'OPEN-VERSE Light', 'openverse-light', 'light', 'light-canary']
 ] as const)(
   '%s separates stable, canary and independent commits',
   async (
@@ -315,7 +315,7 @@ test('packaging isolates boot metadata and executable names without renaming rel
     assert.equal(
       config.artifactName,
       build === 'canary'
-        ? 'HermesBundled-0.28.0_canary.20260818T000000Z-${os}-${arch}.${ext}'
+        ? 'OpenVerseBundled-0.28.0_canary.20260818T000000Z-${os}-${arch}.${ext}'
         : stable.artifactName
     )
     assert.equal(config.msix.customManifestPath, 'build/msix-manifest.xml')
@@ -330,7 +330,9 @@ test('packaging isolates boot metadata and executable names without renaming rel
     const artifact: ReturnType<typeof appIdentity> = appIdentity(fileURLToPath(new URL('../', import.meta.url)))
     assert.equal(artifact.name, identity.artifactNamePascal)
     assert.equal(artifact.identity.msixAppIdWithOrg, config.msix.identityName)
-    assert.deepEqual(config.protocols[0].schemes, ['hermes'])
+    // OPEN-VERSE registers its own scheme; upstream Hermes Agent owns `hermes`
+    // and the two must never fight over the OS handler.
+    assert.deepEqual(config.protocols[0].schemes, ['openverse'])
 
     if (build !== 'canary') {
       assert.equal(config.publish, null)
@@ -342,7 +344,7 @@ test('packaging isolates boot metadata and executable names without renaming rel
   process.env.HERMES_PAYLOAD_TAG = 'commit.20260818T000000Z-v0.28.0'
   process.env.HERMES_BUILD_COMMIT = 'abcdef1234567890abcdef1234567890abcdef12'
   process.env.HERMES_PAYLOAD_VERSION = '0.28.0+commit.20260818T000000Z'
-  assert.equal(load().artifactName, 'HermesBundled-0.28.0_commit.20260818T000000Z-${os}-${arch}.${ext}')
+  assert.equal(load().artifactName, 'OpenVerseBundled-0.28.0_commit.20260818T000000Z-${os}-${arch}.${ext}')
 })
 
 test('store inherits the bundled app identity (shared userData) but swaps the MSIX packaging identity', async (): Promise<void> => {

@@ -27,7 +27,7 @@ INSTALL_COMMIT=""
 # official repository's main line) or main (every commit). An explicit choice is persisted.
 CHANNEL="${HERMES_INSTALL_CHANNEL:-}"
 INSTALL_DIR="${HERMES_INSTALL_DIR:-}"
-HERMES_HOME="${HERMES_HOME:-$HOME/.hermes}"
+HERMES_HOME="${HERMES_HOME:-$HOME/.openverse}"
 STAGE=""
 WANT_MANIFEST=false
 JSON=false

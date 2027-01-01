@@ -10,7 +10,6 @@ export interface HermesHomeOptions {
   home: string
   env?: NodeJS.ProcessEnv
   platform?: NodeJS.Platform
-  directoryExists?: (directory: string) => boolean
   readWindowsHome?: () => string | null
 }
 

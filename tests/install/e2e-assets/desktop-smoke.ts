@@ -80,7 +80,7 @@ export function predictSmokeHermesHome(
   home: string = platform === 'linux' ? launchEnv.HOME || os.homedir() : os.homedir(),
 ): string {
   const effective = applyBundleEnvironment(launchEnv, bundleEnv)
-  return resolveDesktopHermesHome({ home, env: effective, platform, directoryExists: (): boolean => false, readWindowsHome: (): null => null })
+  return resolveDesktopHermesHome({ home, env: effective, platform, readWindowsHome: (): null => null })
 }
 
 /** A predicted home must be empty before the driver seeds it: the smoke tests a

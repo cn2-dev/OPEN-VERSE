@@ -1,20 +1,22 @@
 /**
  * Shared resolver for in-app navigation targets that must stay compatible with
- * `hermes://` deep links and `host.navigate('/path?…')`.
+ * `openverse://` deep links and `host.navigate('/path?…')`. Legacy `hermes://`
+ * links (1.0.7 and earlier, plugin `activate` payloads) keep parsing.
  *
  * Notification activation, deep-link delivery, and plugin `activate` payloads
  * all funnel through here so a toast click and an OS deep link land on the
  * same hash-router path.
  *
  * Supported deep-link shapes:
- *  - `hermes://index-network/intent/1` → `/index-network/intent/1` (plugin-scoped)
- *  - `hermes://open/my-page?item=x` → `/my-page?item=x` (generic open)
+ *  - `openverse://index-network/intent/1` → `/index-network/intent/1` (plugin-scoped)
+ *  - `openverse://open/my-page?item=x` → `/my-page?item=x` (generic open)
  *  - `/my-page?item=x` / `#/my-page?item=x` (hash-router paths)
  */
 
 export type HermesOpenTarget = string | { href: string } | { path: string; params?: Record<string, string> }
 
-const HERMES_PROTOCOL = 'hermes:'
+// The registered scheme, plus the legacy `hermes://` spelling accepted on line 76.
+const HERMES_PROTOCOL = 'openverse:'
 
 /** Hostnames owned by core deep-link handlers — never treated as plugin routes. */
 const RESERVED_DEEP_LINK_KINDS = new Set([

@@ -57,12 +57,12 @@ export function handleSecondInstance<T extends MainWindowLike>(
   argv: readonly string[],
   deps: SecondInstanceDeps<T>
 ): void {
-  // --close-preview: the same escape hatch as hermes://close-preview, for
+  // --close-preview: the same escape hatch as openverse://close-preview, for
   // environments where spawning a URL is harder than a flag (kiosk launchers,
   // SSH-started sessions). Checked before deep links so a carried `hermes://`
   // URL still routes normally when no flag is present.
   if (hasClosePreviewFlag(argv)) {
-    deps.handleDeepLink('hermes://close-preview')
+    deps.handleDeepLink('openverse://close-preview')
   }
 
   const url = extractDeepLink(argv, deps.deepLinkSchemes)

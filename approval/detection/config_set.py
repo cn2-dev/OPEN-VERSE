@@ -18,11 +18,12 @@ _SHELL_WORD = r'''(?:[^\s'"]++|'[^']*+'|"[^"]*+")*+'''
 # the text (`grep -r 'hermes config set' docs`) stays ungated. Option runs are ATOMIC/possessive:
 # nested `(?:\s+...)*` backtracked exponentially on long flag runs (0.34s at 30 flags).
 _HERMES_CONFIG_SET_APPROVAL_POLICY = (
-    # The program: the `hermes` binary (or the macOS `ai.hermes`), or the module form
+    # The program: the `openverse` binary (OPEN-VERSE's published CLI), the legacy/upstream
+    # `hermes` binary (or the macOS `ai.hermes`), or the module form
     # `python -m hermes_cli.main` that the updater and the cron lifecycle guard invoke.
     # Optional leading `VAR=value` assignments (`HERMES_HOME=... hermes config set ...`).
     r'(?>(?:\w++=' + _SHELL_WORD + r'[ \t]+)*)'
-    r'(?:(?:(?:[a-z]:)?[^\s:]*?/)?(?:ai\.)?hermes(?:\.exe)?\b'
+    r'(?:(?:(?:[a-z]:)?[^\s:]*?/)?(?:ai\.)?(?:openverse|hermes)(?:\.exe)?\b'
     r'|(?:(?:[a-z]:)?[^\s:]*?/)?python[0-9.]*(?:\.exe)?\b[ \t]+(?:-[^\s]+[ \t]+)*?-m[ \t]*hermes_cli\.main\b)'
     r'(?>(?:[ \t]+(?:' + _HERMES_TOP_LEVEL_VALUE_FLAGS + r'[ \t]+[^\s]++'
     r'|--?[\w-]++(?:=[^\s]++)?))*)'  # global options before the subcommand

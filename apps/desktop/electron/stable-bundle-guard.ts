@@ -52,7 +52,9 @@ const EXCLUDED_STAMP_SOURCES = new Set<NonNullable<InstallStamp['source']>>([
   'fallback'
 ])
 
-const STABLE_CLI_NAME_RE = /^hermes(?:\.exe)?$/i
+// 1.0.7 stamps published the `hermes` launcher alias; 1.0.8+ publish `openverse`
+// (the canonical internal files keep their `hermes` names). Both are stable.
+const STABLE_CLI_NAME_RE = /^(?:hermes|openverse)(?:\.exe)?$/i
 const STABLE_RELEASE_TAG_RE = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 
 function cliNameIsStable(

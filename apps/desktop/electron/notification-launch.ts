@@ -4,12 +4,12 @@ import { pathToFileURL } from 'node:url'
 
 /**
  * Windows answers a click on an MSIX toast by launching the app again; the running app's
- * `Notification` hears nothing. So the toast (and each button) carries a `hermes://` link that
+ * `Notification` hears nothing. So the toast (and each button) carries an `openverse://` link that
  * comes back through the second-instance argv. The link names a one-time ticket for the live
  * notification, whose own `click` / `action` handlers then run. The rest of the link is what to
  * do when the ticket is unknown (app restarted, window gone): open the chat, or just the app.
  *
- * Any web page can open a `hermes://` link, so a button is only ever honoured through its
+ * Any web page can open an `openverse://` link, so a button is only ever honoured through its
  * unguessable ticket; without one the link can do no more than open a chat.
  */
 const TICKET_PARAM = 'hermes-toast'
@@ -49,14 +49,14 @@ function packageFamilyName(execPath: string): string | null {
 export function createNotificationLaunches(execPath: string) {
   const targets = new Map<string, LaunchTarget>()
   const family = packageFamilyName(execPath)
-  // Another installed Hermes may own hermes://; the click belongs to the app that showed the toast.
+  // Another installed app may own the protocol handler; the click belongs to the app that showed the toast.
   const targetApp = family ? ` protocolActivationTargetApplicationPfn="${xmlText(family)}"` : ''
 
   return {
     /** Toast XML whose body and buttons launch back into this app under a new `ticket`. */
     describe(toast: LaunchableToast, sessionId: string | undefined): { ticket: string; toastXml: string } {
       const ticket = randomUUID()
-      const base = sessionId ? `hermes://open/${encodeURIComponent(sessionId)}` : 'hermes://launch'
+      const base = sessionId ? `openverse://open/${encodeURIComponent(sessionId)}` : 'openverse://launch'
       const protocol = `activationType="protocol"${targetApp}`
 
       const icon = toast.icon

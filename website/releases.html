@@ -20,10 +20,10 @@
     document.documentElement.classList.add('js');
   </script>
   <script src="theme.js"></script>
-  <meta name="description" content="OPEN-VERSE verified release history from GitHub — v1.0.7 installers for Windows, macOS, Linux, Android and iOS and release notes." />
+  <meta name="description" content="OPEN-VERSE verified release history from GitHub — v1.0.8 installers for Windows, macOS, Linux, Android and iOS and release notes." />
   <title>Releases | OPEN-VERSE</title>
   <meta property="og:title" content="Releases | OPEN-VERSE" />
-  <meta property="og:description" content="OPEN-VERSE verified release history from GitHub — v1.0.7 installers for Windows, macOS, Linux, Android and iOS and release notes." />
+  <meta property="og:description" content="OPEN-VERSE verified release history from GitHub — v1.0.8 installers for Windows, macOS, Linux, Android and iOS and release notes." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="/public/favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="/public/favicon.svg" />
@@ -61,7 +61,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="download.html" class="btn btn-sm nav-cta">Download v1.0.7 &rarr;</a>
+        <a href="download.html" class="btn btn-sm nav-cta">Download v1.0.8 &rarr;</a>
         <button type="button" class="theme-toggle" id="themeToggle" title="Switch to Slate theme" aria-label="Theme: Cosmic. Switch to Slate theme">
           <span class="theme-toggle-icon" aria-hidden="true"></span>
           <span class="theme-toggle-label">Cosmic</span>
@@ -80,7 +80,58 @@
 
       <div class="card reveal">
         <div class="card-header">
-          <h3 id="v107-release-heading">OPEN-VERSE v1.0.7 <span class="pill">Latest</span></h3>
+          <h3 id="v108-release-heading">OPEN-VERSE v1.0.8 <span class="pill">Latest</span></h3>
+          <a href="https://github.com/cn2-dev/open-verse-releases/releases/tag/v1.0.8" target="_blank" rel="noopener" class="btn btn-sm">View on GitHub</a>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="v108-release-heading" style="width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;">
+        <table class="release-table" style="min-width:680px;width:100%;">
+          <thead>
+            <tr>
+              <th scope="col">Platform</th>
+              <th scope="col">File</th>
+              <th scope="col">Download</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Windows (x64)</th>
+              <td><code>OPEN-VERSE-1.0.8-win-x64.exe</code></td>
+              <td><a href="https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.8/OPEN-VERSE-1.0.8-win-x64.exe" class="btn btn-red btn-sm" download="OPEN-VERSE-1.0.8-win-x64.exe">Download for Windows</a></td>
+            </tr>
+            <tr>
+              <th scope="row">macOS (Apple Silicon)</th>
+              <td><code>OPEN-VERSE-1.0.8-mac-arm64.dmg</code></td>
+              <td><a href="https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.8/OPEN-VERSE-1.0.8-mac-arm64.dmg" class="btn btn-red btn-sm" download="OPEN-VERSE-1.0.8-mac-arm64.dmg">Download for macOS</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Linux (x64)</th>
+              <td><code>OPEN-VERSE-1.0.8-linux-x86_64.AppImage</code></td>
+              <td><a href="https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.8/OPEN-VERSE-1.0.8-linux-x86_64.AppImage" class="btn btn-red btn-sm" download="OPEN-VERSE-1.0.8-linux-x86_64.AppImage">Download for Linux</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Android (arm64)</th>
+              <td><code>OPEN-VERSE-1.0.8.apk</code></td>
+              <td><a href="https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.8/OPEN-VERSE-1.0.8.apk" class="btn btn-blue btn-sm" download="OPEN-VERSE-1.0.8.apk">Download for Android</a></td>
+            </tr>
+            <tr>
+              <th scope="row">iOS (unsigned IPA)</th>
+              <td><code>OPEN-VERSE-1.0.8-ios-unsigned.ipa</code></td>
+              <td><a href="https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.8/OPEN-VERSE-1.0.8-ios-unsigned.ipa" class="btn btn-blue btn-sm" download="OPEN-VERSE-1.0.8-ios-unsigned.ipa">Download for iOS</a></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <ul class="release-note" style="padding-left:20px;line-height:1.65;">
+          <li>Full side-by-side isolation from upstream Hermes Agent: its own app identity, data home (<code>%LOCALAPPDATA%\openverse</code> / <code>~/.openverse</code>), <code>openverse://</code> links and published <code>openverse</code> command.</li>
+          <li>First launch copies your existing local state into the new isolated home; the old shared folder is left untouched for any other install.</li>
+          <li>Google Sign-In keeps working through the OPEN-VERSE token exchange endpoint on all five platforms.</li>
+        </ul>
+        <p class="release-note">OPEN-VERSE v1.0.8 ships on all five platforms. Desktop and iOS builds are unsigned/self-signed (see the <a href="download.html#install-guide">First-Time Install guide</a> for OS prompts and iOS sideloading).</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header">
+          <h3 id="v107-release-heading">OPEN-VERSE v1.0.7</h3>
           <a href="https://github.com/cn2-dev/open-verse-releases/releases/tag/v1.0.7" target="_blank" rel="noopener" class="btn btn-sm">View on GitHub</a>
         </div>
         <div tabindex="0" role="region" aria-labelledby="v107-release-heading" style="width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;">

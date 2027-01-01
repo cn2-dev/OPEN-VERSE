@@ -158,7 +158,7 @@ _STORE_NEIGHBOUR_WRITES = (
     ("echo x > {p}", "sessions/new.jsonl"),
     ("cp {p} /tmp/k", "vault/vault.key"),
 )
-_SHELL_HOMES = ("~/.hermes/{}", '"$HERMES_HOME/{}"')
+_SHELL_HOMES = ("~/.openverse/{}", "~/.hermes/{}", '"$HERMES_HOME/{}"')
 
 
 @pytest.mark.parametrize("shell_home", _SHELL_HOMES)

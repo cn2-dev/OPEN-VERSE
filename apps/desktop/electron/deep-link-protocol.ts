@@ -1,9 +1,14 @@
 /**
- * `hermes://` deep-link registration. Every launch rewrites the OS handler (on Windows,
+ * `openverse://` deep-link registration. Every launch rewrites the OS handler (on Windows,
  * HKCU\Software\Classes\<protocol>), so a test or dev run of an unpackaged checkout would
  * repoint the user's installed handler at that checkout. `HERMES_DESKTOP_SKIP_PROTOCOL_REGISTRATION=1`
  * (set by the E2E harnesses) leaves the OS registration untouched; deep links that arrive
  * through argv / second-instance still route normally.
+ *
+ * The registered scheme is OPEN-VERSE's own: upstream Hermes Agent registers `hermes`, and
+ * two products rewriting the same handler means whichever launched last wins every click.
+ * Legacy `hermes://` URLs keep PARSEING (main.ts's DEEPLINK_SCHEMES) for old links, but are
+ * never registered here.
  */
 
 export interface ProtocolRegistrar {
@@ -23,7 +28,7 @@ export interface DeepLinkProtocolOptions {
 }
 
 /**
- * `hermes://launch` opens and focuses the app and does nothing else: nothing it carries
+ * `openverse://launch` opens and focuses the app and does nothing else: nothing it carries
  * (path, query) is read or reaches the renderer. Checked on the raw URL before any path
  * decoding, so a malformed tail cannot stop the launch. A window not yet revealed is left to
  * its own reveal (showing it early exposes a blank pre-paint frame); once revealed — the repair

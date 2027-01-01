@@ -219,7 +219,7 @@ test('a second launch opens no window behind the Applications move prompt, and o
   secondLaunch(['Hermes Agent', 'hermes://session/abc', '--close-preview'])
   assert.deepEqual(created, [])
   // Links still go to handleDeepLink, which queues them until the renderer is ready.
-  assert.deepEqual(links, ['hermes://close-preview', 'hermes://session/abc'])
+  assert.deepEqual(links, ['openverse://close-preview', 'hermes://session/abc'])
   assert.equal(logs.length, 2)
 
   prompt.answer(1)

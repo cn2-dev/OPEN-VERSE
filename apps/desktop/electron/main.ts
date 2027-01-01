@@ -1812,7 +1812,7 @@ Menu.setApplicationMenu(null)
 // Windows toast notifications silently no-op unless an AppUserModelID is set:
 // `new Notification().show()` returns without error and nothing appears. The
 // AUMID must match the installed Start Menu shortcut's AUMID, which
-// electron-builder derives from the build `appId` (com.nousresearch.hermes) —
+// electron-builder derives from the build `appId` (dev.cn2.openverse.bundled) -
 // keep this string in sync with package.json `build.appId`. macOS/Linux don't
 // need this, so gate it on Windows. (Fixes: desktop approval/turn notifications
 // never firing on Windows.)
@@ -16254,20 +16254,27 @@ ipcMain.handle('hermes:vscode-theme:search', async (_event, query) =>
 )
 
 // ---------------------------------------------------------------------------
-// hermes:// deep links (e.g. hermes://blueprint/morning-brief?time=08:00,
-// hermes://mcp/install?name=NAME&config=B64 — the vendor "Add to Hermes"
-// button, or hermes://plugin/install?repo=owner/repo). Dev
-// (`HERMES_DESKTOP_DEV_SERVER`) registers hermes-dev:// instead — bare
-// Electron or a stale OS handler often owns hermes:// on dev machines.
+// openverse:// deep links (e.g. openverse://blueprint/morning-brief?time=08:00,
+// openverse://mcp/install?name=NAME&config=B64 — the vendor "Add to
+// OPEN-VERSE" button, or openverse://plugin/install?repo=owner/repo). Dev
+// (`HERMES_DESKTOP_DEV_SERVER`) registers openverse-dev:// instead — bare
+// Electron or a stale OS handler often owns the production scheme on dev
+// machines.
+// Only `openverse` is ever REGISTERED: upstream Hermes Agent owns `hermes`,
+// and re-registering it would make the two products fight over the OS
+// handler. The legacy `hermes` scheme is still accepted when parsing (links
+// from 1.0.7 and earlier, and the vocabulary plugin activate payloads use),
+// so old links keep working wherever the OS still routes them to this app.
 // Parsing is generic ({kind, name, params}); the renderer routes per kind
 // and anything install-shaped requires explicit user confirmation there.
 // A docs/dashboard "Send to App" button opens this URL; we route it into the
 // running app. Three delivery paths: macOS 'open-url',
 // Win/Linux running-app 'second-instance' (argv), Win/Linux cold-start argv.
 // ---------------------------------------------------------------------------
-const HERMES_PROTOCOL = DEV_SERVER ? 'hermes-dev' : 'hermes'
-/** Schemes accepted when parsing inbound URLs (dev accepts both). */
-const DEEPLINK_SCHEMES = DEV_SERVER ? ['hermes-dev', 'hermes'] : ['hermes']
+const HERMES_PROTOCOL = DEV_SERVER ? 'openverse-dev' : 'openverse'
+/** Schemes accepted when parsing inbound URLs; `hermes` stays accepted for
+ * legacy links, dev adds its own scheme on top. */
+const DEEPLINK_SCHEMES = DEV_SERVER ? ['openverse-dev', 'openverse', 'hermes'] : ['openverse', 'hermes']
 let _pendingDeepLink: { kind: string; name: string; params: Record<string, string> } | null = null
 let _rendererReadyForDeepLink = false
 // Set by sendOpenUpdatesRequested() when the renderer cannot hear it yet.

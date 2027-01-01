@@ -52,7 +52,10 @@ describe('isStableBundledStamp and isStableBundledDesktop', () => {
   it.each([
     ['macOS/Linux Stable bundled (electron-updater)', makeStableStamp({ updateMechanism: 'electron-updater' })],
     ['Windows sideload Stable MSIX (app-installer)', makeStableStamp({ updateMechanism: 'app-installer' })],
-    ['Windows Store Stable MSIX (microsoft-store)', makeStableStamp({ updateMechanism: 'microsoft-store' })]
+    ['Windows Store Stable MSIX (microsoft-store)', makeStableStamp({ updateMechanism: 'microsoft-store' })],
+    // 1.0.7 stamps published the `hermes` alias, 1.0.8+ the `openverse` one.
+    ['1.0.7 hermes CLI alias', makeStableStamp({ runtime: { repoDir: 'repo', toolsDir: 'tools', storePython: 'py', sitePackages: 'sp', commands: { hermes: 'bin/hermes.exe' } } })],
+    ['1.0.8 openverse CLI alias', makeStableStamp({ runtime: { repoDir: 'repo', toolsDir: 'tools', storePython: 'py', sitePackages: 'sp', commands: { hermes: 'bin/openverse.exe' } } })]
   ])('accepts %s', (_label, stamp) => {
     expect(isStableBundledStamp(stamp)).toBe(true)
     expect(isStableBundledDesktop({ isPackaged: true, stamp, env: {}, argv: ['Hermes'] })).toBe(true)

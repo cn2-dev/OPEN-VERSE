@@ -113,19 +113,19 @@ it('only opens the chat when the link is stale, reused or made up, and never ans
   const app = packagedApp()
   const { body, buttons } = await app.show(approval)
 
-  expect(app.follow('hermes://open/stored%201?hermes-toast=guess.0')).toBe('hermes://open/stored%201')
+  expect(app.follow('openverse://open/stored%201?hermes-toast=guess.0')).toBe('openverse://open/stored%201')
   app.window.isDestroyed.mockReturnValue(true)
-  expect(app.follow(buttons[0])).toBe('hermes://open/stored%201')
+  expect(app.follow(buttons[0])).toBe('openverse://open/stored%201')
   app.window.isDestroyed.mockReturnValue(false)
-  expect(app.follow(buttons[0])).toBe('hermes://open/stored%201')
-  expect(app.follow(body)).toBe('hermes://open/stored%201')
+  expect(app.follow(buttons[0])).toBe('openverse://open/stored%201')
+  expect(app.follow(body)).toBe('openverse://open/stored%201')
   expect(app.send).not.toHaveBeenCalled()
 
   // Links that are not ours pass through untouched, and a chat-less toast falls back to the app.
-  expect(app.follow('hermes://index-network/intent/1?tab=a&x=1')).toBe('hermes://index-network/intent/1?tab=a&x=1')
+  expect(app.follow('openverse://index-network/intent/1?tab=a&x=1')).toBe('openverse://index-network/intent/1?tab=a&x=1')
   const test = await app.show({ kind: 'test', title: 'Test' })
   expect(app.follow(test.body)).toBeNull()
-  expect(app.follow(test.body)).toBe('hermes://launch')
+  expect(app.follow(test.body)).toBe('openverse://launch')
 })
 
 // Windows' own toast parser is the judge of the XML: needs a Windows host.

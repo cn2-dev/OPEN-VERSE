@@ -23,13 +23,19 @@ function normalizeHermesHomeRoot(hermesHome, pathModule) {
   return resolved
 }
 
+// OPEN-VERSE's own default home, deliberately NOT upstream's `hermes` /
+// `.hermes` default: an upstream Hermes Agent install resolves to that same
+// directory, and the two products would share config, credentials, session
+// history and the installed runtime tree. The pre-1.0.8 shared default is
+// never adopted here (see hermes-home-migration.ts for the copy-only move
+// off it); an explicit HERMES_HOME always wins over this default.
 export function platformDefaultHermesHome(home, env = process.env, platform = process.platform) {
   const suffix = env.HERMES_DATA_DIR_SUFFIX || ''
   if (platform === 'win32') {
     const base = (env.LOCALAPPDATA || '').trim() || path.win32.join(home, 'AppData', 'Local')
-    return path.win32.join(base, 'hermes') + suffix
+    return path.win32.join(base, 'openverse') + suffix
   }
-  return path.posix.join(home, '.hermes') + suffix
+  return path.posix.join(home, '.openverse') + suffix
 }
 
 export function resolveDesktopUserData(defaultPath, env = process.env) {
@@ -38,7 +44,7 @@ export function resolveDesktopUserData(defaultPath, env = process.env) {
     : defaultPath + (env.HERMES_DATA_DIR_SUFFIX || '')
 }
 
-export function resolveDesktopHermesHome({ home, env = process.env, platform = process.platform, directoryExists = () => false, readWindowsHome = () => null }) {
+export function resolveDesktopHermesHome({ home, env = process.env, platform = process.platform, readWindowsHome = () => null }) {
   const paths = platform === 'win32' ? path.win32 : path.posix
   if (env.HERMES_HOME) {
     return normalizeHermesHomeRoot(env.HERMES_HOME, paths)
@@ -54,13 +60,9 @@ export function resolveDesktopHermesHome({ home, env = process.env, platform = p
       return normalizeHermesHomeRoot(registryHome, paths)
     }
   }
-  const defaultHome = platformDefaultHermesHome(home, env, platform)
-  // Keep the legacy migration for ordinary installs, not isolated suffix runs.
-  if (platform === 'win32' && !env.HERMES_DATA_DIR_SUFFIX) {
-    const legacy = paths.join(home, '.hermes')
-    if (!directoryExists(defaultHome) && directoryExists(legacy)) {
-      return legacy
-    }
-  }
-  return defaultHome
+  // No legacy `~/.hermes` fallback: that directory is upstream Hermes
+  // Agent's default, and adopting it would put both products back on one
+  // home. The pre-1.0.8 shared default is left untouched; the isolated home
+  // starts empty (or holds what hermes-home-migration.ts copied into it).
+  return platformDefaultHermesHome(home, env, platform)
 }

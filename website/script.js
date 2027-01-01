@@ -1,5 +1,5 @@
 /* ============================================================================
-   OPEN-VERSE v1.0.7 — site behaviour
+   OPEN-VERSE v1.0.8 — site behaviour
    Theme switcher (Cosmic / Slate, persisted in localStorage), mobile nav,
    scroll reveals, and the release-status line that reads the same latest.json
    the in-app auto-updater uses, so the site and the apps always agree.
