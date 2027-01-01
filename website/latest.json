@@ -20,12 +20,12 @@
     },
     "android": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.7/OPEN-VERSE-1.0.7.apk",
-      "sha256": "11192f1fc74c2087426a2a10a37215359750549ad043cd637f5d0883a1d8668a",
+      "sha256": "9f60595c6f2056fc6d2da8da0780908ab7e3e8c77480746f34655e4158ad30ae",
       "version": "1.0.7"
     },
     "ios": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.7/OPEN-VERSE-1.0.7-ios-unsigned.ipa",
-      "sha256": "438834c8bb7f7c9df43e58269fc83166df579393ce815296a4d1d95f994376f1",
+      "sha256": "806db87e0221a28540acf89456bc89436ae3d2fea24b9cb40432c71f7c456ac0",
       "version": "1.0.7"
     }
   },
