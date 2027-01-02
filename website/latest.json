@@ -1,22 +1,22 @@
 {
-  "version": "1.0.8",
+  "version": "1.0.9",
   "status": "released",
   "releaseNotes": "OPEN-VERSE v1.0.7 - all platforms\n\n- Windows, macOS and Linux desktop installers carry the bundled agent payload\n- Android APK and unsigned iOS IPA mobile apps share the same 1.0.7 release\n- Google Sign-In works across desktop and mobile through the OPEN-VERSE token\n  exchange endpoint, with client secrets handled server-side\n- Welcome to OPEN-VERSE: premium cosmic hero and onboarding screen\n- Automatic updates served from cn2-dev/open-verse-releases\n\nSHA256: see SHA256SUMS.txt",
   "platforms": {
     "windows": {
-      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.8/OPEN-VERSE-1.0.8-win-x64.exe",
-      "sha256": "3cfecd002e6fcd9dfc803436093f20bd7f568fcda4ef314dad776abcc26f7c2b",
-      "version": "1.0.8"
+      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.9/OPEN-VERSE-1.0.9-win-x64.exe",
+      "sha256": "40b2dbdc4fdc62d1238253aff9b1d6042e05c47da2e0112220c97f3f5c339d4b",
+      "version": "1.0.9"
     },
     "macos": {
-      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.8/OPEN-VERSE-1.0.8-mac-arm64.dmg",
-      "sha256": "f0c42b5249d766f79070b4ccc069f94fca7beccbbffb5a028e0dfd66ada262e2",
-      "version": "1.0.8"
+      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.9/OPEN-VERSE-1.0.9-mac-arm64.dmg",
+      "sha256": "8b0c09b28906708730a0119bc118755d5bacae003a4dfa8ffb027adcee367555",
+      "version": "1.0.9"
     },
     "linux": {
-      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.8/OPEN-VERSE-1.0.8-linux-x86_64.AppImage",
-      "sha256": "86903fa57ed4bd8698dad638fbbea2d2636022fb7ba8971b38872b78deaa7e36",
-      "version": "1.0.8"
+      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.9/OPEN-VERSE-1.0.9-linux-x64.AppImage",
+      "sha256": "8f1ffa5c137a89369ec460811a6b4e224d7f9b4e5ab2a1a99aa9f77914c4d902",
+      "version": "1.0.9"
     },
     "android": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.8/OPEN-VERSE-1.0.8.apk",
@@ -30,6 +30,6 @@
     }
   },
   "checksums": {
-    "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.8/SHA256SUMS.txt"
+    "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.9/SHA256SUMS.txt"
   }
 }
