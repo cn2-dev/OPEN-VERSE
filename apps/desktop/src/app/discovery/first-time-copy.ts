@@ -391,7 +391,7 @@ const fr: FirstTimeCopy = {
   },
   landing: {
     title: 'Bienvenue dans OPEN-VERSE',
-    titlePortal: 'Bienvenue dans Hermes Portal',
+    titlePortal: 'Bienvenue dans OPEN-VERSE Portal',
     signUp: 'S’inscrire pour commencer',
     placeholderIdeas: 'Confiez une tâche à Hermes',
     placeholderRetired: 'Confiez une tâche à votre agent',
@@ -555,7 +555,7 @@ const de: FirstTimeCopy = {
   },
   landing: {
     title: 'Willkommen bei OPEN-VERSE',
-    titlePortal: 'Willkommen bei Hermes Portal',
+    titlePortal: 'Willkommen bei OPEN-VERSE Portal',
     signUp: 'Registrieren und loslegen',
     placeholderIdeas: 'Gib Hermes eine Aufgabe',
     placeholderRetired: 'Gib deinem Agenten eine Aufgabe',
@@ -720,7 +720,7 @@ const es: FirstTimeCopy = {
   },
   landing: {
     title: 'Te damos la bienvenida a OPEN-VERSE',
-    titlePortal: 'Te damos la bienvenida a Hermes Portal',
+    titlePortal: 'Te damos la bienvenida a OPEN-VERSE Portal',
     signUp: 'Regístrate para empezar',
     placeholderIdeas: 'Dale una tarea a Hermes',
     placeholderRetired: 'Dale una tarea a tu agente',
@@ -884,7 +884,7 @@ const ja: FirstTimeCopy = {
   },
   landing: {
     title: 'OPEN-VERSE へようこそ',
-    titlePortal: 'Hermes Portal へようこそ',
+    titlePortal: 'OPEN-VERSE Portal へようこそ',
     signUp: '登録して始める',
     placeholderIdeas: 'Hermes にタスクを任せる',
     placeholderRetired: 'エージェントにタスクを任せる',
@@ -1048,7 +1048,7 @@ const zh: FirstTimeCopy = {
   },
   landing: {
     title: '欢迎使用 OPEN-VERSE',
-    titlePortal: '欢迎使用 Hermes Portal',
+    titlePortal: '欢迎使用 OPEN-VERSE Portal',
     signUp: '注册并开始',
     placeholderIdeas: '给 Hermes 布置任务',
     placeholderRetired: '给你的智能体布置任务',
@@ -1212,7 +1212,7 @@ const zhHant: FirstTimeCopy = {
   },
   landing: {
     title: '歡迎使用 OPEN-VERSE',
-    titlePortal: '歡迎使用 Hermes Portal',
+    titlePortal: '歡迎使用 OPEN-VERSE Portal',
     signUp: '註冊並開始',
     placeholderIdeas: '交辦任務給 Hermes',
     placeholderRetired: '交辦任務給你的代理',
@@ -1376,7 +1376,7 @@ const ru: FirstTimeCopy = {
   },
   landing: {
     title: 'Добро пожаловать в OPEN-VERSE',
-    titlePortal: 'Добро пожаловать в Hermes Portal',
+    titlePortal: 'Добро пожаловать в OPEN-VERSE Portal',
     signUp: 'Зарегистрироваться',
     placeholderIdeas: 'Дайте Hermes задачу',
     placeholderRetired: 'Дайте агенту задачу',
@@ -1540,7 +1540,7 @@ const ar: FirstTimeCopy = {
   },
   landing: {
     title: 'مرحبًا بك في OPEN-VERSE',
-    titlePortal: 'مرحبًا بك في Hermes Portal',
+    titlePortal: 'مرحبًا بك في OPEN-VERSE Portal',
     signUp: 'سجّل للبدء',
     placeholderIdeas: 'أعطِ Hermes مهمة',
     placeholderRetired: 'أعطِ وكيلك مهمة',
