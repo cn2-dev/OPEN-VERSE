@@ -5,17 +5,17 @@
   "platforms": {
     "windows": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.9/OPEN-VERSE-1.0.9-win-x64.exe",
-      "sha256": "40b2dbdc4fdc62d1238253aff9b1d6042e05c47da2e0112220c97f3f5c339d4b",
+      "sha256": "67885010198b73ea6767a30a16db9750318ef1cf3690de069cdbe316646af54b",
       "version": "1.0.9"
     },
     "macos": {
       "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.9/OPEN-VERSE-1.0.9-mac-arm64.dmg",
-      "sha256": "8b0c09b28906708730a0119bc118755d5bacae003a4dfa8ffb027adcee367555",
+      "sha256": "910526868be5e5a8ae212d8f270a7874edf5ffbe7be6ca095652110faa54e220",
       "version": "1.0.9"
     },
     "linux": {
-      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.9/OPEN-VERSE-1.0.9-linux-x64.AppImage",
-      "sha256": "8f1ffa5c137a89369ec460811a6b4e224d7f9b4e5ab2a1a99aa9f77914c4d902",
+      "url": "https://github.com/cn2-dev/open-verse-releases/releases/download/v1.0.9/OPEN-VERSE-1.0.9-linux-x86_64.AppImage",
+      "sha256": "2f9ab3119db349b5ddceb4405a02d4fe2a15e709b88d1e7055a3e2456db121d7",
       "version": "1.0.9"
     },
     "android": {
