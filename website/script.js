@@ -186,3 +186,24 @@ if (revealItems.length) {
     text.textContent = 'Release information unavailable — check back shortly.';
   }
 })();
+
+(function initPolish() {
+  // Sticky nav deepens its shadow once the page scrolls under it.
+  var header = document.querySelector('.site-nav');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Card spotlight: track the cursor so the CSS radial highlight follows it.
+  // Fine pointers only — touch devices keep the plain hover/press states.
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+  document.querySelectorAll('.card').forEach(function (card) {
+    card.addEventListener('pointermove', function (event) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((event.clientX - rect.left) / rect.width * 100) + '%');
+      card.style.setProperty('--my', ((event.clientY - rect.top) / rect.height * 100) + '%');
+    }, { passive: true });
+  });
+})();
