@@ -1,7 +1,7 @@
 {
-  "name": "OPEN-VERSE v1.0.9 — Your Personal AI Universe",
+  "name": "OPEN-VERSE v1.0.9 — One AI. Infinite Possibilities.",
   "short_name": "OPEN-VERSE",
-  "description": "Your Personal AI Universe. A powerful local OPEN-VERSE engine on Windows, macOS, Linux, Android and iOS — sign in with your Google account and pick up anywhere.",
+  "description": "One AI. Infinite Possibilities. A powerful local OPEN-VERSE engine on Windows, macOS, Linux, Android and iOS — sign in with your Google account and pick up anywhere.",
   "id": "/",
   "start_url": "/index.html",
   "scope": "/",
