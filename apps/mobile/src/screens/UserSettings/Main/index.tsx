@@ -344,7 +344,7 @@ export function MainView({ goToPage }: MainViewProps) {
           <View className="w-full flex flex-col" style={{ gap: 12 }}>
             <View className="flex flex-row items-end justify-between">
               <Text style={{ color: '#9F9FA0' }} className="text-sm uppercase">
-                {t('tasks.account_devices')}
+                {t('settings.tasks.account_devices')}
               </Text>
             </View>
             <View
@@ -356,7 +356,7 @@ export function MainView({ goToPage }: MainViewProps) {
                 borderRadius: 8,
               }}>
               <SupportItem
-                title={t('tasks.device_list')}
+                title={t('settings.tasks.device_list')}
                 icon={<Phone size={18} color="#FFF" />}
                 onPress={() => goToPage('account_devices')}
                 borderBottom={false}

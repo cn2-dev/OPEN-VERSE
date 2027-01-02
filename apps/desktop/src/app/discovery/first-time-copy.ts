@@ -297,7 +297,7 @@ const en: FirstTimeCopy = {
 
 const fr: FirstTimeCopy = {
   splash: {
-    eyebrow: 'Hermes Agent',
+    eyebrow: 'OPEN-VERSE',
     title: 'Bienvenue dans Hermes',
     subtitle: 'Confiez-lui une tâche. Il apprend votre façon de travailler et continue pendant votre absence.',
     listLabel: 'Ce que fait Hermes',
@@ -388,7 +388,7 @@ const fr: FirstTimeCopy = {
     }
   },
   landing: {
-    title: 'Bienvenue dans Hermes Agent',
+    title: 'Bienvenue dans OPEN-VERSE',
     titlePortal: 'Bienvenue dans Hermes Portal',
     signUp: 'S’inscrire pour commencer',
     placeholderIdeas: 'Confiez une tâche à Hermes',
@@ -460,7 +460,7 @@ const fr: FirstTimeCopy = {
 
 const de: FirstTimeCopy = {
   splash: {
-    eyebrow: 'Hermes Agent',
+    eyebrow: 'OPEN-VERSE',
     title: 'Willkommen bei Hermes',
     subtitle: 'Gib ihm eine Aufgabe. Er lernt, wie du arbeitest, und macht weiter, während du weg bist.',
     listLabel: 'Was Hermes kann',
@@ -551,7 +551,7 @@ const de: FirstTimeCopy = {
     }
   },
   landing: {
-    title: 'Willkommen bei Hermes Agent',
+    title: 'Willkommen bei OPEN-VERSE',
     titlePortal: 'Willkommen bei Hermes Portal',
     signUp: 'Registrieren und loslegen',
     placeholderIdeas: 'Gib Hermes eine Aufgabe',
@@ -624,7 +624,7 @@ const de: FirstTimeCopy = {
 
 const es: FirstTimeCopy = {
   splash: {
-    eyebrow: 'Hermes Agent',
+    eyebrow: 'OPEN-VERSE',
     title: 'Te damos la bienvenida a Hermes',
     subtitle: 'Dale una tarea. Aprende cómo trabajas y sigue mientras no estás.',
     listLabel: 'Qué hace Hermes',
@@ -715,7 +715,7 @@ const es: FirstTimeCopy = {
     }
   },
   landing: {
-    title: 'Te damos la bienvenida a Hermes Agent',
+    title: 'Te damos la bienvenida a OPEN-VERSE',
     titlePortal: 'Te damos la bienvenida a Hermes Portal',
     signUp: 'Regístrate para empezar',
     placeholderIdeas: 'Dale una tarea a Hermes',
@@ -787,7 +787,7 @@ const es: FirstTimeCopy = {
 
 const ja: FirstTimeCopy = {
   splash: {
-    eyebrow: 'Hermes Agent',
+    eyebrow: 'OPEN-VERSE',
     title: 'Hermes へようこそ',
     subtitle: 'タスクを任せてください。あなたの働き方を学び、留守の間も進め続けます。',
     listLabel: 'Hermes にできること',
@@ -878,7 +878,7 @@ const ja: FirstTimeCopy = {
     }
   },
   landing: {
-    title: 'Hermes Agent へようこそ',
+    title: 'OPEN-VERSE へようこそ',
     titlePortal: 'Hermes Portal へようこそ',
     signUp: '登録して始める',
     placeholderIdeas: 'Hermes にタスクを任せる',
@@ -950,7 +950,7 @@ const ja: FirstTimeCopy = {
 
 const zh: FirstTimeCopy = {
   splash: {
-    eyebrow: 'Hermes Agent',
+    eyebrow: 'OPEN-VERSE',
     title: '欢迎使用 Hermes',
     subtitle: '交给它一个任务。它会了解你的工作方式，并在你离开时继续推进。',
     listLabel: 'Hermes 能做什么',
@@ -1041,7 +1041,7 @@ const zh: FirstTimeCopy = {
     }
   },
   landing: {
-    title: '欢迎使用 Hermes Agent',
+    title: '欢迎使用 OPEN-VERSE',
     titlePortal: '欢迎使用 Hermes Portal',
     signUp: '注册并开始',
     placeholderIdeas: '给 Hermes 布置任务',
@@ -1113,7 +1113,7 @@ const zh: FirstTimeCopy = {
 
 const zhHant: FirstTimeCopy = {
   splash: {
-    eyebrow: 'Hermes Agent',
+    eyebrow: 'OPEN-VERSE',
     title: '歡迎使用 Hermes',
     subtitle: '交給它一項任務。它會了解你的工作方式，並在你離開時繼續進行。',
     listLabel: 'Hermes 能做什麼',
@@ -1204,7 +1204,7 @@ const zhHant: FirstTimeCopy = {
     }
   },
   landing: {
-    title: '歡迎使用 Hermes Agent',
+    title: '歡迎使用 OPEN-VERSE',
     titlePortal: '歡迎使用 Hermes Portal',
     signUp: '註冊並開始',
     placeholderIdeas: '交辦任務給 Hermes',
@@ -1276,7 +1276,7 @@ const zhHant: FirstTimeCopy = {
 
 const ru: FirstTimeCopy = {
   splash: {
-    eyebrow: 'Hermes Agent',
+    eyebrow: 'OPEN-VERSE',
     title: 'Добро пожаловать в Hermes',
     subtitle: 'Дайте задачу. Hermes изучит, как вы работаете, и продолжит, пока вас нет.',
     listLabel: 'Что умеет Hermes',
@@ -1367,7 +1367,7 @@ const ru: FirstTimeCopy = {
     }
   },
   landing: {
-    title: 'Добро пожаловать в Hermes Agent',
+    title: 'Добро пожаловать в OPEN-VERSE',
     titlePortal: 'Добро пожаловать в Hermes Portal',
     signUp: 'Зарегистрироваться',
     placeholderIdeas: 'Дайте Hermes задачу',
@@ -1439,7 +1439,7 @@ const ru: FirstTimeCopy = {
 
 const ar: FirstTimeCopy = {
   splash: {
-    eyebrow: 'Hermes Agent',
+    eyebrow: 'OPEN-VERSE',
     title: 'مرحبًا بك في Hermes',
     subtitle: 'أعطه مهمة. يتعلّم طريقة عملك ويواصل أثناء غيابك.',
     listLabel: 'ما يفعله Hermes',
@@ -1530,7 +1530,7 @@ const ar: FirstTimeCopy = {
     }
   },
   landing: {
-    title: 'مرحبًا بك في Hermes Agent',
+    title: 'مرحبًا بك في OPEN-VERSE',
     titlePortal: 'مرحبًا بك في Hermes Portal',
     signUp: 'سجّل للبدء',
     placeholderIdeas: 'أعطِ Hermes مهمة',

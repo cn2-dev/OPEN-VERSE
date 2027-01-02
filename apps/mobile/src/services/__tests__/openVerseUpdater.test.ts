@@ -7,7 +7,7 @@ jest.mock('@dr.pogodin/react-native-fs', () => ({}));
 
 import { Alert } from 'react-native';
 
-import { checkForOpenVerseUpdate, isNewerVersion } from '@/services/openVerseUpdater';
+import { checkForOpenVerseUpdate, isNewerVersion, probeOpenVerseUpdate } from '@/services/openVerseUpdater';
 
 describe('isNewerVersion', () => {
   test('higher major is newer', () => {
@@ -83,6 +83,36 @@ describe('checkForOpenVerseUpdate', () => {
     await checkForOpenVerseUpdate();
 
     expect(alert).toHaveBeenCalledTimes(1);
+  });
+
+  test('probe returns the newer build without alerting (the drawer banner path)', async () => {
+    serveManifest({
+      version: '2.0.5',
+      platforms: {
+        android: { url: 'https://example.test/OPEN-VERSE-2.0.5.apk', version: '2.0.5' },
+        ios: { url: 'https://example.test/OPEN-VERSE-2.0.5.ipa', version: '2.0.5' },
+      },
+    });
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+
+    const info = await probeOpenVerseUpdate();
+
+    expect(alert).not.toHaveBeenCalled();
+    expect(info?.version).toBe('2.0.5');
+    expect(info?.url).toContain('2.0.5');
+    expect(['android', 'ios']).toContain(info?.platform);
+  });
+
+  test('probe returns null when this build is already current', async () => {
+    serveManifest({
+      version: '2.0.3',
+      platforms: {
+        android: { url: 'https://example.test/OPEN-VERSE-2.0.3.apk', version: '2.0.3' },
+        ios: { url: 'https://example.test/OPEN-VERSE-2.0.3.ipa', version: '2.0.3' },
+      },
+    });
+
+    await expect(probeOpenVerseUpdate()).resolves.toBeNull();
   });
 
   test('a manifest without a platform version falls back to the release version', async () => {

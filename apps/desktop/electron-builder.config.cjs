@@ -96,6 +96,18 @@ const publicUrl = feedContract.feedBaseUrl(process.env.CLOUDFLARE_R2_PUBLIC_URL)
 const linuxFeed = channelRequest || (light && feedChannel !== 'canary')
   ? null
   : feedContract.linuxFeed(feedChannel, 'x64', light)
+// OPEN-VERSE release builds (OPENVERSE_RELEASE_FEED=1, set only by the release
+// workflow): artifact names ARE the public download names, and the baked update
+// feed is the public releases repo, so electron-updater polls latest.yml & co.
+// from there. The workflow still passes --publish never and uploads manually;
+// this controls only what is baked into the app and generated beside the
+// artifacts. Every other build keeps the upstream feed behaviour untouched.
+const releaseFeed = process.env.OPENVERSE_RELEASE_FEED === '1' && !channelRequest && !store
+/** @type {Array<{ provider: 'github', owner: string, repo: string, channel: string }> | null} */
+const releasePublish = releaseFeed
+  ? [{ provider: 'github', owner: 'cn2-dev', repo: 'open-verse-releases', channel: 'latest' }]
+  : null
+
 const autoUpdateFeed = sideloadAutoUpdateFeed({
   tag: process.env.HERMES_PAYLOAD_TAG,
   store,
@@ -122,7 +134,9 @@ module.exports = {
   // A store build is archived, never served to a feed — prefix its artifact
   // so it can't collide with the out-of-store MSIX of the same tag/arch, and
   // the release pipeline can keep the two apart.
-  artifactName: `${store ? 'Store-' : ''}${artifactNamePascal}-${artifactVersionPattern}-\${os}-\${arch}.\${ext}`,
+  artifactName: releaseFeed
+    ? `OPEN-VERSE-${artifactVersionPattern}-\${os}-\${arch}.\${ext}`
+    : `${store ? 'Store-' : ''}${artifactNamePascal}-${artifactVersionPattern}-\${os}-\${arch}.\${ext}`,
   icon: 'assets/icon',
   // The electron-updater feed. CI builds set CLOUDFLARE_R2_PUBLIC_URL (the R2
   // public bucket / custom domain) and publish there — the feed yml, blockmaps
@@ -134,13 +148,13 @@ module.exports = {
   // HERMES_DESKTOP_NO_PUBLISH forces publish: null so the release adapter can
   // upload artifacts directly to the target release repo (e.g. open-verse-releases)
   // instead of electron-builder auto-publishing to GITHUB_REPOSITORY.
-  publish: process.env.HERMES_DESKTOP_NO_PUBLISH ? null : channelRequest ? null : !channel
+  publish: releasePublish ?? (process.env.HERMES_DESKTOP_NO_PUBLISH ? null : channelRequest ? null : !channel
     ? null
     : [
         publicUrl
           ? { provider: 'generic', url: publicUrl, channel }
           : { provider: 'github', owner, repo, channel }
-      ],
+      ]),
   extraMetadata: {
     name: appNamePascal,
     // Electron reads productName before main.ts pins userData. Only stable
@@ -210,13 +224,13 @@ module.exports = {
     // Electron 44 no longer supports macOS 11 or 12.
     minimumSystemVersion: '13.0',
     // The packaged client reads this generated app-update.yml by default.
-    publish: channelRequest?.receiverCandidate
+    publish: releasePublish ?? (channelRequest?.receiverCandidate
       ? [{ provider: 'generic', url: `${channelRequest.publicBase}/releases/darwin/stable/`, channel: 'stable' }]
       : channelRequest
       ? [{ provider: 'generic', url: `${channelRequest.publicBase}/releases/channel-builds/${channelRequest.buildId}/darwin/`, channel: 'latest' }]
       : publicUrl && channel && macFeed
       ? [{ provider: 'generic', url: `${publicUrl}/${macFeed.directory}/`, channel: macFeed.channel }]
-      : null,
+      : null),
     category: 'public.app-category.developer-tools',
     extendInfo: {
       CFBundleDisplayName: displayName,
@@ -351,7 +365,7 @@ module.exports = {
     // The packaged AppImage updater reads the app-update.yml generated from this.
     // Cloudflare R2 rejects multipart Range requests with HTTP 400, which otherwise
     // forces electron-updater to fall back from ~10–25 MiB deltas to full 1.8+ GiB downloads.
-    publish: publicUrl && channel && linuxFeed
+    publish: releasePublish ?? (publicUrl && channel && linuxFeed
       ? [
           {
             provider: 'generic',
@@ -360,7 +374,7 @@ module.exports = {
             useMultipleRangeRequest: false
           }
         ]
-      : null
+      : null)
   }
 }
 

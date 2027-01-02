@@ -74,7 +74,7 @@ export default function AccountDevicesSettings({ goToPage }: { goToPage: (page: 
           className="flex flex-row items-center gap-2"
         >
           <User size={24} color="#FFF" />
-          <Text className="text-white text-base font-medium">{t('tasks.account_devices')}</Text>
+          <Text className="text-white text-base font-medium">{t('settings.tasks.account_devices')}</Text>
         </TouchableOpacity>
       </View>
 
@@ -82,7 +82,7 @@ export default function AccountDevicesSettings({ goToPage }: { goToPage: (page: 
         <View className="flex-1 items-center justify-center py-4">
           <Plug size={40} color="#5B6B8C" />
           <Text className="mt-3 text-sm text-[#5B6B8C]">
-            {t('tasks.no_devices')}
+            {t('settings.tasks.no_devices')}
           </Text>
         </View>
       </View>

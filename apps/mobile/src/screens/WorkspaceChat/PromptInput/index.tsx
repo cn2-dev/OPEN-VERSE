@@ -35,7 +35,7 @@ import useSpeechToText from "@/hooks/useSpeechToText";
 import { useTranslation } from "react-i18next";
 
 const defaultPadding = [0, 0, 32]; // top padding for snap points
-export const snapPointsDefault = ["22%", "60%", "100%"];
+export const snapPointsDefault = ["18%", "60%", "100%"];
 
 interface PromptInputProps {
   attachmentHandler: AttachmentInterface;
@@ -134,13 +134,19 @@ export default function PromptInput({ attachmentHandler }: PromptInputProps) {
     const actionMenuHeight = isFullScreen
       ? ACTION_MENU_HEIGHT * 2
       : ACTION_MENU_HEIGHT;
-    return (
+    const filledHeight =
       screenDimensions.height * currentSnapPoint -
       insets.bottom -
       actionMenuHeight -
-      keyboardHeight
-    );
-  }, [sheetIndex, keyboardHeight]);
+      keyboardHeight;
+    // Collapsed sheet: the input is a composer, not a page — cap it to a few
+    // lines so the sheet doesn't read as a tall empty black box (tapping the
+    // input expands to the middle snap point, where it fills again).
+    if (sheetIndex === 0 && !isFullScreen) {
+      return Math.max(56, Math.min(filledHeight, 76));
+    }
+    return filledHeight;
+  }, [sheetIndex, keyboardHeight, isFullScreen]);
 
   // Do not manage the cursor/selection from JS here. IME-based keyboards
   // (Japanese, Korean, Chinese, etc.) replace the composing text in place

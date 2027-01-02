@@ -83,7 +83,7 @@ function mount(route = '/', page?: ReactNode) {
 it.each([
   [en.profiles.title, '/profiles'],
   [CONNECTIONS, '/connections'],
-  ['Hermes Market', '/capabilities'],
+  ['OPEN-VERSE Market', '/capabilities'],
   [en.simplifiedAgents.library, '/artifacts'],
   [en.cron.title, '/cron']
 ])('opens %s using its existing destination', (label, route) => {
@@ -124,9 +124,9 @@ it('opens the available Inbox and reflects its unread count', () => {
   expect(screen.queryByRole('button', inbox)).toBeNull()
 })
 
-it('keeps Hermes Market active on one of its tabs', () => {
+it('keeps OPEN-VERSE Market active on one of its tabs', () => {
   const navigate = mount('/capabilities?tab=skills')
-  const button = screen.getByRole('button', { name: 'Hermes Market' })
+  const button = screen.getByRole('button', { name: 'OPEN-VERSE Market' })
   expect(button.getAttribute('aria-current')).toBe('page')
   fireEvent.click(button)
   expect(navigate).toHaveBeenCalledWith(expect.objectContaining({ route: '/capabilities' }))
@@ -136,7 +136,7 @@ it('keeps Connections active on one of its tabs', () => {
   const navigate = mount('/connections?tab=messaging')
   const button = screen.getByRole('button', { name: CONNECTIONS })
   expect(button.getAttribute('aria-current')).toBe('page')
-  expect(screen.getByRole('button', { name: 'Hermes Market' }).hasAttribute('aria-current')).toBe(false)
+  expect(screen.getByRole('button', { name: 'OPEN-VERSE Market' }).hasAttribute('aria-current')).toBe(false)
   fireEvent.click(button)
   expect(navigate).toHaveBeenCalledWith(expect.objectContaining({ route: '/connections' }))
 })
@@ -217,7 +217,7 @@ it('follows the focused chat tile instead of the workspace page underneath it', 
   )
   noteActiveTreeGroup('workspace-group')
   mount('/capabilities?tab=skills')
-  const capabilities = screen.getByRole('button', { name: 'Hermes Market' })
+  const capabilities = screen.getByRole('button', { name: 'OPEN-VERSE Market' })
   const chats = screen.getByRole('button', { name: 'Chats' })
   expect(capabilities.getAttribute('aria-current')).toBe('page')
   act(() => noteActiveTreeGroup('chat-group'))
@@ -352,7 +352,7 @@ describe('the open destination folds its own panel (Figma 1054:20985 / 1054:2166
   it('re-picks non-chat destinations directly without a page panel (HADESK-265)', () => {
     $widthClass.set('wide')
     const navigate = mount('/capabilities', <PanelPage />)
-    const capabilities = screen.getByRole('button', { name: 'Hermes Market' })
+    const capabilities = screen.getByRole('button', { name: 'OPEN-VERSE Market' })
 
     expect(capabilities.hasAttribute('aria-expanded')).toBe(false)
     fireEvent.click(capabilities)

@@ -525,7 +525,7 @@ describe('a newcomer’s landing as they settle in (Onboarding 03)', () => {
     $guidanceLedger.set({ renameSplash: 'not_applicable' })
     renderLanding()
 
-    expect(heading()).toBe('Welcome to Hermes Agent')
+    expect(heading()).toBe('Welcome to OPEN-VERSE')
     expect(screen.getByText('What would you like your agent to work on?')).toBeTruthy()
   })
 
@@ -534,7 +534,7 @@ describe('a newcomer’s landing as they settle in (Onboarding 03)', () => {
     $guidanceLedger.set({ renameSplash: 'not_applicable' })
     renderLanding()
 
-    expect(heading()).toBe('Welcome to Hermes Portal')
+    expect(heading()).toBe('Welcome to OPEN-VERSE')
     expect(screen.getByText(copy.landing.subtitleRetired)).toBeTruthy()
   })
 

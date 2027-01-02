@@ -16,6 +16,7 @@ import { useLocation, useNavigate } from 'react-router'
 import catalogWingRetro from '@/assets/catalog-wing-retro.svg'
 import figmaRobot from '@/assets/figma-rail-robot.svg'
 import { $activeTreeGroup } from '@/components/pane-shell/tree/store'
+import { GoogleAccountNavButton } from '@/components/google-account-row'
 import { Button } from '@/components/ui/button'
 import { Codicon } from '@/components/ui/codicon'
 import { Tip, TipKeybindLabel } from '@/components/ui/tooltip'
@@ -913,7 +914,7 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
     },
     {
       id: 'capabilities',
-      label: 'Hermes Market',
+      label: 'OPEN-VERSE Market',
       icon: 'plug',
       area: 'capabilities',
       route: CAPABILITIES_ROUTE,
@@ -1071,7 +1072,7 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
     >
       <div className="portal-nav-header" data-slot="global-nav-header" data-window-drag="">
         <GlobalNavWingBadge collapsed={collapsed} compact={compact} navId={navId} onToggle={toggleNav} />
-        <span className="portal-nav-brand">Hermes Agent</span>
+        <span className="portal-nav-brand">OPEN-VERSE</span>
         <Tip label={t.titlebar.search}>
           <Button
             aria-hidden={progress < 1 ? true : undefined}
@@ -1106,6 +1107,7 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
       )}
       <div className="portal-rail-group portal-rail-foot">
         {footer}
+        <GoogleAccountNavButton />
         <PortalUpdateRow />
         <PortalSettingsMenu active={view === 'settings'} />
       </div>

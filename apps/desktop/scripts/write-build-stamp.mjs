@@ -255,7 +255,14 @@ export function buildStampPayload(stamp, env = process.env, platform = process.p
   if (variant === 'bundled' && platform === 'darwin') base.signedDmg = true
 
   // Linux bundles ship only an AppImage; the app falls back to external when it runs as anything else.
-  const native = { win32: 'app-installer', darwin: 'electron-updater', linux: 'electron-updater' }[platform]
+  // OPEN-VERSE release builds ship NSIS on Windows (not MSIX), so their native
+  // owner is electron-updater against the public releases feed; app-installer
+  // stays for MSIX builds, which register a feed source with Windows.
+  const native = {
+    win32: env.OPENVERSE_RELEASE_FEED === '1' ? 'electron-updater' : 'app-installer',
+    darwin: 'electron-updater',
+    linux: 'electron-updater'
+  }[platform]
   const updateMechanism = {
     '': 'self',
     bootstrap: 'self',

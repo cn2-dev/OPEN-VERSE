@@ -58,43 +58,69 @@ async function installAndroidApkInPlace(apkUrl: string): Promise<void> {
   await openApkUrlInBrowser(apkUrl);
 }
 
-export async function checkForOpenVerseUpdate(): Promise<void> {
+export interface OpenVerseUpdateInfo {
+  version: string;
+  url: string;
+  platform: 'android' | 'ios';
+}
+
+/**
+ * One manifest fetch, no alert: returns the update this platform should move
+ * to, or null when this build is current (or offline). The manifest's
+ * top-level version is the DESKTOP release; a platform whose build a release
+ * did not rebuild keeps its own version in its entry, and comparing against
+ * the desktop's would offer this app an "update" that is the build it
+ * already runs — every launch, forever. So the platform entry wins.
+ */
+export async function probeOpenVerseUpdate(): Promise<OpenVerseUpdateInfo | null> {
   try {
     const res = await fetch(LATEST_JSON_URL, { cache: 'no-store' });
-    if (!res.ok) return;
+    if (!res.ok) return null;
     const manifest: LatestManifest = await res.json();
     const platformKey = Platform.OS === 'ios' ? 'ios' : 'android';
     const target = manifest.platforms?.[platformKey];
     const targetUrl = target?.url;
-    if (!targetUrl) return;
+    if (!targetUrl) return null;
 
-    // The manifest's top-level version is the DESKTOP release. A platform
-    // whose build this release did not rebuild keeps its own version in its
-    // entry, and comparing against the desktop's would offer this app an
-    // "update" that is the build it already runs - every launch, forever.
     const version = target?.version || manifest.version;
     if (!version || !isNewerVersion(version, DeviceInfo.getVersion())) {
-      return;
+      return null;
     }
 
-    Alert.alert(
-      'OPEN-VERSE Update Available',
-      `Version ${version} is available. Install now to upgrade in-place without losing your local data.`,
-      [
-        { text: 'Later', style: 'cancel' },
-        {
-          text: 'Update',
-          onPress: () => {
-            if (Platform.OS === 'android') {
-              void installAndroidApkInPlace(targetUrl);
-            } else {
-              void Linking.openURL(targetUrl);
-            }
-          },
-        },
-      ]
-    );
+    return { version, url: targetUrl, platform: platformKey };
   } catch {
     // Fail silently on offline startup
+    return null;
   }
+}
+
+/** Download + hand to the OS installer (Android in-place APK; iOS opens the IPA download). */
+export async function installOpenVerseUpdate(url: string): Promise<void> {
+  if (Platform.OS === 'android') {
+    await installAndroidApkInPlace(url);
+  } else {
+    await Linking.openURL(url);
+  }
+}
+
+/** The launch-time prompt: one alert, its Update button installs in place. */
+export function promptOpenVerseUpdate(info: OpenVerseUpdateInfo): void {
+  Alert.alert(
+    'OPEN-VERSE Update Available',
+    `Version ${info.version} is available. Install now to upgrade in-place without losing your local data.`,
+    [
+      { text: 'Later', style: 'cancel' },
+      {
+        text: 'Update',
+        onPress: () => {
+          void installOpenVerseUpdate(info.url);
+        },
+      },
+    ]
+  );
+}
+
+export async function checkForOpenVerseUpdate(): Promise<void> {
+  const info = await probeOpenVerseUpdate();
+  if (info) promptOpenVerseUpdate(info);
 }

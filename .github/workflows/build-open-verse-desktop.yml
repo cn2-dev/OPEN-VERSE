@@ -4,14 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag to publish installers to (e.g. v1.0.8)'
+        description: 'Release tag to publish installers to (e.g. v1.0.9)'
         required: true
-        default: 'v1.0.8'
+        default: 'v1.0.9'
         type: string
       version:
-        description: 'Application version baked into the installers (e.g. 1.0.8)'
+        description: 'Application version baked into the installers (e.g. 1.0.9)'
         required: true
-        default: '1.0.8'
+        default: '1.0.9'
         type: string
 
 permissions:
@@ -37,10 +37,10 @@ jobs:
             os: ubuntu-latest
             builder_args: --linux AppImage --publish never
             artifact_glob: apps/desktop/release/*.AppImage
-            asset_suffix: linux-x86_64.AppImage
+            asset_suffix: linux-x64.AppImage
           - platform: macos
             os: macos-15
-            builder_args: --mac dmg --publish never
+            builder_args: --mac dmg zip --publish never
             artifact_glob: apps/desktop/release/*.dmg
             asset_suffix: mac-arm64.dmg
           - platform: windows
@@ -54,6 +54,7 @@ jobs:
       RELEASE_TAG: ${{ inputs.tag }}
       HERMES_DESKTOP_VARIANT: bundled
       HERMES_PAYLOAD_VERSION: ${{ inputs.version }}
+      OPENVERSE_RELEASE_FEED: '1'
 
     steps:
       - name: Checkout repository
@@ -113,7 +114,6 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
           GH_TOKEN: ${{ github.token }}
-          HERMES_DESKTOP_NO_PUBLISH: '1'
           HERMES_PYTHON: ${{ steps.python.outputs.python-path }}
         run: pnpm --dir apps/desktop run builder ${{ matrix.builder_args }}
 
@@ -151,7 +151,17 @@ jobs:
               --title "OPEN-VERSE $RELEASE_TAG" \
               --notes "OPEN-VERSE $RELEASE_TAG - bundled desktop installers and mobile apps." || true
           fi
-          gh release upload "$RELEASE_TAG" "OPEN-VERSE-${APP_VERSION}-${{ matrix.asset_suffix }}" --clobber --repo "$RELEASE_REPO"
+          files=("OPEN-VERSE-${APP_VERSION}-${{ matrix.asset_suffix }}")
+          # electron-updater feed files generated beside the artifacts
+          # (latest*.yml + blockmaps), plus the macOS zip the updater installs.
+          for f in apps/desktop/release/*.yml apps/desktop/release/*.blockmap apps/desktop/release/OPEN-VERSE-${APP_VERSION}-mac-*.zip; do
+            [ -e "$f" ] && files+=("$f")
+          done
+          if ! ls apps/desktop/release/*.yml >/dev/null 2>&1; then
+            echo "::error::electron-updater feed (*.yml) was not generated for ${{ matrix.platform }}"
+            exit 1
+          fi
+          gh release upload "$RELEASE_TAG" "${files[@]}" --clobber --repo "$RELEASE_REPO"
 
       - name: Upload checksum artifact
         uses: actions/upload-artifact@v7
@@ -190,7 +200,7 @@ jobs:
           names = [
               f"OPEN-VERSE-{app}-win-x64.exe",
               f"OPEN-VERSE-{app}-mac-arm64.dmg",
-              f"OPEN-VERSE-{app}-linux-x86_64.AppImage",
+              f"OPEN-VERSE-{app}-linux-x64.AppImage",
           ]
           digests = {}
           for path in pathlib.Path("checksums").glob("*.sha256"):
@@ -246,7 +256,7 @@ jobs:
           mapping = {
               "windows": f"OPEN-VERSE-{app}-win-x64.exe",
               "macos": f"OPEN-VERSE-{app}-mac-arm64.dmg",
-              "linux": f"OPEN-VERSE-{app}-linux-x86_64.AppImage",
+              "linux": f"OPEN-VERSE-{app}-linux-x64.AppImage",
           }
           for key, name in mapping.items():
               platforms[key] = {

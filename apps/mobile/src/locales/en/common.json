@@ -827,6 +827,15 @@
     }
   },
   "drawer": {
+    "chats": "Chats",
+    "agents": "Agents",
+    "routines": "Routines",
+    "notifications": "Notifications",
+    "update_available": "Update v{{version}} available",
+    "update_available_subtitle": "Tap to download and install",
+    "signed_in_with_google": "Signed in with Google",
+    "not_signed_in": "Not signed in",
+    "sign_in_with_google": "Sign in with Google",
     "workspaces": "Workspaces",
     "scheduled_jobs": "Scheduled jobs",
     "scheduled_jobs_unseen_one": "Scheduled jobs, {{count}} unseen result",

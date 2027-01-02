@@ -25,7 +25,7 @@ interface Copy {
 
 const copy: Record<BundledLocale, Copy> = {
   en: {
-    welcome: 'Welcome to Hermes Agent',
+    welcome: 'Welcome to OPEN-VERSE',
     intro: 'Create a Nous account or sign in to an existing one.',
     other: 'Other ways to use Hermes',
     selfHosted: 'Connect to a self-hosted agent',
@@ -46,7 +46,7 @@ const copy: Record<BundledLocale, Copy> = {
     refreshList: 'Refresh agent list'
   },
   de: {
-    welcome: 'Willkommen bei Hermes Agent',
+    welcome: 'Willkommen bei OPEN-VERSE',
     intro: 'Erstelle ein Nous-Konto oder melde dich mit einem bestehenden Konto an.',
     other: 'Weitere Möglichkeiten, Hermes zu nutzen',
     selfHosted: 'Mit einem selbst gehosteten Agenten verbinden',
@@ -67,7 +67,7 @@ const copy: Record<BundledLocale, Copy> = {
     refreshList: 'Agentenliste aktualisieren'
   },
   es: {
-    welcome: 'Te damos la bienvenida a Hermes Agent',
+    welcome: 'Te damos la bienvenida a OPEN-VERSE',
     intro: 'Crea una cuenta de Nous o inicia sesión con una que ya tengas.',
     other: 'Otras formas de usar Hermes',
     selfHosted: 'Conectar con un agente autoalojado',
@@ -88,7 +88,7 @@ const copy: Record<BundledLocale, Copy> = {
     refreshList: 'Actualizar lista de agentes'
   },
   fr: {
-    welcome: 'Bienvenue dans Hermes Agent',
+    welcome: 'Bienvenue dans OPEN-VERSE',
     intro: 'Créez un compte Nous ou connectez-vous à un compte existant.',
     other: 'Autres façons d’utiliser Hermes',
     selfHosted: 'Se connecter à un agent auto-hébergé',
@@ -109,7 +109,7 @@ const copy: Record<BundledLocale, Copy> = {
     refreshList: 'Actualiser la liste des agents'
   },
   ja: {
-    welcome: 'Hermes Agent へようこそ',
+    welcome: 'OPEN-VERSE へようこそ',
     intro: 'Nous アカウントを作成するか、既存のアカウントでサインインしてください。',
     other: 'Hermes を使うその他の方法',
     selfHosted: 'セルフホストのエージェントに接続',
@@ -130,7 +130,7 @@ const copy: Record<BundledLocale, Copy> = {
     refreshList: 'エージェント一覧を更新'
   },
   ru: {
-    welcome: 'Добро пожаловать в Hermes Agent',
+    welcome: 'Добро пожаловать в OPEN-VERSE',
     intro: 'Создайте аккаунт Nous или войдите в существующий.',
     other: 'Другие способы использовать Hermes',
     selfHosted: 'Подключиться к агенту на своём сервере',
@@ -151,7 +151,7 @@ const copy: Record<BundledLocale, Copy> = {
     refreshList: 'Обновить список агентов'
   },
   zh: {
-    welcome: '欢迎使用 Hermes Agent',
+    welcome: '欢迎使用 OPEN-VERSE',
     intro: '创建 Nous 账号或登录现有账号。',
     other: '其他使用 Hermes 的方式',
     selfHosted: '连接到自托管智能体',
@@ -172,7 +172,7 @@ const copy: Record<BundledLocale, Copy> = {
     refreshList: '刷新智能体列表'
   },
   'zh-hant': {
-    welcome: '歡迎使用 Hermes Agent',
+    welcome: '歡迎使用 OPEN-VERSE',
     intro: '建立 Nous 帳號或登入現有帳號。',
     other: '其他使用 Hermes 的方式',
     selfHosted: '連線至自行架設的代理程式',
@@ -193,7 +193,7 @@ const copy: Record<BundledLocale, Copy> = {
     refreshList: '重新整理代理程式清單'
   },
   ar: {
-    welcome: 'مرحبًا بك في Hermes Agent',
+    welcome: 'مرحبًا بك في OPEN-VERSE',
     intro: 'أنشئ حساب Nous أو سجّل الدخول إلى حساب موجود.',
     other: 'طرق أخرى لاستخدام Hermes',
     selfHosted: 'الاتصال بوكيل تستضيفه بنفسك',

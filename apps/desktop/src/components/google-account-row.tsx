@@ -1,10 +1,14 @@
 import { useStore } from '@nanostores/react'
 import { useCallback, useState } from 'react'
 
+import { SETTINGS_ROUTE } from '@/app/routes'
+import { $widthClass } from '@/app/redesign/breakpoints'
+import { Codicon } from '@/components/ui/codicon'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useI18n } from '@/i18n'
 import { cn } from '@/lib/utils'
+import { $globalNavEffectiveWidth, globalNavProgress } from '@/store/global-nav'
 import { $googleAccount, applyGoogleAccountStatus } from '@/store/google-account'
 
 export interface GoogleAccountRowProps {
@@ -102,15 +106,18 @@ export function GoogleAccountRow({ variant = 'settings', className }: GoogleAcco
 /**
  * The signed-in person, as a button in the narrow navigation rail.
  *
- * The redesign shell's global nav is a rail, not a sidebar: there is no room
- * for a name, an email and a button side by side. So the rail carries the
- * AVATAR, and the identity opens on demand — one click, the name and the
- * email, and the one way out. The identity is still the real one Google
- * returned; nothing is invented here either.
+ * Expanded rail (Gemini-style foot): the avatar, the real name and email on
+ * the left, a gear at the right that opens Settings. Clicking the identity
+ * opens the account popover (the one way out). Collapsed rail: avatar only,
+ * same popover. The identity is still the real one Google returned; nothing
+ * is invented here either.
  */
 export function GoogleAccountNavButton({ className }: { className?: string }) {
   const { t } = useI18n()
   const status = useStore($googleAccount)
+  const width = useStore($globalNavEffectiveWidth)
+  const compact = useStore($widthClass) === 'compact'
+  const collapsed = globalNavProgress(width) === 0 || compact
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
 
@@ -136,20 +143,45 @@ export function GoogleAccountNavButton({ className }: { className?: string }) {
     return null
   }
 
+  const identity = (
+    <>
+      <AccountAvatar email={account.email} name={account.name} picture={account.picture} size="lg" />
+      <span className="min-w-0 flex-1 text-left">
+        <span className="block truncate text-xs font-medium text-(--ui-text-primary)">{account.name}</span>
+        <span className="block truncate text-[0.6875rem] text-(--ui-text-tertiary)">{account.email}</span>
+      </span>
+    </>
+  )
+
   return (
+    <div className="flex items-center gap-1">
     <Popover onOpenChange={setOpen} open={open}>
       <PopoverTrigger asChild>
-        <button
-          aria-label={account.name}
-          className={cn(
-            'grid size-8 place-items-center overflow-hidden rounded-full ring-1 ring-(--ui-stroke-secondary) transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--dt-primary)',
-            className
-          )}
-          data-testid="google-account-nav-button"
-          type="button"
-        >
-          <AccountAvatar email={account.email} name={account.name} picture={account.picture} />
-        </button>
+        {collapsed ? (
+          <button
+            aria-label={account.name}
+            className={cn(
+              'grid size-8 place-items-center overflow-hidden rounded-full ring-1 ring-(--ui-stroke-secondary) transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--dt-primary)',
+              className
+            )}
+            data-testid="google-account-nav-button"
+            type="button"
+          >
+            <AccountAvatar email={account.email} name={account.name} picture={account.picture} />
+          </button>
+        ) : (
+          <button
+            aria-label={account.name}
+            className={cn(
+              'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 transition-colors hover:bg-(--ui-bg-quaternary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--dt-primary)',
+              className
+            )}
+            data-testid="google-account-nav-button"
+            type="button"
+          >
+            {identity}
+          </button>
+        )}
       </PopoverTrigger>
       <PopoverContent align="end" className="w-64 p-3" side="top">
         <div className="flex items-center gap-3">
@@ -170,6 +202,20 @@ export function GoogleAccountNavButton({ className }: { className?: string }) {
         </Button>
       </PopoverContent>
     </Popover>
+    {!collapsed && (
+      <button
+        aria-label={t.commandCenter.settings}
+        className="grid size-8 shrink-0 place-items-center rounded-full text-(--ui-text-secondary) transition-colors hover:bg-(--ui-bg-quaternary) hover:text-(--ui-text-primary) focus-visible:outline-2 focus-visible:outline-(--dt-primary)"
+        data-testid="google-account-settings-button"
+        onClick={() => {
+          window.location.hash = `#${SETTINGS_ROUTE}`
+        }}
+        type="button"
+      >
+        <Codicon name="settings-gear" />
+      </button>
+    )}
+    </div>
   )
 }
 

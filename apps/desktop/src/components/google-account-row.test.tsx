@@ -114,8 +114,9 @@ describe('GoogleAccountNavButton', () => {
 
     fireEvent.click(trigger)
 
-    await waitFor(() => expect(screen.getByText('person@example.com')).toBeTruthy())
-    expect(screen.getByText('A Person')).toBeTruthy()
+    // The expanded rail row shows the email inline; the popover repeats it.
+    await waitFor(() => expect(screen.getAllByText('person@example.com').length).toBeGreaterThan(0))
+    expect(screen.getAllByText('A Person').length).toBeGreaterThan(0)
     expect(screen.getByRole('button', { name: /sign out/i })).toBeTruthy()
   })
 
