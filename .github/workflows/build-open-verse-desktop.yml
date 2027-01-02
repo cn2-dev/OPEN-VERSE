@@ -113,7 +113,10 @@ jobs:
       - name: Package bundled desktop installer (unsigned)
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-          GH_TOKEN: ${{ github.token }}
+          # No token for the builder: with a publish feed configured its GitHub
+          # publisher still tries to upload (racing the manual upload below
+          # into 422s). Feed files are generated either way; uploading is ours.
+          GH_TOKEN: ''
           HERMES_PYTHON: ${{ steps.python.outputs.python-path }}
         run: pnpm --dir apps/desktop run builder ${{ matrix.builder_args }}
 
@@ -164,6 +167,11 @@ jobs:
             echo "::error::electron-updater feed (*.yml) was not generated for ${{ matrix.platform }}"
             exit 1
           fi
+          # Delete-then-upload per file: a builder-raced or stale asset with the
+          # same name makes a plain --clobber upload fail with HTTP 422.
+          for f in "${files[@]}"; do
+            gh release delete-asset "$RELEASE_TAG" "$(basename "$f")" --repo "$RELEASE_REPO" --yes >/dev/null 2>&1 || true
+          done
           gh release upload "$RELEASE_TAG" "${files[@]}" --clobber --repo "$RELEASE_REPO"
 
       - name: Upload checksum artifact
