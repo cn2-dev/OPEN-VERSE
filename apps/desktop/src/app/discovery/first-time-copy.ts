@@ -191,7 +191,8 @@ const en: FirstTimeCopy = {
           lattice: 'Lattice',
           wing: 'Wing',
           karborn: 'Karborn',
-          vanilla: 'Vanilla'
+          vanilla: 'Vanilla',
+          infinity: 'OPEN-VERSE Infinity'
         }
       }
     },
@@ -354,7 +355,8 @@ const fr: FirstTimeCopy = {
           lattice: 'Lattice',
           wing: 'Wing',
           karborn: 'Karborn',
-          vanilla: 'Vanilla'
+          vanilla: 'Vanilla',
+          infinity: 'OPEN-VERSE Infinity'
         }
       }
     },
@@ -517,7 +519,8 @@ const de: FirstTimeCopy = {
           lattice: 'Lattice',
           wing: 'Wing',
           karborn: 'Karborn',
-          vanilla: 'Vanilla'
+          vanilla: 'Vanilla',
+          infinity: 'OPEN-VERSE Infinity'
         }
       }
     },
@@ -681,7 +684,8 @@ const es: FirstTimeCopy = {
           lattice: 'Lattice',
           wing: 'Wing',
           karborn: 'Karborn',
-          vanilla: 'Vanilla'
+          vanilla: 'Vanilla',
+          infinity: 'OPEN-VERSE Infinity'
         }
       }
     },
@@ -844,7 +848,8 @@ const ja: FirstTimeCopy = {
           lattice: 'Lattice',
           wing: 'Wing',
           karborn: 'Karborn',
-          vanilla: 'Vanilla'
+          vanilla: 'Vanilla',
+          infinity: 'OPEN-VERSE Infinity'
         }
       }
     },
@@ -1007,7 +1012,8 @@ const zh: FirstTimeCopy = {
           lattice: 'Lattice',
           wing: 'Wing',
           karborn: 'Karborn',
-          vanilla: 'Vanilla'
+          vanilla: 'Vanilla',
+          infinity: 'OPEN-VERSE Infinity'
         }
       }
     },
@@ -1170,7 +1176,8 @@ const zhHant: FirstTimeCopy = {
           lattice: 'Lattice',
           wing: 'Wing',
           karborn: 'Karborn',
-          vanilla: 'Vanilla'
+          vanilla: 'Vanilla',
+          infinity: 'OPEN-VERSE Infinity'
         }
       }
     },
@@ -1333,7 +1340,8 @@ const ru: FirstTimeCopy = {
           lattice: 'Lattice',
           wing: 'Wing',
           karborn: 'Karborn',
-          vanilla: 'Vanilla'
+          vanilla: 'Vanilla',
+          infinity: 'OPEN-VERSE Infinity'
         }
       }
     },
@@ -1496,7 +1504,8 @@ const ar: FirstTimeCopy = {
           lattice: 'Lattice',
           wing: 'Wing',
           karborn: 'Karborn',
-          vanilla: 'Vanilla'
+          vanilla: 'Vanilla',
+          infinity: 'OPEN-VERSE Infinity'
         }
       }
     },

@@ -23,34 +23,43 @@ export const ARTWORKS = [
   'lattice',
   'wing',
   'karborn',
-  'vanilla'
+  'vanilla',
+  'infinity'
 ] as const
 
 export type Artwork = (typeof ARTWORKS)[number]
 export type ArtworkMode = 'dark' | 'light'
 
-/** Light draws two of them (Brand rows "Light/Ascend" and "Light/Wing", the latter Vanilla's hatch);
- *  the Brand page draws no light version of the others. */
+/**
+ * The only backgrounds OPEN-VERSE offers (Appearance › Make it beautiful):
+ * the throne artwork and the OPEN-VERSE infinity artwork. Every legacy pick
+ * outside this set paints the next of these two instead, and launch rotation
+ * cycles only between them — there is no "no background" choice any more.
+ */
+export const PICKER_ARTWORKS: readonly Artwork[] = ['throne', 'infinity']
+
+const isPickerArtwork = (value: unknown): value is Artwork =>
+  (PICKER_ARTWORKS as readonly string[]).includes(value as string)
+
+/** Light draws vanilla/ascend historically; both picker artworks paint in light too. */
 const MODE_ARTWORKS: Record<ArtworkMode, ReadonlySet<Artwork>> = {
   dark: new Set(ARTWORKS),
-  light: new Set(['vanilla', 'ascend'])
+  light: new Set(['vanilla', 'ascend', 'throne', 'infinity'])
 }
 
-/** The first artwork after `previous` in the cycle that `mode` draws; the cycle's first without one. */
-export function nextArtwork(previous: Artwork | null, mode: ArtworkMode): Artwork {
-  const after = previous === null ? 0 : ARTWORKS.indexOf(previous) + 1
-  const cycle = [...ARTWORKS.slice(after), ...ARTWORKS.slice(0, after)]
+/** The next picker artwork after `previous` (throne ↔ infinity); the first without one. */
+export function nextArtwork(previous: Artwork | null, _mode: ArtworkMode): Artwork {
+  const after = previous !== null && isPickerArtwork(previous) ? PICKER_ARTWORKS.indexOf(previous) + 1 : 0
 
-  return cycle.find(candidate => MODE_ARTWORKS[mode].has(candidate)) ?? ARTWORKS[0]
+  return PICKER_ARTWORKS[after % PICKER_ARTWORKS.length] ?? 'infinity'
 }
 
-/** The artworks `mode` draws, in the cycle's order: what "Make it yours" offers in that mode. */
-export const artworksFor = (mode: ArtworkMode): readonly Artwork[] =>
-  ARTWORKS.filter(artwork => MODE_ARTWORKS[mode].has(artwork))
+/** What the picker offers: the two OPEN-VERSE backgrounds, in both modes. */
+export const artworksFor = (_mode: ArtworkMode): readonly Artwork[] => PICKER_ARTWORKS
 
-/** What `mode` paints for the launch's pick: the same artwork when it draws it, else the next. */
-export const artworkForMode = (pick: Artwork, mode: ArtworkMode): Artwork =>
-  MODE_ARTWORKS[mode].has(pick) ? pick : nextArtwork(pick, mode)
+/** What `mode` paints for the launch's pick: a picker artwork always paints itself; anything legacy maps onto the picker cycle. */
+export const artworkForMode = (pick: Artwork, _mode: ArtworkMode): Artwork =>
+  isPickerArtwork(pick) ? pick : nextArtwork(pick, _mode)
 
 export interface ArtworkLaunch {
   launch: string
@@ -80,12 +89,14 @@ export function appearanceArtBucket(choice: StoredArtworkChoice | null | undefin
   return choice && choice !== ROTATE_ARTWORK && isArtwork(choice) ? 'appearance_art_custom' : 'appearance_art_default'
 }
 
-/** The artwork the person chose (defaults to NO_ARTWORK / no background on fresh installs), or
- *  ROTATE_ARTWORK / null when the user explicitly re-enables rotating launches via Settings' switch. */
+/** The artwork the person chose. Fresh installs start on the OPEN-VERSE infinity
+ *  artwork; a stored "no background" choice migrates onto it (the option no
+ *  longer exists), as does anything unrecognised. ROTATE still cycles the two
+ *  picker artworks launch to launch. */
 export const ARTWORK_CHOICE_KEY = 'hermes.desktop.portalArtwork.v1'
 
-export const $artworkChoice = persistentAtom<StoredArtworkChoice | null>(ARTWORK_CHOICE_KEY, NO_ARTWORK, {
-  decode: raw => (raw === NO_ARTWORK || raw === ROTATE_ARTWORK || isArtwork(raw) ? raw : NO_ARTWORK),
+export const $artworkChoice = persistentAtom<StoredArtworkChoice | null>(ARTWORK_CHOICE_KEY, 'infinity', {
+  decode: raw => (raw === ROTATE_ARTWORK || isArtwork(raw) ? raw : 'infinity'),
   encode: value => value
 })
 

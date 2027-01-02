@@ -2,10 +2,12 @@ import { atom, computed } from 'nanostores'
 
 import { Codecs, persistentAtom } from '@/lib/persisted'
 
-/** Global nav sidebar geometry (HADESK-265 / Figma 2660:22050, HADESK-326). */
-export const GLOBAL_NAV_DEFAULT_WIDTH = 200
-export const GLOBAL_NAV_MIN_WIDTH = 200
-export const GLOBAL_NAV_MAX_WIDTH = 240
+/** Global nav sidebar geometry (HADESK-265 / Figma 2660:22050, HADESK-326).
+ *  The rail now also carries the chats list (single-sidebar layout), so it
+ *  opens at a chat-list width instead of a pure icon-rail width. */
+export const GLOBAL_NAV_DEFAULT_WIDTH = 280
+export const GLOBAL_NAV_MIN_WIDTH = 260
+export const GLOBAL_NAV_MAX_WIDTH = 320
 /** 80px matches Electron window-chrome.ts macOS traffic-light cluster (11px + 58px + 11px) so icons centre at x=40. */
 export const GLOBAL_NAV_COLLAPSED_WIDTH = 80
 export const GLOBAL_NAV_COLLAPSE_SNAP_PX = 160

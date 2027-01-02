@@ -13,7 +13,6 @@ import {
   artworkForLaunch,
   artworkForMode,
   type ArtworkMode,
-  ARTWORKS,
   artworksFor,
   chooseArtwork,
   installArtworkAttributes,
@@ -36,12 +35,13 @@ function launches(mode: ArtworkMode, count: number): Artwork[] {
 }
 
 describe('the launch rotation', () => {
-  it('walks every dark artwork in Figma order, then starts over', () => {
-    expect(launches('dark', 11)).toEqual([...ARTWORKS, 'ascend'])
+  it('alternates the two picker artworks (throne, infinity), then starts over', () => {
+    expect(launches('dark', 5)).toEqual(['throne', 'infinity', 'throne', 'infinity', 'throne'])
+    expect(launches('dark', 3)).toEqual(['throne', 'infinity', 'throne'])
   })
 
-  it('alternates the two light artworks', () => {
-    expect(launches('light', 4)).toEqual(['ascend', 'vanilla', 'ascend', 'vanilla'])
+  it('alternates the same two artworks in light', () => {
+    expect(launches('light', 4)).toEqual(['throne', 'infinity', 'throne', 'infinity'])
   })
 
   it('never paints the same artwork on two launches in a row, even across a theme change', () => {
@@ -60,24 +60,29 @@ describe('the launch rotation', () => {
   it('keeps the pick for every window of one launch', () => {
     const first = artworkForLaunch({ launch: 'old', artwork: 'angel' }, 'now', 'dark')
 
-    expect(first.artwork).toBe('sword')
+    // A legacy (non-picker) pick advances onto the picker cycle: throne first.
+    expect(first.artwork).toBe('throne')
     expect(artworkForLaunch(first, 'now', 'dark')).toEqual(first)
   })
 
   it('starts the cycle over from an unreadable record', () => {
-    expect(artworkForLaunch({ launch: 'old', artwork: 'retired' }, 'now', 'dark').artwork).toBe('ascend')
-    expect(artworkForLaunch('garbage', 'now', 'light').artwork).toBe('ascend')
+    expect(artworkForLaunch({ launch: 'old', artwork: 'retired' }, 'now', 'dark').artwork).toBe('throne')
+    expect(artworkForLaunch('garbage', 'now', 'light').artwork).toBe('throne')
   })
 
-  it('maps a pick onto the other theme by name, else to the next artwork that theme draws', () => {
-    expect(artworkForMode('vanilla', 'light')).toBe('vanilla')
-    expect(artworkForMode('ascend', 'light')).toBe('ascend')
-    expect(artworkForMode('wing', 'light')).toBe('vanilla')
-    expect(artworkForMode('angel', 'light')).toBe('vanilla')
-    expect(artworkForMode('throne', 'light')).toBe('vanilla')
-    expect(artworkForMode('karborn', 'light')).toBe('vanilla')
-    expect(artworkForMode('karborn', 'dark')).toBe('karborn')
-    expect(nextArtwork('karborn', 'dark')).toBe('vanilla')
+  it('paints a picker artwork by name in both themes; legacy picks map onto the picker cycle', () => {
+    expect(artworkForMode('throne', 'light')).toBe('throne')
+    expect(artworkForMode('throne', 'dark')).toBe('throne')
+    expect(artworkForMode('infinity', 'light')).toBe('infinity')
+    expect(artworkForMode('infinity', 'dark')).toBe('infinity')
+    expect(artworkForMode('vanilla', 'light')).toBe('throne')
+    expect(artworkForMode('ascend', 'light')).toBe('throne')
+    expect(artworkForMode('wing', 'light')).toBe('throne')
+    expect(artworkForMode('angel', 'dark')).toBe('throne')
+    expect(artworkForMode('karborn', 'dark')).toBe('throne')
+    expect(nextArtwork('karborn', 'dark')).toBe('throne')
+    expect(nextArtwork('throne', 'dark')).toBe('infinity')
+    expect(nextArtwork('infinity', 'dark')).toBe('throne')
   })
 })
 
@@ -101,16 +106,16 @@ describe('installArtworkAttributes', () => {
     localStorage.clear()
   })
 
-  it('defaults to no background on a fresh install without touching the rotation', async () => {
+  it('defaults to the infinity artwork on a fresh install without touching the rotation', async () => {
     vi.resetModules()
     const fresh = await import('./artwork')
     const { $shellChoice: freshShell } = await import('@/store/shell-variant')
     freshShell.set(true)
     const disposeFresh = fresh.installArtworkAttributes(root)
 
-    expect(fresh.$artworkChoice.get()).toBe('none')
-    expect(root.dataset.artworkDark).toBe('none')
-    expect(root.dataset.artworkLight).toBe('none')
+    expect(fresh.$artworkChoice.get()).toBe('infinity')
+    expect(root.dataset.artworkDark).toBe('infinity')
+    expect(root.dataset.artworkLight).toBe('infinity')
     expect(localStorage.getItem(ARTWORK_KEY)).toBeNull()
     disposeFresh()
     freshShell.set(null)
@@ -120,9 +125,10 @@ describe('installArtworkAttributes', () => {
     localStorage.setItem(ARTWORK_KEY, JSON.stringify({ launch: 'previous-launch', artwork: 'wing' }))
     dispose = installArtworkAttributes(root)
 
-    expect(root.dataset.artworkDark).toBe('karborn')
-    expect(root.dataset.artworkLight).toBe('vanilla')
-    expect(JSON.parse(localStorage.getItem(ARTWORK_KEY) ?? 'null')).toMatchObject({ artwork: 'karborn' })
+    // The legacy wing pick advances onto the picker cycle: throne, both themes.
+    expect(root.dataset.artworkDark).toBe('throne')
+    expect(root.dataset.artworkLight).toBe('throne')
+    expect(JSON.parse(localStorage.getItem(ARTWORK_KEY) ?? 'null')).toMatchObject({ artwork: 'throne' })
   })
 
   it('gives a second window of the same launch the same artwork', () => {
@@ -140,7 +146,7 @@ describe('installArtworkAttributes', () => {
     localStorage.setItem(ARTWORK_KEY, JSON.stringify({ launch: 'previous-launch', artwork: 'vanilla' }))
     dispose = installArtworkAttributes(root)
 
-    expect(root.dataset.artworkLight).toBe('ascend')
+    expect(root.dataset.artworkLight).toBe('throne')
   })
 
   it('leaves classic windows without artwork and without touching the rotation', () => {
@@ -151,7 +157,7 @@ describe('installArtworkAttributes', () => {
     expect(localStorage.getItem(ARTWORK_KEY)).toBeNull()
 
     $shellChoice.set(true)
-    expect(root.dataset.artworkDark).toBe('ascend')
+    expect(root.dataset.artworkDark).toBe('throne')
     $shellChoice.set(false)
     expect(root.dataset.artworkDark).toBeUndefined()
   })
@@ -160,10 +166,10 @@ describe('installArtworkAttributes', () => {
     dispose = installArtworkAttributes(root)
     chooseArtwork('karborn')
 
-    // Light does not draw Karborn: it paints the next artwork it does, as a theme switch would.
-    expect(root.dataset.artworkDark).toBe('karborn')
-    expect(root.dataset.artworkLight).toBe('vanilla')
-    expect($paintedArtwork.get()).toEqual({ dark: 'karborn', light: 'vanilla' })
+    // A legacy pick maps onto the picker cycle in both themes (throne first).
+    expect(root.dataset.artworkDark).toBe('throne')
+    expect(root.dataset.artworkLight).toBe('throne')
+    expect($paintedArtwork.get()).toEqual({ dark: 'throne', light: 'throne' })
     expect(localStorage.getItem(ARTWORK_CHOICE_KEY)).toBe('karborn')
   })
 
@@ -176,8 +182,9 @@ describe('installArtworkAttributes', () => {
     freshShell.set(true)
     const disposeFresh = fresh.installArtworkAttributes(root)
 
-    expect(root.dataset.artworkDark).toBe('ascend')
-    expect(root.dataset.artworkLight).toBe('ascend')
+    // The stored legacy pick paints its picker-cycle successor: throne.
+    expect(root.dataset.artworkDark).toBe('throne')
+    expect(root.dataset.artworkLight).toBe('throne')
     expect(JSON.parse(localStorage.getItem(ARTWORK_KEY) ?? 'null')).toEqual({
       launch: 'previous-launch',
       artwork: 'wing'
@@ -220,20 +227,32 @@ describe('installArtworkAttributes', () => {
     disposeFresh()
     freshShell.set(null)
   })
-  // What a build without the "none" choice does with one stored by a build that has it (a revert,
-  // or an older client reading the synced preference): any value it does not know is no choice.
-  it('reads a stored choice it does not know as no background', async () => {
-    localStorage.setItem(ARTWORK_CHOICE_KEY, 'no-such-artwork')
+  // The "none" choice no longer exists: a stored no-background (or any unknown
+  // value) migrates onto the default infinity artwork.
+  it('reads a stored no-background or unknown choice as the infinity artwork', async () => {
+    localStorage.setItem(ARTWORK_CHOICE_KEY, 'none')
     vi.resetModules()
     const fresh = await import('./artwork')
     const { $shellChoice: freshShell } = await import('@/store/shell-variant')
     freshShell.set(true)
     const disposeFresh = fresh.installArtworkAttributes(root)
 
-    expect(fresh.$artworkChoice.get()).toBe('none')
-    expect(root.dataset.artworkDark).toBe('none')
+    expect(fresh.$artworkChoice.get()).toBe('infinity')
+    expect(root.dataset.artworkDark).toBe('infinity')
     disposeFresh()
     freshShell.set(null)
+
+    localStorage.setItem(ARTWORK_CHOICE_KEY, 'no-such-artwork')
+    vi.resetModules()
+    const fresh2 = await import('./artwork')
+    const { $shellChoice: freshShell2 } = await import('@/store/shell-variant')
+    freshShell2.set(true)
+    const disposeFresh2 = fresh2.installArtworkAttributes(root)
+
+    expect(fresh2.$artworkChoice.get()).toBe('infinity')
+    expect(root.dataset.artworkDark).toBe('infinity')
+    disposeFresh2()
+    freshShell2.set(null)
   })
 })
 
@@ -252,8 +271,8 @@ describe('appearanceArtBucket', () => {
 })
 
 describe('artworksFor', () => {
-  it('offers only what the mode draws, in the cycle order', () => {
-    expect(artworksFor('dark')).toEqual(ARTWORKS)
-    expect(artworksFor('light')).toEqual(['ascend', 'vanilla'])
+  it('offers only the two picker backgrounds, in both modes', () => {
+    expect(artworksFor('dark')).toEqual(['throne', 'infinity'])
+    expect(artworksFor('light')).toEqual(['throne', 'infinity'])
   })
 })

@@ -34,24 +34,30 @@ afterEach(() => {
   vi.resetModules()
 })
 
-it('keeps an explicit classic rollback across launches and can restore the portal shell', async () => {
+it('migrates a stored classic rollback onto the portal shell across launches', async () => {
   const first = await launch()
   first.setPortalPreferred(false)
+  // In-session the choice still applies (the error-boundary recovery path)…
+  expect(first.$portalPreferred.get()).toBe(false)
+  // …but the portal interface is the only shell now: the stored classic
+  // choice migrates to the default on the next launch.
   const next = await launch()
-  expect(next.$portalPreferred.get()).toBe(false)
+  expect(next.$portalPreferred.get()).toBe(true)
   next.setPortalPreferred(true)
   const restored = await launch()
   expect(restored.$portalPreferred.get()).toBe(true)
 })
 
 it('marks <html> on load and follows runtime toggles both ways; classic leaves no shell attribute', async () => {
+  // A stored classic choice migrates to the portal default on load…
   localStorage.setItem(shellKey, 'false')
   const classic = await launch()
+  expect(paintedShell()).toBe('portal')
+  // …while a runtime toggle still switches this window both ways.
+  classic.setPortalPreferred(false)
   expect(paintedShell()).toBeNull()
   classic.setPortalPreferred(true)
   expect(paintedShell()).toBe('portal')
-  classic.setPortalPreferred(false)
-  expect(paintedShell()).toBeNull()
 
   localStorage.removeItem(shellKey)
   await launch()

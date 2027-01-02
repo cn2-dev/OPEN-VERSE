@@ -2,6 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 
+import { GoogleAccountRow } from '@/components/google-account-row'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -468,6 +469,13 @@ function RedesignBillingOverview({ accountRows, billing, view, onViewPlans }: Re
 
   return (
     <SettingsOverview>
+      {/* The signed-in Google person lives here, at the top of Account & Plan —
+          the rail foot keeps only Notifications + Settings. */}
+      <SettingsGroup title={t.settings.about.googleAccountTitle}>
+        <SettingsCard>
+          <GoogleAccountRow />
+        </SettingsCard>
+      </SettingsGroup>
       {view.notice && <NoticeCard inStack notice={view.notice} />}
       <SettingsGroup title={pages.account.planCredits}>
         <SettingsCard>

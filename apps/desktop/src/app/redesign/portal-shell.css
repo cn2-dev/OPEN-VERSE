@@ -506,6 +506,37 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
   outline-offset: var(--portal-focus-ring-offset);
 }
 
+/* Single-sidebar chats: the list lives inside the rail under the nav items. */
+:root[data-shell='portal'] .portal-rail-chats {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+
+:root[data-shell='portal'] .portal-rail-chats > * {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+:root[data-shell='portal'] .portal-nav-infinity-glyph {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.05rem;
+  height: auto;
+  transform: translate(-50%, -50%);
+  transition: transform var(--portal-motion-fast) var(--portal-ease);
+}
+
+:root[data-shell='portal'] button.portal-nav-wing-badge:hover .portal-nav-infinity-glyph {
+  transform: translate(-50%, -50%) scale(1.18) rotate(-6deg);
+}
+
 :root[data-shell='portal'] .portal-nav-wing-glyph {
   position: absolute;
   /* Figma 2676:31924: 12×24 Hermes wing centred cleanly inside the 20×28 blue badge.

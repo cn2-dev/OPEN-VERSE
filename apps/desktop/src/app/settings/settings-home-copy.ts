@@ -85,7 +85,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
     },
     modelsRowLabel: 'Models & fallbacks',
     rows: {
-      billing: 'Your Nous account, plan and billing',
+      billing: 'Your account, plan and billing',
       usage: 'How much AI you have used, by model and by agent',
       sessions: 'Archiving old chats, and where new chats start',
       models: 'Main model, fallback chain, subagent delegation, and auxiliary models',

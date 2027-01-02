@@ -92,7 +92,12 @@
     linear-gradient(var(--portal-raw-accent));
   --artwork-ink-blend: saturation, hue;
 
-  &:not([data-artwork-dark='none'], [data-artwork-dark='vanilla'], [data-artwork-dark='karborn']) {
+  &:not(
+    [data-artwork-dark='none'],
+    [data-artwork-dark='vanilla'],
+    [data-artwork-dark='karborn'],
+    [data-artwork-dark='infinity']
+  ) {
     --artwork-over: var(--artwork-ink);
     --artwork-over-blend: var(--artwork-ink-blend);
     --artwork-over-pos: 0 0, 0 0;
@@ -104,7 +109,7 @@
     --artwork-over-pos: 0 0, 0 0, 0 0;
   }
 
-  & .discovery-artwork:not([data-artwork='none'], [data-artwork='vanilla'], [data-artwork='karborn']) {
+  & .discovery-artwork:not([data-artwork='none'], [data-artwork='vanilla'], [data-artwork='karborn'], [data-artwork='infinity']) {
     background-image: var(--artwork-ink), var(--discovery-artwork-image);
     background-blend-mode: var(--artwork-ink-blend), normal;
   }
@@ -251,6 +256,38 @@
   --artwork-h: 1280;
 }
 
+/* OPEN-VERSE Infinity: the glowing infinity loop on the cosmic ground — one
+   of only two picker backgrounds (with Throne), drawn same-size as Throne. */
+:root.dark[data-shell='portal']:not([data-custom-skin])[data-artwork-dark='infinity'] {
+  --portal-surface-canvas: var(--portal-artwork-ground-photo);
+  --artwork-image: url('../../assets/artwork-infinity.svg');
+  /* token-exempt: Figma's placement, grown 5px each way past the bezel */
+  --artwork-x: -5;
+  --artwork-y: -165;
+  --artwork-w: 1280;
+  --artwork-h: 1280;
+}
+
+:root[data-shell='portal']:not(.dark):not([data-custom-skin])[data-artwork-light='infinity'] {
+  --portal-surface-canvas: var(--portal-artwork-ground-photo);
+  --artwork-image: url('../../assets/artwork-infinity.svg');
+  /* token-exempt: Figma's placement, grown 5px each way past the bezel */
+  --artwork-x: -5;
+  --artwork-y: -165;
+  --artwork-w: 1280;
+  --artwork-h: 1280;
+}
+
+:root[data-shell='portal']:not(.dark):not([data-custom-skin])[data-artwork-light='throne'] {
+  --portal-surface-canvas: var(--portal-artwork-ground-photo);
+  --artwork-image: url('../../assets/artwork-throne.avif');
+  /* token-exempt: Figma's placement, grown 5px each way past the bezel */
+  --artwork-x: -5;
+  --artwork-y: -165;
+  --artwork-w: 1280;
+  --artwork-h: 1280;
+}
+
 :root.dark[data-shell='portal']:not([data-custom-skin])[data-artwork-dark='lattice'] {
   --portal-surface-canvas: var(--portal-artwork-ground-photo);
   --artwork-image: url('../../assets/artwork-lattice.avif');
@@ -323,6 +360,10 @@
 
 :root[data-shell='portal'] .discovery-artwork[data-artwork='throne'] {
   --discovery-artwork-image: url('../../assets/artwork-throne-thumb.avif');
+}
+
+:root[data-shell='portal'] .discovery-artwork[data-artwork='infinity'] {
+  --discovery-artwork-image: url('../../assets/artwork-infinity.svg');
 }
 
 :root[data-shell='portal'] .discovery-artwork[data-artwork='lattice'] {

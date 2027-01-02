@@ -11,13 +11,11 @@ import { $portalDensity, PORTAL_DENSITIES, setPortalDensity } from '@/store/port
 import { useTheme } from '@/themes/context'
 
 import {
-  $artworkChoice,
   $paintedArtwork,
   type Artwork,
   artworksFor,
   chooseArtwork,
-  NO_ARTWORK,
-  setArtworkShown
+  NO_ARTWORK
 } from '../redesign/artwork'
 import { appearanceAdvancedCopy } from '../settings/appearance-advanced-copy'
 import { appearanceOverviewCopy } from '../settings/appearance-overview-copy'
@@ -29,7 +27,7 @@ const MODES = ['system', 'light', 'dark'] as const
 
 /**
  * "Make it yours" (Figma 18695:18059): eight colours, automatic / light / dark, comfortable or
- * compact spacing, and the artworks (including a plain no-background option). Shared across
+ * compact spacing, and the two OPEN-VERSE backgrounds (throne, infinity). Shared across
  * first-time onboarding, returning-user splash, and Settings › Appearance.
  */
 export function MakeItYours() {
@@ -154,21 +152,21 @@ export function ArtworkPicker({
 }) {
   const copy = useFirstTimeCopy().splash.theme
   const { renderedMode } = useTheme()
-  const choice = useStore($artworkChoice)
   const painted = useStore($paintedArtwork)
   const group = useId()
   const titleId = useId()
-  const noArtworkSelected = choice === NO_ARTWORK
   const trackRef = useRef<HTMLDivElement>(null)
   const [scrollEdges, setScrollEdges] = useState({ left: false, right: false })
 
   const modeArtworks = useMemo(() => artworksFor(renderedMode), [renderedMode])
-  const activeArtwork = !noArtworkSelected && painted ? painted[renderedMode] : null
+  const paintedPick = painted ? painted[renderedMode] : null
+  const activeArtwork: Artwork | null = paintedPick && paintedPick !== NO_ARTWORK ? paintedPick : null
   const selectedArtwork: Artwork | null =
-    activeArtwork && activeArtwork !== NO_ARTWORK && modeArtworks.includes(activeArtwork) ? activeArtwork : null
+    activeArtwork && modeArtworks.includes(activeArtwork) ? activeArtwork : null
 
-  // Stable order: "No background" always leads, followed by the mode's artworks without jumping on selection.
-  const orderedItems = useMemo<Array<Artwork | typeof NO_ARTWORK>>(() => [NO_ARTWORK, ...modeArtworks], [modeArtworks])
+  // Only the two OPEN-VERSE backgrounds are offered (throne, infinity) — there
+  // is no "no background" choice any more.
+  const orderedItems = useMemo<readonly Artwork[]>(() => modeArtworks, [modeArtworks])
 
   const syncScrollEdges = useCallback(() => {
     const el = trackRef.current
@@ -235,39 +233,6 @@ export function ArtworkPicker({
         >
           <div className="discovery-artworks-track" onScroll={syncScrollEdges} ref={trackRef}>
             {orderedItems.map(entry => {
-              if (entry === NO_ARTWORK) {
-                return (
-                  <label className="discovery-artwork" data-artwork="none" key={NO_ARTWORK}>
-                    <input
-                      aria-label="No background"
-                      checked={noArtworkSelected}
-                      className="sr-only"
-                      disabled={disabled}
-                      name={`${group}-artwork`}
-                      onChange={() => {
-                        if (disabled) {
-                          return
-                        }
-
-                        triggerHaptic('crisp')
-                        setArtworkShown(false)
-                        recordIaAction('ia.theme_pick.art_none')
-                      }}
-                      type="radio"
-                      value={NO_ARTWORK}
-                    />
-                    {noArtworkSelected && (
-                      <span aria-hidden className="discovery-artwork-tag">
-                        {copy.artwork.selected}
-                      </span>
-                    )}
-                    <span aria-hidden className="discovery-artwork-none-label">
-                      No background
-                    </span>
-                  </label>
-                )
-              }
-
               const selected = selectedArtwork === entry
 
               return (

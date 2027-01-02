@@ -181,7 +181,7 @@ describe('Appearance overview artwork on a custom skin', () => {
     theme = null
   })
 
-  it('keeps the artwork picker and toggle disabled, then re-enables both when Portal returns', () => {
+  it('keeps the artwork picker disabled on a custom skin, then re-enables it when Portal returns', () => {
     function Harness() {
       theme = useTheme()
 
@@ -208,15 +208,13 @@ describe('Appearance overview artwork on a custom skin', () => {
 
     const gallery = container.querySelector<HTMLFieldSetElement>('.discovery-artworks')!
     const radios = Array.from(gallery.querySelectorAll<HTMLInputElement>('input[type="radio"]'))
-    const row = container.ownerDocument.getElementById(settingElementId(SETTING_IDS.appearance.artwork))!
-    const artworkSwitch = within(row).getByRole('switch', { name: copy.artwork }) as HTMLButtonElement
 
     expect(theme?.themeName).toBe('noir')
     expect(gallery.disabled).toBe(true)
-    expect(radios.length).toBeGreaterThan(0)
+    // Only the two OPEN-VERSE backgrounds are offered.
+    expect(radios.map(radio => radio.value)).toEqual(['throne', 'infinity'])
     expect(radios.every(radio => radio.disabled)).toBe(true)
-    expect(artworkSwitch.disabled).toBe(true)
-    expect(within(row).getByText(copy.artworkDisabledNote)).not.toBeNull()
+    expect(within(container).getByText(copy.artworkDisabledNote)).not.toBeNull()
 
     const switches = within(container).getAllByRole('button', { name: copy.switchToPortal })
 
@@ -226,6 +224,5 @@ describe('Appearance overview artwork on a custom skin', () => {
     expect(theme?.themeName).toBe('portal')
     expect(gallery.disabled).toBe(false)
     expect(radios.every(radio => !radio.disabled)).toBe(true)
-    expect(artworkSwitch.disabled).toBe(false)
   })
 })

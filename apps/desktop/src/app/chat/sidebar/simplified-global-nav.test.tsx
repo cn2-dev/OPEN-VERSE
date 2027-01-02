@@ -154,7 +154,7 @@ it('collapses to 80px and expands back to remembered width via `[` shortcut (HAD
   mount('/')
   const nav = screen.getByRole('navigation')
   expect(nav.getAttribute('data-collapsed')).toBe('false')
-  expect(nav.style.width).toBe('200px')
+  expect(nav.style.width).toBe('280px')
 
   fireEvent.keyDown(window, { key: '[' })
   expect(nav.getAttribute('data-collapsed')).toBe('true')
@@ -162,7 +162,7 @@ it('collapses to 80px and expands back to remembered width via `[` shortcut (HAD
 
   fireEvent.keyDown(window, { key: '[' })
   expect(nav.getAttribute('data-collapsed')).toBe('false')
-  expect(nav.style.width).toBe('200px')
+  expect(nav.style.width).toBe('280px')
 })
 
 it('toggles the rail from the wing badge, which names and announces its state', () => {
@@ -181,7 +181,7 @@ it('toggles the rail from the wing badge, which names and announces its state', 
 
   fireEvent.click(screen.getByRole('button', { name: 'Expand sidebar' }))
   expect(nav.getAttribute('data-collapsed')).toBe('false')
-  expect(nav.style.width).toBe('200px')
+  expect(nav.style.width).toBe('280px')
   expect(screen.getByRole('button', { name: 'Collapse sidebar' }).getAttribute('aria-expanded')).toBe('true')
 })
 
@@ -391,12 +391,12 @@ const failingRoutine = {
 } as CronJob
 
 describe('the resize splitter and its one render tree (HADESK-326)', () => {
-  it('keeps the same row nodes at 80, 120, 160, 200, and 240px', () => {
+  it('keeps the same row nodes at 80, 140, 200, 260, and 320px', () => {
     mount('/')
     const nav = screen.getByRole('navigation')
     const chats = screen.getByRole('button', { name: en.simplifiedAgents.chats })
 
-    for (const width of [80, 120, 160, 200, 240]) {
+    for (const width of [80, 140, 200, 260, 320]) {
       act(() => $globalNavDragWidth.set(width))
       expect(nav.style.width).toBe(`${width}px`)
       // The same button node survives every width: no collapsed/expanded swap at a threshold.
@@ -415,14 +415,14 @@ describe('the resize splitter and its one render tree (HADESK-326)', () => {
     mount('/')
     const nav = screen.getByRole('navigation')
 
-    startDrag(200)
-    moveTo(160)
+    startDrag(280)
+    moveTo(200)
     const collapsing = Number(nav.style.getPropertyValue('--nav-label-opacity'))
     fireEvent.pointerUp(window)
 
     act(() => $globalNavCollapsed.set(true))
     startDrag(0)
-    moveTo(80)
+    moveTo(120)
     const expanding = Number(nav.style.getPropertyValue('--nav-label-opacity'))
     fireEvent.pointerUp(window)
 
@@ -439,23 +439,23 @@ describe('the resize splitter and its one render tree (HADESK-326)', () => {
     expect(routines.getAttribute('aria-description')).toContain('routine')
   })
 
-  it('applies the rubber band once: 280px paints 250px and an endless over-drag asymptotes at 256px', () => {
+  it('applies the rubber band once: 360px paints ~330px and an endless over-drag asymptotes at 336px', () => {
     document.documentElement.setAttribute('data-renderer-animations-paused', 'true')
     mount('/')
     const nav = screen.getByRole('navigation')
 
-    startDrag(200)
-    moveTo(280)
-    expect(Number.parseFloat(nav.style.width)).toBe(250)
-    expect($globalNavDragWidth.get()).toBeGreaterThan(240)
-    expect($globalNavDragWidth.get()).toBeLessThan(256)
+    startDrag(280)
+    moveTo(360)
+    expect(Number.parseFloat(nav.style.width)).toBeCloseTo(330, 0)
+    expect($globalNavDragWidth.get()).toBeGreaterThan(320)
+    expect($globalNavDragWidth.get()).toBeLessThan(336)
     // Release hands the already rubber-banded width to the snap: no second fold on the way out.
     fireEvent.pointerUp(window)
-    expect(nav.style.width).toBe('240px')
+    expect(nav.style.width).toBe('320px')
 
-    startDrag(200)
+    startDrag(280)
     moveTo(10_000)
-    expect(Number.parseFloat(nav.style.width)).toBe(256)
+    expect(Number.parseFloat(nav.style.width)).toBeCloseTo(336, 0)
     fireEvent.pointerUp(window)
   })
 
@@ -518,14 +518,14 @@ describe('the resize splitter and its one render tree (HADESK-326)', () => {
     expect((await screen.findByRole('tooltip')).textContent).toContain('Drag to resize · click to collapse')
 
     fireEvent.keyDown(handle, { key: 'ArrowRight' })
-    expect(nav.style.width).toBe('208px')
+    expect(nav.style.width).toBe('288px')
 
     fireEvent.keyDown(handle, { key: 'Escape' })
     await waitFor(() => expect(screen.queryByRole('tooltip')).toBeNull())
 
     // Dismissing the hint leaves the separator focused, so the keyboard contract still works.
     fireEvent.keyDown(handle, { key: 'ArrowLeft' })
-    expect(nav.style.width).toBe('200px')
+    expect(nav.style.width).toBe('280px')
 
     act(() => handle.blur())
     expect(document.activeElement).not.toBe(handle)
@@ -573,32 +573,40 @@ describe('the resize splitter and its one render tree (HADESK-326)', () => {
     const handle = resizeHandle()
 
     fireEvent.focus(handle)
-    expect(handle.getAttribute('aria-valuetext')).toBe('Expanded, 200 pixels wide')
+    expect(handle.getAttribute('aria-valuetext')).toBe('Expanded, 280 pixels wide')
     expect(handle.getAttribute('aria-valuemin')).toBe('80')
-    expect(handle.getAttribute('aria-valuemax')).toBe('240')
+    expect(handle.getAttribute('aria-valuemax')).toBe('320')
     expect(handle.getAttribute('aria-controls')).toBe(nav.id)
     expect(handle.getAttribute('aria-orientation')).toBe('vertical')
 
     fireEvent.keyDown(handle, { key: 'ArrowRight' })
-    expect(nav.style.width).toBe('208px')
-    expect(handle.getAttribute('aria-valuetext')).toBe('Expanded, 208 pixels wide')
+    expect(nav.style.width).toBe('288px')
+    expect(handle.getAttribute('aria-valuetext')).toBe('Expanded, 288 pixels wide')
 
     fireEvent.keyDown(handle, { key: 'ArrowLeft' })
-    expect(nav.style.width).toBe('200px')
+    expect(nav.style.width).toBe('280px')
 
+    // ArrowLeft steps down to the 260px minimum, then collapses.
+    fireEvent.keyDown(handle, { key: 'ArrowLeft' })
+    expect(nav.style.width).toBe('272px')
+    expect(handle.getAttribute('aria-label')).toBe('Resize or collapse sidebar')
+    expect(handle.getAttribute('aria-valuetext')).toBe('Expanded, 272 pixels wide')
+
+    fireEvent.keyDown(handle, { key: 'ArrowLeft' })
+    fireEvent.keyDown(handle, { key: 'ArrowLeft' })
     fireEvent.keyDown(handle, { key: 'ArrowLeft' })
     expect(nav.style.width).toBe('80px')
     expect(handle.getAttribute('aria-label')).toBe('Expand sidebar')
     expect(handle.getAttribute('aria-valuetext')).toBe('Collapsed')
 
     fireEvent.keyDown(handle, { name: 'Enter', key: 'Enter' })
-    expect(nav.style.width).toBe('200px')
+    expect(nav.style.width).toBe('260px')
 
     fireEvent.keyDown(handle, { key: ' ' })
     expect(nav.style.width).toBe('80px')
 
     fireEvent.keyDown(handle, { key: 'ArrowRight' })
-    expect(nav.style.width).toBe('200px')
+    expect(nav.style.width).toBe('260px')
   })
 
   it('snaps instantly under reduced motion', () => {
@@ -625,7 +633,7 @@ describe('the resize splitter and its one render tree (HADESK-326)', () => {
     expect(screen.queryByRole('tooltip')).toBeNull()
   })
 
-  it('clamps any persisted wider width to the 240px maximum', () => {
+  it('clamps any persisted wider width to the 320px maximum', () => {
     setGlobalNavWidth(GLOBAL_NAV_MAX_WIDTH + 80)
     expect($globalNavWidth.get()).toBe(GLOBAL_NAV_MAX_WIDTH)
     expect(clampGlobalNavWidth(GLOBAL_NAV_MAX_WIDTH + 80)).toBe(GLOBAL_NAV_MAX_WIDTH)
@@ -648,12 +656,12 @@ describe('the resize splitter and its one render tree (HADESK-326)', () => {
       y: 40
     } as DOMRect)
 
-    fireEvent.pointerDown(handle, { button: 0, clientX: 200, clientY: 160, pointerId: 1 })
+    fireEvent.pointerDown(handle, { button: 0, clientX: 280, clientY: 160, pointerId: 1 })
     expect(rectSpy).toHaveBeenCalledTimes(1)
     expect(nav.style.getPropertyValue('--nav-drag-pill-y')).toBe('120px')
 
     // Drag past collapse threshold at upper Y, then track vertically without changing X.
-    fireEvent.pointerMove(window, { buttons: 1, clientX: 130, clientY: 180 })
+    fireEvent.pointerMove(window, { buttons: 1, clientX: 100, clientY: 180 })
     expect(nav.querySelector('[data-slot="global-nav-drag-pill"]')?.textContent).toBe('Release to collapse')
     expect(nav.style.getPropertyValue('--nav-drag-pill-y')).toBe('140px')
 

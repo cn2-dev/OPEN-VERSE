@@ -263,7 +263,8 @@ function useStatusbarSurfaces(
   actions: WiringActions,
   agentsOpen: boolean,
   chatOpen: boolean,
-  commandCenterOpen: boolean
+  commandCenterOpen: boolean,
+  currentView: ComponentProps<typeof SidebarSurface>['currentView']
 ) {
   return useMemo(
     () => ({
@@ -286,6 +287,7 @@ function useStatusbarSurfaces(
       ),
       globalNavNode: (
         <SimplifiedNavigationSurface
+          chatsNode={<SidebarSurface actions={actions} currentView={currentView} forceRender />}
           footer={
             <>
               <NotificationBell />
@@ -303,7 +305,7 @@ function useStatusbarSurfaces(
         />
       )
     }),
-    [actions, agentsOpen, chatOpen, commandCenterOpen]
+    [actions, agentsOpen, chatOpen, commandCenterOpen, currentView]
   )
 }
 // Recovery actions raised by toast buttons (Restart Hermes, Open Billing, cron
@@ -1265,7 +1267,7 @@ export function ContribWiring({ children }: { children: ReactNode }) {
 
   const terminalNode = useMemo(() => <TerminalSurface />, [])
 
-  const { statusbarNode, systemStatusNode, globalNavNode } = useStatusbarSurfaces(actions, agentsOpen, chatOpen, commandCenterOpen)
+  const { statusbarNode, systemStatusNode, globalNavNode } = useStatusbarSurfaces(actions, agentsOpen, chatOpen, commandCenterOpen, currentView)
 
   // The gateway instance + all chat reactivity are subscribed inside
   // ChatRoutesSurface / ChatView.

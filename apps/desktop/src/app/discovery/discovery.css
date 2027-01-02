@@ -1022,6 +1022,51 @@
   gap: 0.75rem;
 }
 
+/* The OPEN-VERSE wordmark over the greeting: a living infinity over big
+   gradient letters (cream on the throne/infinity grounds). Hover wakes it —
+   the loop scales and the glow splits red/blue, like Cline's robot reacting. */
+:root[data-shell='portal'] .discovery-landing-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+}
+
+:root[data-shell='portal'] .discovery-landing-wordmark-mark {
+  width: 104px;
+  height: auto;
+  filter: drop-shadow(0 0 16px rgba(140, 110, 255, 0.5));
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1),
+    filter 0.5s ease;
+}
+
+:root[data-shell='portal'] .discovery-landing-wordmark:hover .discovery-landing-wordmark-mark {
+  transform: scale(1.07) rotate(-3deg);
+  filter:
+    drop-shadow(0 0 24px rgba(255, 90, 120, 0.65)) drop-shadow(0 0 40px rgba(56, 189, 248, 0.55));
+}
+
+:root[data-shell='portal'] .discovery-landing-wordmark-text {
+  font-family: var(--portal-font-display);
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  background: linear-gradient(100deg, #ff3b4e, #ff8a5b 28%, #b06bff 55%, #38bdf8 82%, #3b82f6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 22px rgba(120, 110, 255, 0.35));
+  transition: filter 0.5s ease;
+}
+
+:root[data-shell='portal'] .discovery-landing-wordmark:hover .discovery-landing-wordmark-text {
+  filter:
+    drop-shadow(0 4px 30px rgba(255, 90, 120, 0.45)) drop-shadow(0 4px 30px rgba(56, 189, 248, 0.4));
+}
+
 /* A greeting's heading and its line sit tight (8px): one block of type, not two paragraphs. The
    check-in and the developer offer keep the roomier 12. */
 :root[data-shell='portal'] .discovery-landing-greeting[data-moment] .discovery-landing-heading {

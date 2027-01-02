@@ -1,5 +1,6 @@
 import { useStore } from '@nanostores/react'
 
+import { InfinityMark } from '@/components/chat/infinity-mark'
 import { $checkInDue } from '@/store/check-in'
 import { $landingMoment } from '@/store/starter-ideas'
 import { $signUpRequired } from '@/store/visitor-access'
@@ -51,6 +52,10 @@ export function LandingGreeting({ target }: LandingProps) {
   return (
     <div className="discovery-landing-greeting" data-moment={moment}>
       <div className="discovery-landing-heading">
+        <div aria-hidden="true" className="discovery-landing-wordmark">
+          <InfinityMark className="discovery-landing-wordmark-mark" />
+          <span className="discovery-landing-wordmark-text">OPEN-VERSE</span>
+        </div>
         <h1 className="discovery-welcome-title">{heading.title}</h1>
         <p className="discovery-landing-subtitle">{heading.line}</p>
       </div>

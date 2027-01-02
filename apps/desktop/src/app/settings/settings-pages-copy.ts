@@ -94,7 +94,7 @@ const COPY: Record<BundledLocale, SettingsPagesCopy> = {
       hide: 'Hide archive'
     },
     intro: {
-      account: 'Your Nous account: plan, credits and payment. The same on every device you sign in to.',
+      account: 'Your account: plan, credits and payment. The same on every device you sign in to.',
       gateways:
         'Where your agents run, and the machines Hermes can reach. Agents are discovered from the machines you connect.',
       sessions: 'Chat history and where new chats start, across all agents.',

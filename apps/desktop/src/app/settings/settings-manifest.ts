@@ -178,7 +178,9 @@ export const SETTINGS_MANIFEST = {
     ),
     simplifiedAgents: {
       subpage: 'general',
-      available: () => PORTAL_SHELL_RELEASE_ENABLED,
+      // The redesigned (portal) interface is the only shell now: no toggle row
+      // exists to land on, in either shell.
+      available: () => false,
       keywords: ['redesign', 'interface', 'classic', 'layout', 'agents', 'sidebar', 'bots'],
       copy: t => ({ label: t.simplifiedAgents.title, description: t.simplifiedAgents.description })
     },
@@ -388,7 +390,9 @@ export const SETTINGS_MANIFEST = {
     artwork: {
       subpage: 'general',
       keywords: ['artwork', 'art', 'background', 'wallpaper', 'canvas', 'visual', 'paint'],
-      available: portal => portal,
+      // The on/off artwork switch row is gone (backgrounds are always on, two
+      // choices); the picker itself carries no setting element to land on.
+      available: () => false,
       copy: (_t, _portal, locale) => {
         const overview = appearanceOverviewCopy(locale)
 

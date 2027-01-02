@@ -4,7 +4,7 @@ import { useI18n } from '@/i18n'
 import { capitalize, normalize } from '@/lib/text'
 
 import introCopyJsonl from './intro-copy.jsonl?raw'
-import { Wing } from './wing'
+import { InfinityMark } from './infinity-mark'
 
 type IntroCopy = {
   headline: string
@@ -174,7 +174,20 @@ export function Intro({ personality, seed }: IntroProps) {
       data-slot="aui_intro"
     >
       <div className="w-full min-w-0">
-        <Wing className="mb-3" />
+        <InfinityMark className="mx-auto mb-2 h-12 w-24" />
+        <p
+          aria-hidden="true"
+          className="m-0 mb-3 text-center text-3xl font-bold tracking-wide"
+          style={{
+            backgroundImage:
+              'linear-gradient(100deg, #FF3B4E, #FF8A5B 28%, #B06BFF 55%, #38BDF8 82%, #3B82F6)',
+            WebkitBackgroundClip: 'text',
+            backgroundClip: 'text',
+            color: 'transparent'
+          }}
+        >
+          OPEN-VERSE
+        </p>
 
         <p className="m-0 text-center leading-normal tracking-tight">{body}</p>
       </div>

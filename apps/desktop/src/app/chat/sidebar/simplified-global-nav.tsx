@@ -13,10 +13,9 @@ import {
 } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 
-import catalogWingRetro from '@/assets/catalog-wing-retro.svg'
+import { InfinityMark } from '@/components/chat/infinity-mark'
 import figmaRobot from '@/assets/figma-rail-robot.svg'
 import { $activeTreeGroup } from '@/components/pane-shell/tree/store'
-import { GoogleAccountNavButton } from '@/components/google-account-row'
 import { Button } from '@/components/ui/button'
 import { Codicon } from '@/components/ui/codicon'
 import { Tip, TipKeybindLabel } from '@/components/ui/tooltip'
@@ -89,6 +88,9 @@ import { useSimplifiedPluginPages } from './use-simplified-plugin-pages'
 interface SimplifiedGlobalNavProps {
   onNavigate: (item: SidebarNavItem) => void
   footer?: ReactNode
+  /** The chats list, rendered inside this same sidebar under the nav items
+   *  (single-sidebar layout) while a chat is showing. */
+  chatsNode?: ReactNode
 }
 
 /** Follow the pane and explicit opens between renders. A `session-tile` pane is a chat choice, and
@@ -263,7 +265,7 @@ function RailButton({
   )
 }
 
-/** Blue Hermes wing badge (HADESK-265 §2: 16×28 vertical badge centred on the 16px icon column).
+/** Blue OPEN-VERSE infinity badge (centred on the 16px icon column).
  *  It doubles as the rail's collapse/expand control — except in compact, where the rail is always
  *  the icon strip and the badge is decoration, not a control. */
 function GlobalNavWingBadge({
@@ -278,16 +280,7 @@ function GlobalNavWingBadge({
   onToggle: () => void
 }) {
   const { t } = useI18n()
-  const glyph = (
-    <span
-      aria-hidden
-      className="portal-nav-wing-glyph"
-      style={{
-        WebkitMaskImage: `url(${catalogWingRetro})`,
-        maskImage: `url(${catalogWingRetro})`
-      }}
-    />
-  )
+  const glyph = <InfinityMark className="portal-nav-infinity-glyph" mono />
 
   if (compact) {
     return (
@@ -823,10 +816,11 @@ function useGlobalNavResize() {
   }
 }
 
-/** The redesign's global nav sidebar (HADESK-265 / Figma 2660:22050, HADESK-326): a 200px default
- *  labelled sidebar that resizes 200–240px and collapses to an 80px icon strip, one row tree at
- *  every width so the glyphs and their labels interpolate instead of swapping. */
-export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavProps) {
+/** The redesign's global nav sidebar (HADESK-265 / Figma 2660:22050, HADESK-326): a labelled
+ *  sidebar that resizes and collapses to an 80px icon strip, one row tree at every width so
+ *  the glyphs and their labels interpolate instead of swapping. While a chat shows, the chats
+ *  list sits inside this same sidebar under the nav items (single-sidebar layout). */
+export function SimplifiedGlobalNav({ onNavigate, footer, chatsNode }: SimplifiedGlobalNavProps) {
   const { t } = useI18n()
   const { pathname, search, hash } = useLocation()
   const navigate = useNavigate()
@@ -1105,9 +1099,13 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
           </div>
         </>
       )}
+      {chatsNode && !collapsed && !compact && view === 'chat' && (
+        <div className="portal-rail-chats" data-slot="rail-chats">
+          {chatsNode}
+        </div>
+      )}
       <div className="portal-rail-group portal-rail-foot">
         {footer}
-        <GoogleAccountNavButton />
         <PortalUpdateRow />
         <PortalSettingsMenu active={view === 'settings'} />
       </div>

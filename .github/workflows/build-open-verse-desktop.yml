@@ -4,14 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag to publish installers to (e.g. v1.0.9)'
+        description: 'Release tag to publish installers to (e.g. v1.1.0)'
         required: true
-        default: 'v1.0.9'
+        default: 'v1.1.0'
         type: string
       version:
-        description: 'Application version baked into the installers (e.g. 1.0.9)'
+        description: 'Application version baked into the installers (e.g. 1.1.0)'
         required: true
-        default: '1.0.9'
+        default: '1.1.0'
         type: string
 
 permissions:

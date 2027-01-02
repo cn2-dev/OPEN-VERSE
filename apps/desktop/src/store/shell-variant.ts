@@ -10,9 +10,13 @@ import { isBrowserWindow } from './windows'
 
 export { PORTAL_SHELL_RELEASE_ENABLED }
 
-/** The persisted explicit choice: null until the user picks, `false` = classic rollback. */
+/** The persisted explicit choice: null until the user picks. OPEN-VERSE ships the
+ *  redesigned (portal) interface only — the classic toggle is gone, so a stored
+ *  classic choice (`false`, rolled back before this change) migrates to the
+ *  default instead of stranding the window on the old shell. The in-session
+ *  error-boundary recovery can still set `false` until reload. */
 export const $shellChoice = persistentAtom<boolean | null>('hermes.desktop.agentShell.v1', null, {
-  decode: raw => (raw === 'true' ? true : raw === 'false' ? false : null),
+  decode: raw => (raw === 'true' ? true : null),
   encode: value => (value === null ? null : String(value))
 })
 

@@ -74,9 +74,9 @@ afterEach(() => {
 it('keeps global navigation while the sidebar is closed, and picking Chats from a page leaves it folded', () => {
   mount()
   act(() => setSidebarOpen(false))
-  expect(screen.getByRole('navigation', { name: 'Hermes' })).toBeTruthy()
+  expect(screen.getByRole('navigation', { name: 'OPEN-VERSE' })).toBeTruthy()
   // A destination with no panel leaves the folded sidebar alone.
-  fireEvent.click(screen.getByRole('button', { name: 'Hermes Market' }))
+  fireEvent.click(screen.getByRole('button', { name: 'OPEN-VERSE Market' }))
   expect($routeCollapsedPanes.get().has('sessions')).toBe(true)
   expect($sidebarOpen.get()).toBe(false)
   fireEvent.click(screen.getByRole('button', { name: 'Chats' }))
@@ -90,20 +90,19 @@ it('renders no global navigation rail in a popped-out chat or subagent watch win
 
   mount()
 
-  expect(screen.queryByRole('navigation', { name: 'Hermes' })).toBeNull()
-  expect(screen.queryByRole('button', { name: 'Hermes Market' })).toBeNull()
+  expect(screen.queryByRole('navigation', { name: 'OPEN-VERSE' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'OPEN-VERSE Market' })).toBeNull()
 })
 
-it('collapses sessions on global pages without hiding them, so an attempted reveal cannot show them', () => {
+it('hides the sessions pane in portal (chats live in the rail) and collapses it on global pages', () => {
   mount('/capabilities')
   expect($routeCollapsedPanes.get().has('sessions')).toBe(true)
-  // The pane is collapsed for the route, not hidden: it stays mounted (route-collapse.test.tsx).
-  expect($hiddenTreePanes.get().has('sessions')).toBe(false)
-  act(() => setTreePaneHidden('sessions', false))
-  expect($routeCollapsedPanes.get().has('sessions')).toBe(true)
-  expect($hiddenStripTabs.get().has('sessions')).toBe(false)
+  // Single-sidebar layout: the separate pane is hidden in portal at every
+  // width except compact, where it becomes the overlay sheet.
+  expect($hiddenTreePanes.get().has('sessions')).toBe(true)
   fireEvent.click(screen.getByRole('button', { name: 'Chats' }))
   expect($routeCollapsedPanes.get().has('sessions')).toBe(false)
+  expect($hiddenTreePanes.get().has('sessions')).toBe(true)
   expect($sidebarOpen.get()).toBe(true)
 })
 
@@ -111,17 +110,20 @@ it('collapses sessions on global pages without hiding them, so an attempted reve
 // classic's, the redesign never inherits it, and switching back hands it back untouched.
 it('restores classic page visibility when v2 is disabled while preserving explicit tab hides', () => {
   mount('/capabilities')
+  // Portal: the separate sessions pane is hidden (chats live in the rail).
+  expect($hiddenTreePanes.get().has('sessions')).toBe(true)
   act(() => $shellChoice.set(false))
   expect(screen.queryByRole('navigation')).toBeNull()
   expect($routeCollapsedPanes.get().has('sessions')).toBe(false)
+  // Unmounting the portal surface hands the pane back to classic.
   expect($hiddenTreePanes.get().has('sessions')).toBe(false)
   act(() => $hiddenStripTabs.set(new Set(['sessions'])))
   act(() => $shellChoice.set(true))
   fireEvent.click(screen.getByRole('button', { name: 'Chats' }))
-  expect($hiddenTreePanes.get().has('sessions')).toBe(false)
-  act(() => $shellChoice.set(false))
-  expect($hiddenStripTabs.get().has('sessions')).toBe(true)
   expect($hiddenTreePanes.get().has('sessions')).toBe(true)
+  act(() => $shellChoice.set(false))
+  // The explicit tab hide is preserved untouched across shells.
+  expect($hiddenStripTabs.get().has('sessions')).toBe(true)
 })
 
 it('shows sessions for a focused chat tile even with a global page in the workspace', () => {

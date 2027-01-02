@@ -35,7 +35,9 @@ function NavigationWithChatSidebar(props: Props) {
   // The sign-in recovery screen has the stage to itself (18732:33066). Only a docked sidebar: below
   // wide it is a sheet the band's menu opens, which the screen leaves be.
   const recovering = useStore($signInFailed)
-  const wide = useStore($widthClass) === 'wide'
+  const widthClass = useStore($widthClass)
+  const wide = widthClass === 'wide'
+  const compact = widthClass === 'compact'
   const recoveryHoldsSidebar = recovering && wide
   const titlebarHeight = useTitlebarHeight()
   const view = appViewForPath(pathname)
@@ -63,12 +65,18 @@ function NavigationWithChatSidebar(props: Props) {
     setChatToolsOffRoute(offChat)
   }, [covering, coveredPageLayout, pageLayout, recoveryHoldsSidebar])
   useLayoutEffect(() => {
-    setTreePaneHidden('sessions', userHidden)
-  }, [userHidden, hiddenPanes])
+    // Single-sidebar layout: the chats list lives inside the rail, so the
+    // separate sessions pane stays hidden — except at compact widths, where
+    // the pane is the overlay sheet the band's menu opens and the rail has
+    // no room for the list.
+    setTreePaneHidden('sessions', !compact || userHidden)
+  }, [userHidden, hiddenPanes, compact])
   useLayoutEffect(
     () => () => {
       setPaneRouteCollapsed('sessions', false)
       setChatToolsOffRoute(false)
+      // Leaving the portal surface (classic takes over): give the pane back.
+      setTreePaneHidden('sessions', false)
     },
     []
   )

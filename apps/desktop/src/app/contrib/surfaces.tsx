@@ -36,6 +36,7 @@ import {
   InboxView,
   MessagingView
 } from '../page-views'
+import { $widthClass } from '../redesign/breakpoints'
 import { PortalStatusBarItems, PortalSystemStatus } from '../redesign/portal-status-bar'
 import { TerminalPaneChrome } from '../right-sidebar/terminal/chrome'
 import {
@@ -118,15 +119,30 @@ function ConnectionsWorkspacePage({ setStatusbarItemGroup }: { setStatusbarItemG
 }
 export const SidebarSurface = memo(function SidebarSurface({
   actions,
-  currentView
+  currentView,
+  forceRender = false
 }: {
   actions: SidebarActions
   currentView: ComponentProps<typeof ChatSidebar>['currentView']
+  /**
+   * The rail's mount of the chats list (single-sidebar layout): renders even
+   * in portal, where the pane mount below renders nothing — exactly one
+   * instance of the list (and its dialogs) exists at a time.
+   */
+  forceRender?: boolean
 }) {
   const latestActions = useMemo(() => latestSidebarActions(actions), [actions])
 
   const portal = usePortalShell()
+  const widthClass = useStore($widthClass)
   const Sidebar = portal ? PortalSidebar : ChatSidebar
+
+  // Portal: the chats list lives in the global-nav rail (one sidebar), so the
+  // sessions pane mount stays empty — except at compact widths, where the
+  // pane becomes the overlay sheet and the rail has no room for the list.
+  if (portal && !forceRender && widthClass !== 'compact') {
+    return null
+  }
   // Under a route overlay the redesign's sidebar is covered, and beside a page it is collapsed, but
   // never gone (route-cover.tsx, NavigationWithChatSidebar): it keeps the view it was showing, so moving
   // between pages and overlays never re-renders it.

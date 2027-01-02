@@ -351,24 +351,32 @@ describe('the first-time splash in the shell', () => {
     fireEvent.click(within(spacing).getByRole('radio', { name: 'Comfortable' }))
 
     const artworks = screen.getByRole('group', { name: copy.splash.theme.artwork.title })
-    fireEvent.click(within(artworks).getByRole('radio', { name: 'No background' }))
-    expect($artworkChoice.get()).toBe('none')
+    // Only the two OPEN-VERSE backgrounds exist now — no "No background" radio.
+    expect(within(artworks).queryByRole('radio', { name: 'No background' })).toBeNull()
 
-    fireEvent.click(within(artworks).getByRole('radio', { name: copy.splash.theme.artwork.names.karborn }))
-    expect($artworkChoice.get()).toBe('karborn')
+    fireEvent.click(within(artworks).getByRole('radio', { name: copy.splash.theme.artwork.names.infinity }))
+    expect($artworkChoice.get()).toBe('infinity')
+
+    fireEvent.click(within(artworks).getByRole('radio', { name: copy.splash.theme.artwork.names.throne }))
+    expect($artworkChoice.get()).toBe('throne')
     expect(
-      (within(artworks).getByRole('radio', { name: copy.splash.theme.artwork.names.karborn }) as HTMLInputElement)
+      (within(artworks).getByRole('radio', { name: copy.splash.theme.artwork.names.throne }) as HTMLInputElement)
         .checked
     ).toBe(true)
     expect(within(artworks).getByText(copy.splash.theme.artwork.selected)).toBeTruthy()
 
-    // Light offers only what it draws (+ No background).
+    // Both picker artworks draw in light too.
     fireEvent.click(within(mode).getByRole('radio', { name: en.settings.modeOptions.light.label }))
     expect(
-      within(screen.getByRole('group', { name: copy.splash.theme.artwork.title })).queryByRole('radio', {
-        name: copy.splash.theme.artwork.names.karborn
+      within(screen.getByRole('group', { name: copy.splash.theme.artwork.title })).getByRole('radio', {
+        name: copy.splash.theme.artwork.names.throne
       })
-    ).toBeNull()
+    ).toBeTruthy()
+    expect(
+      within(screen.getByRole('group', { name: copy.splash.theme.artwork.title })).getByRole('radio', {
+        name: copy.splash.theme.artwork.names.infinity
+      })
+    ).toBeTruthy()
     disposeArtwork()
   })
 
