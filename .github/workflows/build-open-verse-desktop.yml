@@ -37,7 +37,7 @@ jobs:
             os: ubuntu-latest
             builder_args: --linux AppImage --publish never
             artifact_glob: apps/desktop/release/*.AppImage
-            asset_suffix: linux-x64.AppImage
+            asset_suffix: linux-x86_64.AppImage
           - platform: macos
             os: macos-15
             builder_args: --mac dmg zip --publish never
@@ -124,6 +124,9 @@ jobs:
           src="$(ls ${{ matrix.artifact_glob }} | head -n 1)"
           dest="OPEN-VERSE-${APP_VERSION}-${{ matrix.asset_suffix }}"
           mv "$src" "$dest"
+          # The blockmap must travel under the SAME basename the feed yml names,
+          # or differential updates 404. Move it beside the renamed artifact.
+          if [ -f "$src.blockmap" ]; then mv "$src.blockmap" "$dest.blockmap"; fi
           node -e "
             const fs = require('fs'), crypto = require('crypto'), path = require('path');
             const file = process.argv[1], out = process.argv[2];
@@ -154,7 +157,7 @@ jobs:
           files=("OPEN-VERSE-${APP_VERSION}-${{ matrix.asset_suffix }}")
           # electron-updater feed files generated beside the artifacts
           # (latest*.yml + blockmaps), plus the macOS zip the updater installs.
-          for f in apps/desktop/release/*.yml apps/desktop/release/*.blockmap apps/desktop/release/OPEN-VERSE-${APP_VERSION}-mac-*.zip; do
+          for f in apps/desktop/release/*.yml apps/desktop/release/*.blockmap apps/desktop/release/OPEN-VERSE-${APP_VERSION}-mac-*.zip ./*.blockmap; do
             [ -e "$f" ] && files+=("$f")
           done
           if ! ls apps/desktop/release/*.yml >/dev/null 2>&1; then
@@ -200,7 +203,7 @@ jobs:
           names = [
               f"OPEN-VERSE-{app}-win-x64.exe",
               f"OPEN-VERSE-{app}-mac-arm64.dmg",
-              f"OPEN-VERSE-{app}-linux-x64.AppImage",
+              f"OPEN-VERSE-{app}-linux-x86_64.AppImage",
           ]
           digests = {}
           for path in pathlib.Path("checksums").glob("*.sha256"):
@@ -256,7 +259,7 @@ jobs:
           mapping = {
               "windows": f"OPEN-VERSE-{app}-win-x64.exe",
               "macos": f"OPEN-VERSE-{app}-mac-arm64.dmg",
-              "linux": f"OPEN-VERSE-{app}-linux-x64.AppImage",
+              "linux": f"OPEN-VERSE-{app}-linux-x86_64.AppImage",
           }
           for key, name in mapping.items():
               platforms[key] = {
