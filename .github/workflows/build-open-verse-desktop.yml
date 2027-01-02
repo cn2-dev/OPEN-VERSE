@@ -113,10 +113,10 @@ jobs:
       - name: Package bundled desktop installer (unsigned)
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-          # No token for the builder: with a publish feed configured its GitHub
-          # publisher still tries to upload (racing the manual upload below
-          # into 422s). Feed files are generated either way; uploading is ours.
-          GH_TOKEN: ''
+          # The builder needs a token present (its publisher hard-fails at the
+          # end without one), but its uploads race ours — the publish step
+          # below delete-then-uploads with retries, which is deterministic.
+          GH_TOKEN: ${{ github.token }}
           HERMES_PYTHON: ${{ steps.python.outputs.python-path }}
         run: pnpm --dir apps/desktop run builder ${{ matrix.builder_args }}
 
@@ -167,12 +167,20 @@ jobs:
             echo "::error::electron-updater feed (*.yml) was not generated for ${{ matrix.platform }}"
             exit 1
           fi
-          # Delete-then-upload per file: a builder-raced or stale asset with the
-          # same name makes a plain --clobber upload fail with HTTP 422.
-          for f in "${files[@]}"; do
-            gh release delete-asset "$RELEASE_TAG" "$(basename "$f")" --repo "$RELEASE_REPO" --yes >/dev/null 2>&1 || true
+          # Delete-then-upload per file, with retries: the builder's own
+          # publisher may have raced an asset into place (or still be finishing
+          # one server-side), which makes a plain upload fail with HTTP 422.
+          for attempt in 1 2 3; do
+            for f in "${files[@]}"; do
+              gh release delete-asset "$RELEASE_TAG" "$(basename "$f")" --repo "$RELEASE_REPO" --yes >/dev/null 2>&1 || true
+            done
+            if gh release upload "$RELEASE_TAG" "${files[@]}" --clobber --repo "$RELEASE_REPO"; then
+              break
+            fi
+            echo "::warning::asset upload attempt $attempt failed; retrying"
+            [ "$attempt" = 3 ] && exit 1
+            sleep 20
           done
-          gh release upload "$RELEASE_TAG" "${files[@]}" --clobber --repo "$RELEASE_REPO"
 
       - name: Upload checksum artifact
         uses: actions/upload-artifact@v7
